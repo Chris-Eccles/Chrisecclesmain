@@ -10,7 +10,7 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 module.exports = async (req, res) => {
   // Health check: shows only whether the settings exist, never their values.
   if (req.method === "GET") {
-    return res.status(200).json({ ok: true, configured: Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO), customSender: Boolean(process.env.CONTACT_FROM) });
+    return res.status(200).json({ ok: true, configured: Boolean((process.env.RESEND_API_KEY || process.env.RESEND_API) && process.env.CONTACT_TO), customSender: Boolean(process.env.CONTACT_FROM) });
   }
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -34,7 +34,7 @@ module.exports = async (req, res) => {
     return res.status(400).json({ ok: false, error: "Please add your name, a valid email address and a message." });
   }
 
-  const key = process.env.RESEND_API_KEY;
+  const key = process.env.RESEND_API_KEY || process.env.RESEND_API;
   const to = process.env.CONTACT_TO;
   if (!key || !to) {
     return res.status(500).json({ ok: false, error: "The message service isn't set up yet. Please email chris@christophereccles.co.uk instead." });
