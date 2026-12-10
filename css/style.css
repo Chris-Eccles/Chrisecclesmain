@@ -182,3 +182,10 @@ section { padding: 96px 0; position: relative; }
   .landscape { margin-top: 0; }
 }
 @media (max-width: 900px) { .role-2 { border-radius: 32px 32px 32px 64px; padding-bottom: 40px; } .role-3 { border-radius: 64px 32px 32px 32px; } }
+/* Three villages band */
+.villages { padding: 40px 0 0; }
+.village-names { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; line-height: 1; font-size: clamp(2.4rem, 7.5vw, 5.6rem); margin: 0 0 18px; max-width: none; display: flex; flex-wrap: wrap; gap: .1em .35em; }
+.village-names .v1 { color: var(--ink); }
+.village-names .v2 { color: var(--tory); }
+.village-names .v3 { color: var(--royal); -webkit-text-stroke: 0; position: relative; }
+.village-line { color: var(--soft); font-size: 1.15rem; }
