@@ -20,7 +20,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><span class="mark">CE</span>Chris Eccles</a>
     <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="news/index.html">News</a><a href="contact.html" aria-current="page">Contact</a></nav>
+    <nav class="nav" id="nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="local.html">Local info</a><a href="news/index.html">News</a><a href="contact.html" aria-current="page">Contact</a></nav>
   </div>
 </header>
 <main>
@@ -28,9 +28,24 @@
 <section>
   <div class="wrap contact-grid">
     <div class="contact-main"><span class="c"></span>
-      <h2>Email me</h2>
-      <p><a class="email" href="mailto:chris@christophereccles.co.uk">chris@christophereccles.co.uk</a></p>
-      <p>I aim to reply within a few days.</p>
+      <h2>Send me a message</h2>
+      <form id="contact-form" class="contact-form" novalidate>
+        <div class="row">
+          <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Your email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+        </div>
+        <label>Where you live
+          <select name="village">
+            <option value="">Choose one</option>
+            <option>Hawkhurst</option><option>Sandhurst</option><option>Benenden</option><option>Somewhere else</option>
+          </select>
+        </label>
+        <label>Your message<textarea name="message" required maxlength="5000"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn btn-gold" type="submit">Send message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
+      <p style="position:relative;z-index:1;margin-top:12px">Or email <a class="email" style="font-size:1.05rem" href="mailto:chris@christophereccles.co.uk">chris@christophereccles.co.uk</a></p>
     </div>
     <div class="contact-side">
       <h3>Meet in person</h3>
