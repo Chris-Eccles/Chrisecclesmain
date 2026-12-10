@@ -8,6 +8,10 @@
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 module.exports = async (req, res) => {
+  // Health check: shows only whether the settings exist, never their values.
+  if (req.method === "GET") {
+    return res.status(200).json({ ok: true, configured: Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO), customSender: Boolean(process.env.CONTACT_FROM) });
+  }
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ ok: false, error: "Use POST." });
