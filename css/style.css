@@ -220,3 +220,19 @@ section { padding: 96px 0; position: relative; }
 .villages .btn { margin-top: 6px; }
 .hub-c0 .hub-ic svg, .hub-c2 .hub-ic svg { stroke: #fff; }
 .hub-c1 .hub-ic svg { stroke: var(--ink); }
+
+/* Contact form */
+.contact-form { position: relative; z-index: 1; display: grid; gap: 16px; margin-top: 8px; }
+.contact-form .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-form label { display: grid; gap: 6px; font-weight: 600; color: #fff; font-size: .95rem; }
+.contact-form input, .contact-form select, .contact-form textarea { font: 400 1rem var(--body); color: var(--ink); background: #fff; border: 0; border-radius: 14px; padding: 14px 16px; width: 100%; }
+.contact-form textarea { min-height: 150px; resize: vertical; }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { outline: 3px solid var(--gold); outline-offset: 2px; }
+.contact-form button { justify-self: start; border: 0; cursor: pointer; font-family: var(--body); }
+.contact-form button:disabled { opacity: .7; cursor: wait; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.form-status { min-height: 1.5em; font-weight: 600; margin: 0; }
+.form-status.ok { color: var(--sky); }
+.form-status.err { color: var(--gold); }
+@media (max-width: 600px) { .contact-form .row { grid-template-columns: 1fr; } }
+.contact-side { align-self: start; }
