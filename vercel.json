@@ -1,5 +1,5 @@
 {
   "redirects": [
-    { "source": "/:path((?!$).+)", "destination": "/", "permanent": false }
+    { "source": "/((?!robots\\.txt$|sitemap\\.xml$|index\\.html$).+)", "destination": "/", "permanent": false }
   ]
 }
