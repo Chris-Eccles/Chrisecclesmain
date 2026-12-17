@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/((?!robots\\.txt$|sitemap\\.xml$|index\\.html$).+)", "destination": "/", "permanent": false }
+  ]
+}
