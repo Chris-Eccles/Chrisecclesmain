@@ -75,9 +75,14 @@ a:hover{color:var(--green-dark);text-decoration-thickness:.16em}
 figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .hero figure{justify-self:end;max-width:400px}
 .round{border-radius:12px}
-.book{background:var(--yellow)}
-.book .wrap{padding-block:clamp(2.5rem,5vw,4rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 3rem}
-.book p{margin:.8rem 0 0;font-size:1.2rem}
+.book{border-top:1px solid var(--rule)}
+.book .wrap{padding-block:clamp(2.5rem,6vw,4.5rem)}
+.page-head+.book{border:0;border-bottom:1px solid var(--rule)}
+.book-main{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.book-main p{margin:1rem 0 1.6rem}
+.book .shot img,.book figure img{aspect-ratio:1300/804;width:100%}
+.book-more{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.2rem,2.5vw,2rem);margin-top:clamp(1.5rem,3vw,2.5rem)}
+.book figure img{border-radius:8px}
 .proud{background:var(--yellow)}
 .proud .wrap{padding-block:clamp(2.5rem,5vw,4rem)}
 .proud h2{font-size:1.3rem;letter-spacing:0}
@@ -101,7 +106,7 @@ figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.6rem}
 
 @media(max-width:800px){
-  .hero .wrap,.starter .wrap,.split,.gallery,.report{grid-template-columns:1fr}
+  .hero .wrap,.starter .wrap,.split,.book-main,.book-more,.gallery,.report{grid-template-columns:1fr}
   .feature,.feature:nth-of-type(even){grid-template-columns:1fr}
   .feature:nth-of-type(even)>.shot{order:0}
   .hero img,.hero figure{justify-self:start;max-width:260px}
