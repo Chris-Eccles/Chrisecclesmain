@@ -75,6 +75,10 @@ a:hover{color:var(--green-dark);text-decoration-thickness:.16em}
 figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .hero figure{justify-self:end;max-width:400px}
 .round{border-radius:12px}
+.proud{background:var(--yellow)}
+.proud .wrap{padding-block:clamp(2.5rem,5vw,4rem)}
+.proud h2{font-size:1.3rem;letter-spacing:0}
+.proud p{font:650 clamp(1.5rem,3.4vw,2.3rem)/1.25 var(--head);letter-spacing:-.015em;max-width:26em;margin:.7rem 0 0;text-wrap:balance}
 .report{display:grid;grid-template-columns:1fr 1.9fr;gap:2rem clamp(2rem,6vw,5rem);align-items:start}
 .report>div>h2+p{margin-top:1rem}
 .report dl{margin:0;border:2px solid var(--ink);border-radius:10px}
