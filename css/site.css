@@ -96,6 +96,13 @@ figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .page-head h1{font-size:clamp(2.4rem,5.5vw,3.8rem)}
 .page-head .lead{max-width:38em}
 
+/* projects */
+.project-main{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+.project-main img,.phones img{border-radius:10px;width:100%}
+.project-main h2{margin-bottom:1rem}
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(1rem,2.5vw,2rem);margin-top:clamp(2.5rem,5vw,4rem)}
+.page-head+.project{padding-top:clamp(2rem,4vw,3rem)}
+
 /* contact + footer */
 .contact{background:var(--green);color:#fff}
 .contact .wrap{padding-block:clamp(3rem,7vw,5rem)}
@@ -107,10 +114,12 @@ figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 2rem;padding-block:1.6rem}
 
 @media(max-width:800px){
-  .hero .wrap,.starter .wrap,.split,.book-main,.book-more,.gallery,.report{grid-template-columns:1fr}
+  .hero .wrap,.starter .wrap,.split,.book-main,.book-more,.gallery,.report,.project-main{grid-template-columns:1fr}
+  .phones{grid-template-columns:1fr 1fr}
   .feature,.feature:nth-of-type(even){grid-template-columns:1fr}
   .feature:nth-of-type(even)>.shot{order:0}
   .hero img,.hero figure,.round{justify-self:start;max-width:260px}
   body{font-size:1.0625rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:420px){.top nav{gap:clamp(.6rem,3.6vw,1.15rem);font-size:clamp(.95rem,4.4vw,1.0625rem)}}
