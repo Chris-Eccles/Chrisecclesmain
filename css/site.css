@@ -73,8 +73,8 @@ a:hover{color:var(--green-dark);text-decoration-thickness:.16em}
 .tint .split{align-items:center}
 .split h2{margin-bottom:1.2rem}
 figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
-.hero figure{justify-self:end;max-width:400px}
-.round{border-radius:12px}
+.hero figure{justify-self:end;max-width:340px}
+.round{border-radius:12px;width:100%;max-width:340px;justify-self:end}
 .book{border-top:1px solid var(--rule)}
 .book .wrap{padding-block:clamp(2.5rem,6vw,4.5rem)}
 .page-head+.book{border:0;border-bottom:1px solid var(--rule)}
@@ -109,7 +109,7 @@ figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
   .hero .wrap,.starter .wrap,.split,.book-main,.book-more,.gallery,.report{grid-template-columns:1fr}
   .feature,.feature:nth-of-type(even){grid-template-columns:1fr}
   .feature:nth-of-type(even)>.shot{order:0}
-  .hero img,.hero figure{justify-self:start;max-width:260px}
+  .hero img,.hero figure,.round{justify-self:start;max-width:260px}
   body{font-size:1.0625rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
