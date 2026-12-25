@@ -75,6 +75,9 @@ a:hover{color:var(--green-dark);text-decoration-thickness:.16em}
 figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .hero figure{justify-self:end;max-width:400px}
 .round{border-radius:12px}
+.book{background:var(--yellow)}
+.book .wrap{padding-block:clamp(2.5rem,5vw,4rem);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem 3rem}
+.book p{margin:.8rem 0 0;font-size:1.2rem}
 .proud{background:var(--yellow)}
 .proud .wrap{padding-block:clamp(2.5rem,5vw,4rem)}
 .proud h2{font-size:1.3rem;letter-spacing:0}
