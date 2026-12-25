@@ -1,7 +1,7 @@
 @font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"Atkinson Next";src:url(/fonts/atkinson-next.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{
-  --ink:#20241f;--soft:#565d55;--paper:#fff;--rule:#d9dfd8;--square:#e3ecf3;
+  --ink:#20241f;--soft:#565d55;--paper:#fff;--rule:#d9dfd8;
   --green:#17694a;--green-dark:#0f4d36;--yellow:#f7c948;
   --head:"Bricolage",system-ui,sans-serif;--body:"Atkinson Next",system-ui,sans-serif;
   --wide:1120px;
@@ -34,8 +34,8 @@ a:hover{color:var(--green-dark);text-decoration-thickness:.16em}
 .btn:hover{background:var(--green-dark);color:#fff}
 .btn-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.8rem}
 
-/* hero: squared paper */
-.hero{background-color:#fff;background-image:linear-gradient(var(--square) 1px,transparent 1px),linear-gradient(90deg,var(--square) 1px,transparent 1px);background-size:28px 28px;border-bottom:1px solid var(--rule)}
+/* hero: soft paper grain */
+.hero{background:#f3f6f2 url(/images/paper.png);background-size:320px;border-bottom:1px solid var(--rule)}
 .hero .wrap{display:grid;grid-template-columns:1.45fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center;padding-block:clamp(3rem,7vw,5.5rem)}
 .lead{font-size:1.3rem;line-height:1.5;margin-top:1.4rem;max-width:34em}
 .hero img{border-radius:12px;width:100%;max-width:400px;justify-self:end}
