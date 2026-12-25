@@ -1,5 +1,9 @@
 {
+  "cleanUrls": true,
   "redirects": [
-    { "source": "/((?!robots\\.txt$|sitemap\\.xml$|index\\.html$).+)", "destination": "/", "permanent": false }
+    { "source": "/contact", "destination": "/#contact", "permanent": false },
+    { "source": "/politics", "destination": "/", "permanent": false },
+    { "source": "/local", "destination": "/", "permanent": false },
+    { "source": "/news/:path*", "destination": "/", "permanent": false }
   ]
 }

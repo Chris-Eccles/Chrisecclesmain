@@ -3,21 +3,97 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chris Eccles</title>
-<meta name="description" content="Chris Eccles. More to come soon.">
-<meta name="theme-color" content="#1747b8">
-<style>
-  html,body{height:100%;margin:0}
-  body{display:flex;align-items:center;justify-content:center;background:#0d2a6e;color:#fff;
-       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:1.5rem}
-  h1{font-size:clamp(2.5rem,8vw,4.5rem);margin:0 0 .5rem;font-weight:700}
-  p{font-size:clamp(1.1rem,3vw,1.4rem);margin:0;color:#c9d8ff}
-</style>
+<title>Chris Eccles | Computer Science teacher</title>
+<meta name="description" content="Chris Eccles is a Computer Science teacher in Kent who makes interactive lessons, games and revision sites.">
+<link rel="canonical" href="https://christophereccles.co.uk/">
+<meta property="og:title" content="Chris Eccles | Computer Science teacher">
+<meta property="og:description" content="Chris Eccles is a Computer Science teacher in Kent who makes interactive lessons, games and revision sites.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://christophereccles.co.uk/">
+<meta property="og:image" content="https://christophereccles.co.uk/images/chris.jpg">
+<meta name="theme-color" content="#17694a">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
-<main>
-  <h1>Hi, I'm Chris</h1>
-  <p>More to come soon.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="name" href="/">Chris Eccles</a>
+  <nav aria-label="Main"><a href="/resources">Resources</a><a href="/about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+<main id="main">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>I teach Computer Science and make the resources to go with it.</h1>
+    <p class="lead">I’m Chris, a secondary school teacher in Kent. I make games, interactive worksheets and revision sites for my students, and some of them are here for anyone to use.</p>
+    <div class="btn-row"><a class="btn" href="/resources">See the resources</a><a href="/about">More about me</a></div>
+  </div>
+  <img src="/images/chris.jpg" alt="Chris smiling in the snow, wearing a furry hat" width="760" height="760">
+</div></section>
+
+<section class="starter" id="starter" hidden><div class="wrap">
+  <div>
+    <h2>Starter: make <span id="target">77</span> in binary</h2>
+    <p>Tap the bits to switch them on. Each one is worth the number above it.</p>
+  </div>
+  <div>
+    <div class="bits" id="bits"></div>
+    <div class="sum"><output id="sum" aria-live="polite">0</output><button class="again" id="again" type="button">New number</button></div>
+  </div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <h2>Things to try</h2>
+  <p>These open in your browser. There is nothing to install and no account to make.</p>
+  <article class="feature">
+    <a class="shot" href="https://tools.abity.co.uk/tools/sql-nightjar" tabindex="-1" aria-hidden="true"><img src="/images/nightjar.webp" alt="" width="1200" height="750" loading="lazy"></a>
+    <div>
+      <h3>The Nightjar Files</h3>
+      <p class="for">GCSE and A Level Computer Science</p>
+      <p>A ransomware crew has locked a school out of its own servers. Students get the key back by writing SQL, and every query runs on a real database in the browser.</p>
+      <a class="go" href="https://tools.abity.co.uk/tools/sql-nightjar">Play The Nightjar Files</a>
+    </div>
+  </article>
+  <article class="feature">
+    <a class="shot" href="https://env.abity.co.uk" tabindex="-1" aria-hidden="true"><img src="/images/env.webp" alt="" width="1200" height="750" loading="lazy"></a>
+    <div>
+      <h3>A Level Environmental Science</h3>
+      <p class="for">AQA 7447</p>
+      <p>All 63 topics in the course. Each has a short explainer video, a set of interactive missions to do before the lesson, and a worksheet. There is also a maths skills section and a guide to the 25-mark essays.</p>
+      <a class="go" href="https://env.abity.co.uk">Open the Environmental Science site</a>
+    </div>
+  </article>
+  <article class="feature">
+    <a class="shot" href="https://tools.abity.co.uk/tools/logic-gates" tabindex="-1" aria-hidden="true"><img src="/images/gates.webp" alt="" width="1200" height="750" loading="lazy"></a>
+    <div>
+      <h3>Logic gate builder</h3>
+      <p class="for">GCSE Computer Science, and useful on a classroom board</p>
+      <p>Add AND, OR and NOT gates, wire them up and flip the inputs. The truth table and the logic expression fill themselves in as you build.</p>
+      <a class="go" href="https://tools.abity.co.uk/tools/logic-gates">Build a circuit</a>
+    </div>
+  </article>
+  <div class="btn-row"><a class="btn" href="/resources">All resources</a></div>
+</div></section>
+
+<section class="section tint"><div class="wrap split">
+  <div>
+    <h2>From mature student to teacher</h2>
+    <p>I went back to university as an adult, took a first in Computer Forensics and Security, then trained to teach. I have taught Computer Science from Year 7 to A Level since 2023.</p>
+    <a href="/about">Read more about me</a>
+  </div>
+  <img class="round" src="/images/graduation.jpg" alt="Chris in a graduation gown and cap outside Canterbury Cathedral" width="820" height="872" loading="lazy">
+</div></section>
 </main>
+<section class="contact" id="contact"><div class="wrap">
+  <h2>Get in touch</h2>
+  <p>If you teach and would like to use something here, or you have spotted a mistake in it, please email me.</p>
+  <a class="mail" href="mailto:chris@christophereccles.co.uk">chris@christophereccles.co.uk</a>
+</div></section>
+<footer class="foot"><div class="wrap">
+  <span>&copy; 2026 Chris Eccles</span>
+  <a href="https://www.linkedin.com/in/chris--eccles">LinkedIn</a>
+</div></footer>
+<script src="/js/starter.js"></script>
 </body>
 </html>
