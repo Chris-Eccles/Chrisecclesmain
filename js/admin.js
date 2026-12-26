@@ -2,6 +2,8 @@
 (function () {
   var API = 'https://gnxgefgjsgtqgclyvblh.supabase.co/functions/v1/';
   var KEY = 'site-admin-pass';
+  var ITEM = 'ai-for-teachers';
+  function mine(row) { return row.item === ITEM; }
   function el(id) { return document.getElementById(id); }
 
   function showLogin(message) {
@@ -25,11 +27,11 @@
 
     var days = {}, since = '';
     el('download').textContent = el('open').textContent = '0';
-    data.totals.forEach(function (row) {
+    data.totals.filter(mine).forEach(function (row) {
       el(row.kind).textContent = Number(row.total).toLocaleString('en-GB');
       if (!since || row.since < since) since = row.since;
     });
-    data.days.forEach(function (row) { (days[row.day] = days[row.day] || {})[row.kind] = row.n; });
+    data.days.filter(mine).forEach(function (row) { (days[row.day] = days[row.day] || {})[row.kind] = row.n; });
     el('since').textContent = since ? 'Counting since ' + niceDay(since) + '.' : 'Nothing counted yet.';
     el('days').replaceChildren.apply(el('days'), Object.keys(days).slice(0, 30).map(function (day) {
       var tr = document.createElement('tr');
