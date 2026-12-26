@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Chris Eccles</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="admin">
+<header class="top"><div class="wrap">
+  <a class="name" href="/">Chris Eccles</a>
+  <button class="again" id="signout" hidden>Sign out</button>
+</div></header>
+<main class="wrap">
+  <form id="login" hidden>
+    <h1>Admin</h1>
+    <label for="password">Password (the same as your CPD admin page)</label>
+    <input id="password" type="password" autocomplete="current-password" required>
+    <button class="btn">Sign in</button>
+    <p id="problem" role="alert"></p>
+  </form>
+  <section id="stats" hidden>
+    <h1>AI for Teachers</h1>
+    <dl class="totals">
+      <div><dt>Downloads</dt><dd id="download">0</dd></div>
+      <div><dt>Opened online</dt><dd id="open">0</dd></div>
+    </dl>
+    <p id="since"></p>
+    <table id="table" hidden>
+      <caption>Last 30 days with any activity</caption>
+      <thead><tr><th scope="col">Day</th><th scope="col">Downloads</th><th scope="col">Opened</th></tr></thead>
+      <tbody id="days"></tbody>
+    </table>
+    <p>Copies that staff pass on to each other aren’t counted. Your own visits aren’t counted on a device where you have signed in here.</p>
+    <button class="btn" id="refresh">Refresh</button>
+  </section>
+</main>
+<script src="/js/admin.js"></script>
+</body>
+</html>

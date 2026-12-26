@@ -123,3 +123,17 @@ figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:420px){.top nav{gap:clamp(.6rem,3.6vw,1.15rem);font-size:clamp(.95rem,4.4vw,1.0625rem)}}
+
+/* admin */
+.admin main{padding-block:3rem;max-width:640px}
+.admin h1{font-size:2.4rem;margin-bottom:1.5rem}
+.admin [hidden]{display:none}
+.admin label{display:block;margin-bottom:.4rem}
+.admin input{display:block;width:100%;max-width:22rem;font:inherit;padding:.7rem;border:2px solid var(--ink);border-radius:8px;margin-bottom:1rem}
+#problem{color:#a3261a;margin-top:1rem}
+.totals{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:0 0 1rem}
+.totals div{background:#eef4ef;border-radius:10px;padding:1.2rem}
+.totals dd{font:750 3rem/1.1 var(--head);margin:.3rem 0 0}
+.admin table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-variant-numeric:tabular-nums}
+.admin caption{text-align:left;font-weight:650;margin-bottom:.4rem}
+.admin th,.admin td{text-align:left;padding:.5rem 0;border-top:1px solid var(--rule)}

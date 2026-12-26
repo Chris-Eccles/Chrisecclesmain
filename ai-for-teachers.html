@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="A free interactive course for teachers on using AI well, by Chris Eccles. Use it online or download it to share with staff.">
+<link rel="canonical" href="https://christophereccles.co.uk/ai-for-teachers">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI for Teachers</title>
+<style>
+/* Fonts: Source Serif 4, Source Sans 3, JetBrains Mono, OpenDyslexic, Lexend, Atkinson Hyperlegible and Comic Neue, all under the SIL Open Font License 1.1 (https://openfontlicense.org) */
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/course/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/course/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/course/source-serif-4-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Serif 4";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/course/source-serif-4-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/course/source-sans-3-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:400;font-display:swap;src:url(/fonts/course/source-sans-3-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/course/source-sans-3-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/course/source-sans-3-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"OpenDyslexic";font-weight:400;font-display:swap;src:url(/fonts/course/opendyslexic-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"OpenDyslexic";font-weight:700;font-display:swap;src:url(/fonts/course/opendyslexic-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Lexend";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/course/lexend-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Lexend";font-style:normal;font-weight:600;font-display:swap;src:url(/fonts/course/lexend-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Lexend";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/course/lexend-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/course/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Atkinson Hyperlegible";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/course/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Comic Neue";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/course/comic-neue-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Comic Neue";font-style:normal;font-weight:700;font-display:swap;src:url(/fonts/course/comic-neue-latin-700-normal.woff2) format("woff2")}
+</style>
+<style>
+/* Layout: teacher's planner — module rail on the left, workbook page on the right; marigold "highlighter" marks what to act on */
+:root{
+  --bg:#F7F5F0; --paper:#ffffff; --ink:#1B2433; --muted:#5A6372; --line:#E4DFD5;
+  --accent:#1E3A5F; --accent-soft:#E9EEF4; --hl:#EFE6D3; --hl-ink:#4A3A17;
+  --good:#2D6A4F; --good-soft:#E8F3EE; --bad:#A3311F; --bad-soft:#FBEFEC; --amber:#8A5A00; --amber-soft:#FBF3E2;
+  --code:#F3F1EC; --bar:#1E3A5F; --brass:#A07E3E;
+  --f-display:"Source Serif 4",Georgia,serif;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#10161F; --paper:#18202B; --ink:#E8ECF1; --muted:#9DA7B4; --line:#2A3441;
+  --accent:#A9C1E0; --accent-soft:#1E2A3A; --hl:#3A3122; --hl-ink:#EADCBE;
+  --good:#6FC79A; --good-soft:#16302A; --bad:#EE8F82; --bad-soft:#3A1E1B; --amber:#E7B566; --amber-soft:#382A14; --code:#111821; --bar:#141C27; --brass:#C9A866; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10161F; --paper:#18202B; --ink:#E8ECF1; --muted:#9DA7B4; --line:#2A3441;
+  --accent:#A9C1E0; --accent-soft:#1E2A3A; --hl:#3A3122; --hl-ink:#EADCBE;
+  --good:#6FC79A; --good-soft:#16302A; --bad:#EE8F82; --bad-soft:#3A1E1B; --amber:#E7B566; --amber-soft:#382A14; --code:#111821; --bar:#141C27; --brass:#C9A866; color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:0 auto;padding-block:24px 64px;padding-inline:16px}
+header.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;padding-block:8px 20px;border-bottom:2px solid var(--ink);margin-bottom:24px}
+.brand small{display:block;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700}
+h1{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,5vw,3.1rem);line-height:1.02;margin:4px 0 0;letter-spacing:-.02em;text-wrap:balance}
+h1 mark{background:linear-gradient(transparent 55%,var(--hl) 55%);color:inherit;padding:0 .08em}
+.overall{min-width:220px;flex:0 1 280px}
+.overall .lbl{display:flex;justify-content:space-between;font-size:.85rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start}
+nav.rail{position:sticky;top:16px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding-right:4px}
+.rail-group{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:14px 12px 4px}
+nav.rail button{all:unset;cursor:pointer;display:grid;grid-template-columns:30px 1fr 18px;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;color:var(--ink);font-size:.93rem;line-height:1.3}
+nav.rail button:hover{background:var(--paper)}
+nav.rail button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+nav.rail button[aria-current="true"]{background:var(--paper);box-shadow:inset 3px 0 0 var(--accent);font-weight:700}
+nav.rail .n{font-family:var(--f-display);font-weight:800;font-size:.95rem;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:var(--muted)}
+nav.rail button[aria-current="true"] .n{border-color:var(--accent);color:var(--accent)}
+nav.rail .done .n{background:var(--good);border-color:var(--good);color:var(--paper)}
+nav.rail .tick{color:var(--good);font-weight:700;visibility:hidden}
+nav.rail .done .tick{visibility:visible}
+.rail-note{font-size:.8rem;color:var(--muted);padding:12px;line-height:1.45}
+
+main section{display:none}
+main section.active{display:block;animation:in .25s ease}
+@keyframes in{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){main section.active{animation:none}.bar i{transition:none}}
+.page{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,4vw,40px)}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+h2{font-family:var(--f-display);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.1;margin:6px 0 12px;letter-spacing:-.01em;text-wrap:balance}
+h3{font-family:var(--f-display);font-weight:700;font-size:1.25rem;margin:32px 0 10px;text-wrap:balance}
+p,li{max-width:70ch}
+.lead{font-size:1.1rem;color:var(--muted)}
+.mono,code{font-family:var(--f-mono);font-size:.88em}
+code{background:var(--code);padding:1px 6px;border-radius:4px;border:1px solid var(--line)}
+a{color:var(--accent)}
+
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.box{border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.box h4{margin:0 0 6px;font-family:var(--f-display);font-size:1.05rem}
+.box p{margin:0;font-size:.95rem;color:var(--muted)}
+.box.good{border-color:var(--good);background:var(--good-soft)}
+.box.bad{border-color:var(--bad);background:var(--bad-soft)}
+.box.good h4{color:var(--good)} .box.bad h4{color:var(--bad)}
+.box ul{margin:6px 0 0;padding-left:18px;font-size:.95rem}
+.goal{margin:-4px 0 16px;padding:8px 12px;border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:0 8px 8px 0;font-size:.95rem}
+.goal b{color:var(--accent)}
+.note{background:var(--accent-soft);border-radius:10px;padding:14px 16px;font-size:.95rem;margin:18px 0}
+.note b{color:var(--accent)}
+.tryit{border:2px dashed var(--hl);border-radius:12px;padding:14px 18px;margin:18px 0;font-size:.95rem}
+.tryit b{background:var(--hl);color:var(--hl-ink);padding:0 6px;border-radius:3px;margin-right:6px}
+.hl{background:var(--hl);color:var(--hl-ink);padding:0 4px;border-radius:3px;font-weight:700}
+
+.btn{font:inherit;font-weight:700;cursor:pointer;border-radius:9px;padding:10px 16px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);touch-action:manipulation}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn:focus-visible,.chip:focus-visible,.choice:focus-visible,.tool:focus-visible,.sent:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.small{padding:6px 12px;font-size:.85rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.finish{margin-top:36px;padding-top:20px;border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+.finish .done-msg{color:var(--good);font-weight:700}
+
+/* next-word bars */
+.nw{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.nw .stem{font-family:var(--f-mono);font-size:.95rem;margin:0 0 12px}
+.nw .stem span{background:var(--hl);color:var(--hl-ink);padding:0 6px;border-radius:3px}
+.nwbar{display:grid;grid-template-columns:110px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:.9rem;margin-bottom:6px}
+.nwbar .t{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.nwbar .t i{display:block;height:100%;background:var(--accent);border-radius:7px}
+.nwbar .p{font-variant-numeric:tabular-nums;color:var(--muted);text-align:right}
+
+/* spot the error */
+.spot-text{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px 18px;line-height:1.9}
+.sent{all:unset;cursor:pointer;border-radius:4px;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.sent:hover{background:var(--accent-soft)}
+.sent.flag{background:var(--hl);color:var(--hl-ink)}
+.sent.right{background:var(--good-soft);outline:2px solid var(--good)}
+.sent.miss{background:var(--bad-soft);outline:2px dashed var(--bad)}
+.sent.wrongflag{background:var(--bad-soft);text-decoration:line-through}
+.spot-why{display:grid;gap:8px;margin-top:12px}
+.spot-why div{font-size:.92rem;padding:10px 12px;border-radius:8px;background:var(--code);border-left:4px solid var(--line)}
+.spot-why div.e{border-left-color:var(--bad)} .spot-why div.t{border-left-color:var(--good)}
+
+/* GCSE builder */
+.gcse{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:14px 0}
+.gcse div{border-top:4px solid var(--c);padding:10px 0 0}
+.gcse b{font-family:var(--f-display);font-size:1.6rem;display:block;line-height:1;color:var(--c)}
+.gcse span{font-weight:700}
+.gcse p{font-size:.88rem;color:var(--muted);margin:4px 0 0}
+.builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:10px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.field label{font-weight:700;font-size:.9rem;display:flex;gap:8px;align-items:center}
+.field label i{width:10px;height:10px;border-radius:50%;background:var(--c);display:inline-block}
+.field small{color:var(--muted);font-size:.82rem}
+.opt{display:flex;gap:8px;align-items:center;font-size:.92rem;margin-bottom:6px}
+.opt input{width:18px;height:18px;accent-color:var(--accent)}
+textarea,input[type=text],input[type=search],select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+textarea{resize:vertical;min-height:58px}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.out{background:var(--code);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0;align-self:start;position:sticky;top:16px}
+.out pre{font-family:var(--f-mono);font-size:.86rem;white-space:pre-wrap;word-break:break-word;margin:0;line-height:1.55}
+.meter{display:flex;gap:6px}
+.meter span{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.meter span.on{background:var(--c)}
+.checks{list-style:none;padding:0;margin:0;font-size:.88rem;display:grid;gap:3px}
+.checks li::before{content:"○ ";color:var(--muted)}
+.checks li.ok::before{content:"● ";color:var(--good)}
+
+/* choice exercises */
+.round{border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.round .q{font-weight:700;margin:0 0 10px}
+.choices{display:grid;gap:8px}
+.choice{all:unset;cursor:pointer;display:block;border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;font-size:.95rem;line-height:1.5;touch-action:manipulation}
+.choice.mono{font-family:var(--f-mono);font-size:.84rem}
+.choice:hover{border-color:var(--ink)}
+.choice.right{border-color:var(--good);background:var(--good-soft)}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.choice[disabled]{cursor:default}
+.fb{margin:10px 0 0;font-size:.92rem;padding:10px 12px;border-radius:8px;background:var(--code)}
+
+/* chat mock */
+.chat{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;background:var(--code)}
+.msg{max-width:85%;padding:10px 14px;border-radius:12px;font-size:.93rem;line-height:1.5}
+.msg.you{justify-self:end;background:var(--accent);color:var(--paper);border-bottom-right-radius:4px}
+.msg.ai{justify-self:start;background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px}
+.msg small{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;opacity:.95;font-weight:700;margin-bottom:2px}
+.moves{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:12px 0}
+.move{border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.move b{font-family:var(--f-display)}
+.move pre{font-family:var(--f-mono);font-size:.8rem;white-space:pre-wrap;margin:0;background:var(--code);padding:8px;border-radius:6px;flex:1}
+
+/* chooser / tools */
+.engines{display:grid;gap:8px;margin:12px 0}
+.engines details{border:1px solid var(--line);border-radius:12px;padding:0;background:var(--paper,transparent)}
+.engines summary{cursor:pointer;padding:12px 16px;list-style:none;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.engines summary::-webkit-details-marker{display:none}
+.engines summary::before{content:"▸";color:var(--accent);font-weight:800}
+.engines details[open] summary::before{content:"▾"}
+.engines summary span{color:var(--muted);font-size:.9rem}
+.engines details p{margin:0;padding:0 16px 14px 34px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.chip{all:unset;cursor:pointer;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);font-size:.88rem;font-weight:700;touch-action:manipulation}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.answer-card{border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:12px;padding:16px 18px}
+.answer-card h4{margin:0 0 6px;font-family:var(--f-display);font-size:1.15rem}
+.answer-card p{margin:6px 0 0}
+.toolkinds{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.kind{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.kind h4{margin:0;font-family:var(--f-display);font-size:1.1rem}
+.kind .ex{font-size:.82rem;color:var(--accent);font-weight:700;margin:2px 0 8px}
+.kind dl{margin:0;font-size:.92rem}
+.kind dt{font-weight:700;margin-top:6px}
+.kind dd{margin:0;color:var(--muted)}
+
+/* library */
+.libbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0 6px}
+.libbar input{flex:1 1 220px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.card .meta{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.card .where{color:var(--accent)}
+.card h4{margin:0;font-family:var(--f-display);font-size:1.05rem}
+.card .row{margin-top:auto}
+.openai{text-decoration:none;display:inline-block}
+.card pre{font-family:var(--f-mono);font-size:.8rem;white-space:pre-wrap;word-break:break-word;background:var(--code);border-radius:8px;padding:10px;margin:0;flex:1}
+.empty{color:var(--muted);font-style:italic}
+
+/* teach */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:14px 0}
+.tool{all:unset;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:4px;touch-action:manipulation}
+.tool b{font-family:var(--f-display);font-size:1.02rem}
+.tool span{font-size:.8rem;color:var(--muted)}
+.tool[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.tool-detail{border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.tool-detail ol{padding-left:20px;margin:8px 0}
+.tool-detail li{margin-bottom:4px}
+.lvl{display:grid;gap:12px;margin-top:10px}
+.lvl input[type=range]{width:100%;accent-color:var(--accent)}
+.lvl-labels{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);font-weight:700}
+.passage{background:var(--code);border-radius:10px;padding:16px;min-height:120px}
+.passage p{margin:0}
+
+/* sort */
+.sort-item{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px}
+.sort-item.ok-right{border-color:var(--good);background:var(--good-soft)}
+.sort-item.ok-wrong{border-color:var(--bad);background:var(--bad-soft)}
+.sort-item p{margin:0;flex:1 1 260px;min-width:0}
+.sort-item .why{flex-basis:100%;font-size:.88rem;color:var(--muted)}
+.lamp{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.lamp.g{background:var(--good)} .lamp.a{background:var(--amber)} .lamp.r{background:var(--bad)}
+.score{font-family:var(--f-display);font-weight:800;font-size:2.4rem;font-variant-numeric:tabular-nums}
+
+/* AI levels */
+.levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.levels div{border-radius:12px;padding:14px;border:1px solid var(--line);border-top:5px solid var(--c)}
+.levels b{font-family:var(--f-display);font-size:1.05rem;display:block}
+.levels small{display:block;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--c);font-weight:700}
+.levels p{margin:6px 0 0;font-size:.88rem;color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .levels small{color:var(--ink)}}
+:root[data-theme="dark"] .levels small{color:var(--ink)}
+.task-out{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:10px}
+.task-out h4{margin:0 0 6px;font-family:var(--f-display)}
+.task-out .lv{display:inline-block;padding:2px 10px;border-radius:999px;font-weight:700;font-size:.85rem;color:#fff;background:var(--c)}
+
+/* checklist */
+.checklist{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:.95rem}
+.checklist input{width:18px;height:18px;margin-top:3px;accent-color:var(--good);flex:none}
+
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.show{opacity:1}
+
+@media (max-width:880px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  nav.rail{position:static;flex-direction:row;overflow-x:auto;overflow-y:visible;max-height:none;padding-bottom:6px}
+  nav.rail button{grid-template-columns:28px auto;white-space:nowrap}
+  nav.rail .tick,.rail-note,.rail-group{display:none}
+  .builder{grid-template-columns:minmax(0,1fr)}
+  .out{position:static}
+  .gcse{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .levels{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nwbar{grid-template-columns:80px minmax(0,1fr) 40px}
+}
+@media print{nav.rail,.finish,.toast{display:none}main section{display:block!important}.page{border:0;break-after:page}}
+
+/* ---- Abity look (navy and brass, Nov 2026): calm headings, no highlighter, navy header band ---- */
+h1,h2,h3{font-family:var(--f-display);letter-spacing:0}
+h1{font-weight:600;font-size:clamp(1.7rem,4vw,2.2rem);line-height:1.15}
+h2{font-weight:600}
+h3{font-weight:600}
+mark,h1 mark{background:none;color:inherit;padding:0}
+header.top,.top{background:var(--bar);color:#fff;border-bottom:none;box-shadow:0 0 0 100vmax var(--bar);clip-path:inset(0 -100vmax);padding-top:14px;padding-bottom:14px}
+header.top a,.top a,.top .brand,.top .brand b,.top h1{color:#fff}
+header.top small,.top small,.top .crumbs,.top .overall .lbl{color:rgba(255,255,255,.75)}
+.top .bar{background:rgba(255,255,255,.2)}
+.top .bar i{background:var(--brass)}
+.top .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.top .btn.ghost:hover{background:rgba(255,255,255,.12)}
+.top .brand b{font-family:var(--f-display);font-weight:600}
+.btn{border-radius:8px;border-width:1px}
+.panel,.tile,.card,.page{border-radius:10px;box-shadow:0 1px 2px rgba(27,36,51,.05)}
+.tile .ico{background:var(--hl);color:var(--hl-ink)}
+.tile h2{font-size:1.4rem}
+.adminbar{background:var(--brass);color:#fff}
+.eyebrow,.rail-group,.chip{letter-spacing:.06em}
+nav.rail .n{font-family:var(--f-body);font-weight:700}
+.wrap{padding-top:0}
+header.top{margin-top:0}
+</style>
+<style>.src{margin:0 0 .2rem;font-size:.95rem}.src a{color:#fff}.dl{display:inline-block;margin-top:8px;color:#fff!important}
+.made{margin:28px 0 90px;color:var(--muted);font-size:.95rem}.made a{color:var(--accent)}
+@media print{.made{margin-bottom:0}}</style>
+<script>
+(function () {
+  const KEY = "cpd-a11y";
+  const DEFAULTS = { size: 100, line: 0, letter: 0, font: "default", bg: "default", motion: false, assist: false };
+
+  const FONTS = {
+    default:  { label: "Default", css: null, url: null },
+    dyslexic: { label: "OpenDyslexic", css: "'OpenDyslexic', sans-serif", url: null },
+    lexend:   { label: "Lexend", css: "'Lexend', sans-serif", url: null },
+    atkinson: { label: "Atkinson Hyperlegible", css: "'Atkinson Hyperlegible', sans-serif", url: null },
+    comic:    { label: "Comic Neue", css: "'Comic Neue', sans-serif", url: null },
+    verdana:  { label: "Verdana", css: "Verdana, Geneva, sans-serif", url: null },
+    arial:    { label: "Arial", css: "Arial, Helvetica, sans-serif", url: null }
+  };
+
+  // Warm and pastel tints chosen from readability research (BDA guidance:
+  // dark, not black, text on off-white or tinted backgrounds).
+  const BGS = {
+    default:   { label: "Default",       bg: null,      card: null,      ink: null,      muted: null,      line: null },
+    cream:     { label: "Cream",         bg: "#FBF5E6", card: "#FFFCF3", ink: "#2A2215", muted: "#6B5F48", line: "#E8DFC8" },
+    peach:     { label: "Peach",         bg: "#FCE8DA", card: "#FFF3EB", ink: "#2E1F16", muted: "#755C4C", line: "#EED3C2" },
+    yellow:    { label: "Soft yellow",   bg: "#FCF6C9", card: "#FFFCE6", ink: "#2A2610", muted: "#6B6440", line: "#ECE3A6" },
+    orange:    { label: "Light orange",  bg: "#FDE3C4", card: "#FFF1E0", ink: "#2E1F0E", muted: "#7A5C38", line: "#F0CFA4" },
+    turquoise: { label: "Turquoise",     bg: "#D6F2EF", card: "#ECFAF8", ink: "#13302D", muted: "#4D6E6A", line: "#B5DFDA" },
+    blue:      { label: "Light blue",    bg: "#DCEBF7", card: "#EEF5FC", ink: "#152636", muted: "#4E6478", line: "#BDD4E8" },
+    lilac:     { label: "Lilac",         bg: "#ECE4F7", card: "#F6F1FC", ink: "#241A33", muted: "#62557A", line: "#D6C9EA" },
+    grey:      { label: "Soft grey",     bg: "#EDEDED", card: "#F7F7F7", ink: "#222222", muted: "#5E5E5E", line: "#D4D4D4" },
+    dark:      { label: "Dark",          bg: "#1A1B22", card: "#262833", ink: "#ECECF1", muted: "#A6A8B5", line: "#3A3D4B" },
+    contrast:  { label: "High contrast", bg: "#000000", card: "#111111", ink: "#FFFFFF", muted: "#DDDDDD", line: "#777777" }
+  };
+
+  const LINES = [null, 1.8, 2.1, 2.4];               // Normal, Loose, Looser, Very loose
+  const LINE_LABELS = ["Normal", "Loose", "Looser", "Very loose"];
+  const LETTERS = [null, "0.03em", "0.06em", "0.1em"];
+  const LETTER_LABELS = ["Normal", "Wide", "Wider", "Widest"];
+
+  let s;
+  try { s = Object.assign({}, DEFAULTS, JSON.parse(localStorage.getItem(KEY) || "{}")); }
+  catch (e) { s = Object.assign({}, DEFAULTS); }
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} };
+
+  // ---------- Styles for the button and panel ----------
+  const css = document.createElement("style");
+  css.textContent = `
+  #a11y-btn{position:fixed;right:18px;bottom:18px;z-index:9998;width:54px;height:54px;border-radius:50%;
+    border:none;background:#1E3A5F;color:#fff;font-size:26px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);
+    touch-action:manipulation;display:flex;align-items:center;justify-content:center}
+  #a11y-btn:focus-visible{outline:3px solid #FBBF24;outline-offset:3px}
+  #a11y-back{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:9998}
+  #a11y-panel{position:fixed;right:18px;bottom:84px;z-index:9999;width:340px;max-width:calc(100vw - 32px);
+    max-height:calc(100vh - 110px);overflow:auto;background:#fff;color:#1F2937;border-radius:16px;
+    box-shadow:0 20px 50px rgba(0,0,0,.3);padding:20px;font:16px/1.5 system-ui,sans-serif;letter-spacing:normal;word-spacing:normal}
+  #a11y-panel h2{font:700 1.15rem system-ui,sans-serif;margin:0 0 4px;color:#1F2937}
+  #a11y-panel .sub{color:#6B7280;font-size:.9rem;margin:0 0 14px}
+  #a11y-panel .grp{margin:0 0 16px}
+  #a11y-panel .lbl{font-weight:600;margin:0 0 6px;display:flex;justify-content:space-between}
+  #a11y-panel .lbl span{font-weight:400;color:#6B7280}
+  #a11y-panel .row{display:flex;gap:8px}
+  #a11y-panel button.opt{flex:1;padding:9px 6px;border:2px solid #E5E7EB;border-radius:10px;background:#fff;color:#1F2937;
+    cursor:pointer;font:600 15px system-ui,sans-serif;touch-action:manipulation}
+  #a11y-panel button.opt:hover{border-color:#1E3A5F}
+  #a11y-panel button.opt[aria-pressed=true]{border-color:#1E3A5F;background:#1E3A5F;color:#fff}
+  #a11y-panel .fonts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  #a11y-panel .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  #a11y-panel .sw{border:2px solid #D1D5DB;border-radius:10px;height:46px;cursor:pointer;font:600 11px system-ui,sans-serif;
+    display:flex;align-items:flex-end;justify-content:center;padding:3px;touch-action:manipulation}
+  #a11y-panel .sw[aria-pressed=true]{outline:3px solid #1E3A5F;outline-offset:2px}
+  #a11y-panel .toggle{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  #a11y-panel .toggle input{width:22px;height:22px;accent-color:#1E3A5F}
+  #a11y-panel .foot{display:flex;gap:8px;margin-top:6px}
+  #a11y-panel .foot button{flex:1;padding:11px;border-radius:10px;border:none;cursor:pointer;font:600 15px system-ui,sans-serif}
+  #a11y-panel .reset{background:#F3F4F6;color:#1F2937}
+  #a11y-panel .close{background:#1E3A5F;color:#fff}
+  .a11y-hidden{display:none!important}
+  @media (max-width:520px){#a11y-panel{right:16px;left:16px;width:auto}}
+  `;
+  document.head.appendChild(css);
+
+  const live = document.createElement("style");   // the student's chosen settings
+  live.id = "a11y-live";
+  document.head.appendChild(live);
+
+  const loaded = {};
+  function loadFont(k) {
+    const f = FONTS[k];
+    if (!f || !f.url || loaded[k]) return;
+    const l = document.createElement("link");
+    l.rel = "stylesheet"; l.href = f.url;
+    document.head.appendChild(l);
+    loaded[k] = true;
+  }
+
+  // ---------- Apply settings to the page ----------
+  function apply() {
+    const out = [];
+    const notPanel = ":not(#a11y-panel):not(#a11y-panel *)";
+    document.documentElement.style.fontSize = s.size === 100 ? "" : s.size + "%";
+    out.push(`body{font-size:${(16 * s.size) / 100}px!important}`);
+    if (LINES[s.line]) out.push(`body *${notPanel}{line-height:${LINES[s.line]}!important}`);
+    if (LETTERS[s.letter]) out.push(`body *${notPanel}{letter-spacing:${LETTERS[s.letter]}!important;word-spacing:0.12em!important}`);
+    const f = FONTS[s.font];
+    if (f && f.css) {
+      loadFont(s.font);
+      out.push(`body, body *${notPanel}{font-family:${f.css}!important}`);
+    }
+    const b = BGS[s.bg];
+    if (b && b.bg) {
+      out.push(`:root{--bg:${b.bg}!important;--card:${b.card}!important;--paper:${b.card}!important;--ink:${b.ink}!important;--muted:${b.muted}!important;--line:${b.line}!important}`);
+      out.push(`body{background:${b.bg}!important;color:${b.ink}!important}`);
+      out.push(`input,select,textarea,.card,.tile,.notice,dialog,.vbar{background:${b.card}!important;color:${b.ink}!important}`);
+    }
+    if (s.motion) out.push(`*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}`);
+    live.textContent = out.join("\n");
+  }
+
+  // ---------- Build the panel ----------
+  function build() {
+    const btn = document.createElement("button");
+    btn.id = "a11y-btn";
+    btn.setAttribute("aria-label", "Accessibility settings");
+    btn.setAttribute("aria-expanded", "false");
+    btn.textContent = "♿";
+
+    const back = document.createElement("div");
+    back.id = "a11y-back"; back.className = "a11y-hidden";
+
+    const p = document.createElement("div");
+    p.id = "a11y-panel"; p.className = "a11y-hidden";
+    p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Accessibility settings");
+    document.body.append(back, p, btn);
+
+    function render() {
+      const pressed = c => (c ? "true" : "false");
+      p.innerHTML = `
+        <h2>Make it easier to read</h2>
+        <p class="sub">Your choices are saved on this device.</p>
+
+        <div class="grp"><div class="lbl">Text size <span>${s.size}%</span></div>
+          <div class="row"><button class="opt" data-act="size" data-v="-10" aria-label="Smaller text">A−</button>
+          <button class="opt" data-act="size" data-v="10" aria-label="Bigger text">A+</button></div></div>
+
+        <div class="grp"><div class="lbl">Line spacing <span>${LINE_LABELS[s.line]}</span></div>
+          <div class="row">${LINE_LABELS.map((l, i) => `<button class="opt" data-act="line" data-v="${i}" aria-pressed="${pressed(s.line === i)}" title="${l}">${["≡", "☰", "⁝", "⋮"][i]}</button>`).join("")}</div></div>
+
+        <div class="grp"><div class="lbl">Letter spacing <span>${LETTER_LABELS[s.letter]}</span></div>
+          <div class="row">${LETTER_LABELS.map((l, i) => `<button class="opt" data-act="letter" data-v="${i}" aria-pressed="${pressed(s.letter === i)}" title="${l}" style="letter-spacing:${LETTERS[i] || "normal"}">abc</button>`).join("")}</div></div>
+
+        <div class="grp"><div class="lbl">Font</div>
+          <div class="fonts">${Object.entries(FONTS).map(([k, f]) => `<button class="opt" data-act="font" data-v="${k}" aria-pressed="${pressed(s.font === k)}" style="${f.css ? "font-family:" + f.css.replace(/"/g, "'") : ""}">${f.label}</button>`).join("")}</div></div>
+
+        <div class="grp"><div class="lbl">Background <span>${BGS[s.bg].label}</span></div>
+          <div class="swatches">${Object.entries(BGS).map(([k, b]) => `<button class="sw" data-act="bg" data-v="${k}" aria-pressed="${pressed(s.bg === k)}" aria-label="${b.label}" title="${b.label}"
+            style="background:${b.bg || "#F8F7FC"};color:${b.ink || "#1F2937"}">${k === "default" ? "Default" : "Aa"}</button>`).join("")}</div></div>
+
+        <div class="grp toggle"><label for="a11y-motion"><strong>Reduce motion</strong><br><span style="color:#6B7280;font-size:.9rem">Turns off animations</span></label>
+          <input type="checkbox" id="a11y-motion" ${s.motion ? "checked" : ""}></div>
+
+
+        <div class="foot"><button class="reset" data-act="reset">Reset</button><button class="close" data-act="close">Done</button></div>`;
+      for (const k in FONTS) loadFont(k === "default" ? null : k);   // preview fonts on their buttons
+    }
+
+    function open() {
+      render();
+      p.classList.remove("a11y-hidden"); back.classList.remove("a11y-hidden");
+      btn.setAttribute("aria-expanded", "true");
+      const first = p.querySelector("button"); if (first) first.focus();
+    }
+    function close() {
+      p.classList.add("a11y-hidden"); back.classList.add("a11y-hidden");
+      btn.setAttribute("aria-expanded", "false"); btn.focus();
+    }
+
+    btn.onclick = () => (p.classList.contains("a11y-hidden") ? open() : close());
+    back.onclick = close;
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !p.classList.contains("a11y-hidden")) close(); });
+
+    p.addEventListener("click", e => {
+      const t = e.target.closest("[data-act]"); if (!t) return;
+      const act = t.dataset.act, v = t.dataset.v;
+      if (act === "close") return close();
+      if (act === "reset") s = Object.assign({}, DEFAULTS);
+      if (act === "size") s.size = Math.min(150, Math.max(70, s.size + Number(v)));
+      if (act === "line") s.line = Number(v);
+      if (act === "letter") s.letter = Number(v);
+      if (act === "font") s.font = v;
+      if (act === "bg") s.bg = v;
+      save(); apply(); render();
+      const again = p.querySelector(`[data-act="${act}"][data-v="${v}"]`) || p.querySelector(`[data-act="${act}"]`);
+      if (again) again.focus();
+    });
+    p.addEventListener("change", e => {
+      if (e.target.id === "a11y-motion") { s.motion = e.target.checked; save(); apply(); }
+    });
+  }
+
+  apply();   // apply straight away so the page doesn't flash
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
+  else build();
+})();
+</script>
+<script src="/js/count.js" data-open="ai-for-teachers" defer></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <p class="src"><a href="/resources#ai-training">Chris Eccles, Resources</a></p>
+      <h1>AI for <mark>Teachers</mark></h1>
+      <a class="dl" href="/downloads/ai-for-teachers" download="AI-for-teachers.html" data-count="ai-for-teachers">Download it to share with staff</a>
+    </div>
+    <div class="overall" aria-live="polite">
+      <div class="lbl"><span>Your progress</span><span id="pct"></span></div>
+      <div class="bar"><i id="pbar"></i></div>
+      <button type="button" class="btn ghost small" style="margin-top:10px;width:100%" title="Change font, text size, background colour and contrast" onclick="var a=document.getElementById('a11y-btn');if(a)a.click()"><span aria-hidden="true" style="font-family:Georgia,serif;font-weight:700">Aa</span> Reading options</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Course modules" id="rail"></nav>
+
+    <main id="main">
+
+      <!-- 1 -->
+      <section id="m1" data-title="How AI works" data-group="Foundations">
+        <div class="page">
+          <div class="eyebrow" data-time="15 minutes"></div>
+          <h2>How AI works, and why it gets things wrong</h2>
+    <p class="goal"><b>You'll be able to</b> explain how a large language model produces an answer, and why it can be confidently wrong.</p>
+          <p class="lead">You don't need to understand the maths, but one idea explains almost everything about using AI well: a chatbot writes the most <i>likely</i> next words, not the most <i>true</i> ones.</p>
+
+          <h3>A very well-read autocomplete</h3>
+          <p>Tools like Copilot, ChatGPT, Gemini and Claude are <b>large language models</b>. They learned patterns from huge amounts of text, and when you ask a question they build an answer one word at a time, each time choosing a likely continuation. Usually likely and true are the same thing. Sometimes they aren't.</p>
+          <div class="nw" aria-label="Example of next-word probabilities">
+            <p class="stem">The Great Fire of London started in a bakery on <span>…</span></p>
+            <div id="nw1"></div>
+          </div>
+          <p>When the right answer is common in its training, the model is reliable. When a fact is rare, recent, very specific or local to your school, it may produce something that <i>sounds</i> right instead. This is called a <span class="hl">hallucination</span>, and it is delivered just as confidently as a correct answer.</p>
+
+          <h3>What it's good at, and where to watch out</h3>
+          <div class="grid2">
+            <div class="box good"><h4>Strong at</h4><ul><li>First drafts: letters, worksheets, plans</li><li>Rewording, simplifying, summarising</li><li>Generating lots of examples or questions</li><li>Changing format: notes into a table, text into a quiz</li><li>Explaining a concept several different ways</li><li>Writing simple code and interactive pages</li></ul></div>
+            <div class="box bad"><h4>Watch out for</h4><ul><li>Made-up facts, quotes, statistics and references</li><li>Out-of-date information</li><li>Exam-board specifics and mark schemes</li><li>Maths and multi-step working (check every step)</li><li>Bias and stereotypes from its training text</li><li>Anything about your pupils, school or local area</li></ul></div>
+          </div>
+
+          <h3>Try it: spot the hallucinations</h3>
+          <p>An AI was asked for a short paragraph for Year 7 on the Great Fire of London. Tap any sentence you think is wrong, then press <b>Check</b>.</p>
+          <div class="spot-text" id="spot1"></div>
+          <div class="row" style="margin-top:10px"><button class="btn small" id="spot1-check">Check</button><button class="btn ghost small" id="spot1-reset">Reset</button><span id="spot1-score" class="mono"></span></div>
+          <div class="spot-why" id="spot1-why"></div>
+          <div class="note"><b>The lesson:</b> the errors sit right next to true facts, in the same confident voice, and the strangest-sounding claim (the cheese) is the true one. You can't tell by tone. You have to check.</div>
+
+          <h3>Quick check</h3>
+          <div id="q-m1"></div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m1">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 2 -->
+      <section id="m2" data-title="Different tools, different strengths" data-group="Foundations">
+        <div class="page">
+          <div class="eyebrow" data-time="20 minutes"></div>
+          <h2>Different tools, different strengths</h2>
+    <p class="goal"><b>You'll be able to</b> choose the right AI tool for a task.</p>
+          <p class="lead">Copilot, Gemini, Claude and ChatGPT are made by different companies, trained differently and built into different products. They overlap a lot, but each has things it does noticeably better. Confident users pick the tool for the job.</p>
+
+          <h3>Why they differ</h3>
+          <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+            <div class="box"><h4>Where it lives</h4><p>Copilot is inside Outlook, Word and Teams, so it can work with your email and files. Gemini sits inside Google's apps. Others live in their own website or app.</p></div>
+            <div class="box"><h4>What it can make</h4><p>All write text. Some make images, some show a live preview of the web page they build, some can talk out loud or make an audio summary.</p></div>
+            <div class="box"><h4>What it reads</h4><p>Some search the web, some work from files you attach, and some answer <i>only</i> from the sources you give them, which cuts down made-up facts.</p></div>
+            <div class="box"><h4>How it's protected</h4><p>Your school account comes with a data agreement. A personal account on another site doesn't, so what you can put in is different.</p></div>
+          </div>
+
+          <h3>Who's good at what</h3>
+          <p>Click a tool to see where it shines and when to reach for something else.</p>
+          <div class="chips" id="models" role="group" aria-label="Choose a tool"></div>
+          <div class="answer-card" id="model-out" aria-live="polite"></div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Snapshot from autumn 2026. These tools gain new features every few months, so treat this as a starting point and try things for yourself.</p>
+
+          <h3>One teacher's toolkit</h3>
+          <div class="chat">
+            <div class="msg ai"><small>Emails and admin</small><b>Copilot</b> — it's already in Outlook and Teams, it can see the thread I'm replying to, and it's covered by the school's data protection.</div>
+            <div class="msg ai"><small>Images</small><b>Gemini</b> — strong at making and editing pictures: an illustration for a worksheet, a diagram style, a background for a slide.</div>
+            <div class="msg ai"><small>Interactive resources</small><b>Claude</b> — good at writing longer, working code, and it shows a live preview of the page as it builds it, so I can test a quiz straight away.</div>
+            <div class="msg ai"><small>Revising from my own notes</small><b>NotebookLM</b> — it only answers from the documents I upload and shows where each answer came from.</div>
+          </div>
+          <div class="note"><b>The catch:</b> only Copilot (with your school account) is covered by the school's agreement. Anything you put into other tools must contain <b>no pupil or staff personal data</b>, and you should check the school's AI policy says that tool is OK to use.</div>
+
+          <h3>A warning about AI images</h3>
+          <div class="grid2">
+            <div class="box bad"><h4>Text and labels</h4><p>Image generators often misspell words or put labels in the wrong place. Generate the picture, then add labels yourself in PowerPoint or Word.</p></div>
+            <div class="box bad"><h4>Accuracy</h4><p>A "Roman fort" or "plant cell" can look convincing and still be wrong. Check it as carefully as you'd check text.</p></div>
+            <div class="box bad"><h4>Real people</h4><p>Never generate or edit images of pupils, colleagues or other real people.</p></div>
+          </div>
+
+          <h3>Try it: match the job to the tool</h3>
+          <div id="q-match"></div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m2">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 2b -->
+      <section id="engines" data-title="Who's really answering?" data-group="Foundations">
+        <div class="page">
+          <div class="eyebrow" data-time="10 minutes"></div>
+          <h2>Who's really answering?</h2>
+    <p class="goal"><b>You'll be able to</b> tell which company's model sits under a 'teacher' AI tool, and what that means for quality and data.</p>
+          <p class="lead">There are hundreds of AI tools for teachers, but only a handful of companies make the AI models underneath them. Many "teacher" tools are a friendly front end on top of ChatGPT's, Claude's or Gemini's engine.</p>
+
+          <h3>Engines and cars</h3>
+          <p>Think of the <b>model</b> as the engine and the <b>tool</b> as the car built around it. A few companies build engines: OpenAI (the GPT models behind ChatGPT), Anthropic (Claude), Google (Gemini), Meta (Llama) and a few others. Everyone else builds cars: they add templates, buttons, a curriculum or a school login, then send what you type to one of those engines and show you its reply.</p>
+          <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+            <div class="box good"><h4>What the car adds</h4><ul><li>Ready-made templates for common teacher jobs</li><li>Your curriculum or a bank of real lessons to work from, which can cut down made-up facts</li><li>Safety filters and settings suited to schools</li></ul></div>
+            <div class="box bad"><h4>What it can't change</h4><ul><li>The engine's strengths and blind spots: it can still hallucinate</li><li>Its knowledge cut-off date</li><li>"Made for teachers" doesn't mean more accurate</li></ul></div>
+          </div>
+
+          <h3>What's under the bonnet?</h3>
+          <p>Open each one to see what it runs on.</p>
+          <div class="engines">
+            <details><summary><b>Microsoft Copilot</b> <span>built into Microsoft 365</span></summary><p>Microsoft doesn't build the main model itself. Copilot runs on OpenAI's GPT models, and since 2025 Microsoft has also added Anthropic's Claude models to some Copilot apps. During 2026 Microsoft changed which model is the default more than once. Your school's IT team controls which ones are switched on.</p></details>
+            <details><summary><b>Aila</b> <span>Oak National Academy's lesson assistant</span></summary><p>Runs on OpenAI's GPT-4o, according to Oak's entry in the government's algorithmic transparency records. It works from Oak's own bank of lessons, which is a big part of why its plans stay on-curriculum.</p></details>
+            <details><summary><b>MagicSchool</b> <span>teacher tool collection</span></summary><p>Uses models from several companies, including OpenAI, Anthropic and Google, and Adobe's Firefly for images. It picks different engines for different tools.</p></details>
+            <details><summary><b>Khanmigo</b> <span>Khan Academy's tutor</span></summary><p>Built on OpenAI's GPT models. It was one of the first education tools launched on GPT-4, in 2023.</p></details>
+          </div>
+          <p style="font-size:.85rem;color:var(--muted);margin-top:8px">Snapshot from autumn 2026. Companies swap engines often, sometimes without announcing it, so check a tool's own help pages for the current picture.</p>
+
+          <h3>Why this matters to you</h3>
+          <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">
+            <div class="box"><h4>Your text goes further</h4><p>What you type goes to the tool's company <i>and</i> the model company. Look for a list of "sub-processors" in its privacy information, and never put pupil or staff personal data into a tool the school hasn't approved.</p></div>
+            <div class="box"><h4>Don't pay twice</h4><p>Before buying a teacher tool, try the same job in Copilot with a good prompt. Often the engine is the same and the difference is the template.</p></div>
+            <div class="box"><h4>It can change overnight</h4><p>If a tool switches engine, the same request can give noticeably different results. More on this in <i>Drift</i>.</p></div>
+          </div>
+          <div class="note"><b>The one question to ask</b> about any new AI tool: <i>"Which model does it use, and where does what I type go?"</i> A trustworthy company answers that plainly.</div>
+
+          <h3>Quick check</h3>
+          <div id="q-engines"></div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="engines">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 3 -->
+      <section id="m3" data-title="Copilot at school" data-group="Foundations">
+        <div class="page">
+          <div class="eyebrow" data-time="20 minutes"></div>
+          <h2>Copilot: AI with your school account</h2>
+    <p class="goal"><b>You'll be able to</b> use Copilot with your school account and its data protection.</p>
+          <p class="lead">Copilot is the AI assistant built into Microsoft 365, so it's the one to reach for first if that's what your school uses. If your school has approved a different tool, use that one in the same way. Everything else in this course works in Copilot too.</p>
+
+          <h3>Where to find it</h3>
+          <div class="grid2">
+            <div class="box"><h4>Copilot Chat</h4><p>Open <code>m365.cloud.microsoft</code> and sign in with your school account. Also in Teams and in the Edge sidebar.</p></div>
+            <div class="box"><h4>Teach</h4><p>The teacher area inside the Microsoft 365 Copilot app: lesson plans, quizzes, rubrics, flashcards and content modifiers. Direct link: <code>m365.cloud.microsoft/teach</code>.</p></div>
+            <div class="box"><h4>Inside your apps</h4><p>Depending on the school's licence, Copilot also appears in Word, PowerPoint, Excel, Forms and OneNote, and can work with your own files.</p></div>
+          </div>
+
+          <h3>Check you are protected</h3>
+          <p>Always sign in with your <b>school</b> Microsoft account, not a personal one. When you are signed in correctly, Copilot Chat shows a <span class="hl">green shield</span> or "Protected" label. That means enterprise data protection applies: your prompts are not used to train the underlying AI models and stay within the school's Microsoft 365 boundary.</p>
+          <ul>
+            <li><b>Copilot Chat</b> and <b>Teach</b> are included for staff with a Microsoft 365 Education licence, at no extra cost.</li>
+            <li>A paid <b>Microsoft 365 Copilot</b> licence adds deeper integration that can draw on your emails, files and meetings.</li>
+            <li>Features roll out regularly, so your screen may look slightly different from what is described here.</li>
+          </ul>
+          <div class="tryit"><b>Try it</b> Type <code>/</code> in the Copilot Chat box and pick one of your OneDrive files, then ask "Turn this into a 10-question retrieval quiz for [Year X]". Copilot works from your material, not just the internet.</div>
+
+          <h3>Using Teach</h3>
+          <p>Teach gives you guided forms instead of a blank prompt box, which is a gentle way in if prompt writing feels daunting. Select a tool below to see how it works.</p>
+          <div class="tools" id="tools" role="group" aria-label="Teach tools"></div>
+          <div class="tool-detail" id="tool-detail" aria-live="polite"></div>
+
+          <h3>See it: change the reading level</h3>
+          <p>One of the most useful jobs for any AI tool is rewriting the same content at different reading levels, so every pupil in a mixed class can access it. Drag the slider.</p>
+          <div class="lvl">
+            <input type="range" id="lvl" min="0" max="2" step="1" value="1" aria-label="Reading level">
+            <div class="lvl-labels"><span>Simpler (KS2)</span><span>Original (KS3)</span><span>Stretch (GCSE)</span></div>
+            <div class="passage" id="passage" aria-live="polite"></div>
+          </div>
+
+          <h3>Quick check</h3>
+          <div id="q-m3"></div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m3">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 4 -->
+      <section id="m4" data-title="Writing prompts" data-group="Getting good results">
+        <div class="page">
+          <div class="eyebrow" data-time="20 minutes"></div>
+          <h2>Writing prompts that work</h2>
+    <p class="goal"><b>You'll be able to</b> write prompts that get usable results first time.</p>
+          <p class="lead">AI only knows what you tell it. A vague prompt gets a generic answer pitched at nobody in particular. Five ingredients turn a vague request into a useful one, in any tool.</p>
+
+          <div class="gcse">
+            <div style="--c:#6b4fbb"><b>R</b><span>Role</span><p>Who should it act as?</p></div>
+            <div style="--c:#1f5fae"><b>G</b><span>Goal</span><p>What do you want made?</p></div>
+            <div style="--c:#1d8a8a"><b>C</b><span>Context</span><p>Who is it for, and why?</p></div>
+            <div style="--c:#b8771b"><b>S</b><span>Source</span><p>What should it draw on?</p></div>
+            <div style="--c:#a2407a"><b>E</b><span>Expectations</span><p>Format, length, tone.</p></div>
+          </div>
+          <p style="font-size:.92rem;color:var(--muted)">Microsoft's guidance calls the last four "Goal, Context, Source, Expectations". Adding a role is a simple extra that helps in every tool.</p>
+
+          <h3>Try it: build a prompt</h3>
+          <p>Fill in each ingredient. The prompt updates as you type, and the checklist shows what is still missing. An example is loaded to start you off.</p>
+          <div class="builder">
+            <div>
+              <div class="field" style="--c:#6b4fbb"><label for="b-role"><i></i>Role</label><input type="text" id="b-role"><small>e.g. "an experienced Year 6 teacher", "a GCSE chemistry examiner".</small></div>
+              <div class="field" style="--c:#1f5fae"><label for="b-goal"><i></i>Goal</label><textarea id="b-goal"></textarea><small>Start with a verb: create, write, draft, plan, rewrite.</small></div>
+              <div class="field" style="--c:#1d8a8a"><label for="b-ctx"><i></i>Context</label><textarea id="b-ctx"></textarea><small>Year group, prior knowledge, needs, where it fits in the scheme of work.</small></div>
+              <div class="field" style="--c:#b8771b"><label for="b-src"><i></i>Source</label><textarea id="b-src"></textarea><small>A spec point, your attached file, a textbook chapter, a reading.</small></div>
+              <div class="field" style="--c:#a2407a"><label for="b-exp"><i></i>Expectations</label><textarea id="b-exp"></textarea><small>Number of items, format (table, bullet list), tone, answers included?</small></div>
+              <label class="opt"><input type="checkbox" id="b-ask"> End with "Ask me any questions you need before you start."</label>
+              <label class="opt"><input type="checkbox" id="b-uk" checked> Use UK spelling and terminology</label>
+              <div class="row" style="margin-top:8px"><button class="btn ghost small" id="b-example">Load a different example</button><button class="btn ghost small" id="b-clear">Clear</button></div>
+            </div>
+            <div class="out">
+              <div class="row" style="justify-content:space-between"><b>Your prompt</b><button class="btn small" id="b-copy">Copy prompt</button></div>
+              <pre id="b-out"></pre>
+              <div class="meter" id="b-meter"><span style="--c:#6b4fbb"></span><span style="--c:#1f5fae"></span><span style="--c:#1d8a8a"></span><span style="--c:#b8771b"></span><span style="--c:#a2407a"></span></div>
+              <ul class="checks" id="b-checks"></ul>
+            </div>
+          </div>
+
+          <h3>Habits of confident users</h3>
+          <div class="grid2">
+            <div class="box"><h4>Show an example</h4><p>Paste one question you like and say "write ten more in this style". Examples beat descriptions.</p></div>
+            <div class="box"><h4>Give it your material</h4><p>Attach or paste your scheme of work, spec points or a resource so it works from what you teach.</p></div>
+            <div class="box"><h4>Say what to avoid</h4><p>"No American spellings", "don't use the word 'delve'", "avoid questions that need a calculator".</p></div>
+            <div class="box"><h4>Ask it to ask you</h4><p>End with "Ask me any questions you need first." It often spots gaps you hadn't.</p></div>
+            <div class="box"><h4>One job per prompt</h4><p>A plan, then the slides, then the quiz. Big all-in-one requests get shallow results.</p></div>
+            <div class="box"><h4>Save winners</h4><p>Keep prompts that work in a OneNote page or document and reuse them for the next topic.</p></div>
+          </div>
+
+          <h3>Spot the stronger prompt</h3>
+          <div id="spot"></div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m4">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 5 -->
+      <section id="m5" data-title="Conversations, not commands" data-group="Getting good results">
+        <div class="page">
+          <div class="eyebrow" data-time="15 minutes"></div>
+          <h2>Conversations, not commands</h2>
+    <p class="goal"><b>You'll be able to</b> steer a conversation to improve an answer.</p>
+          <p class="lead">The first answer is a first draft. The biggest difference between people who find AI useful and people who don't is that the useful ones keep talking to it.</p>
+
+          <h3>A typical first draft</h3>
+          <div class="chat">
+            <div class="msg you"><small>You</small>Create a worksheet on photosynthesis for Year 8 with 10 questions and answers.</div>
+            <div class="msg ai"><small>AI</small>Here's a worksheet on photosynthesis! 1. Define photosynthesis and explain its significance in the biosphere. 2. Analyze the role of chlorophyll in the light-dependent reactions… <i>(ten questions follow, several at A-level standard, American spellings, answers mixed in with the questions)</i></div>
+          </div>
+          <p>Not bad, not usable. Don't start again: tell it what to change. It keeps everything you've already said.</p>
+
+          <h3>Choose the best follow-up</h3>
+          <div id="q-m5"></div>
+
+          <h3>Follow-up moves worth knowing</h3>
+          <p>Copy these into any chat. They work in every tool.</p>
+          <div class="moves" id="moves"></div>
+
+          <div class="note"><b>Know when to restart:</b> if a conversation has gone round in circles or picked up a wrong idea it won't let go of, open a fresh chat and paste in your best version of the prompt with what you've learned.</div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m5">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 5b -->
+      <section id="drift" data-title="Drift: when answers wander" data-group="Getting good results">
+        <div class="page">
+          <div class="eyebrow" data-time="10 minutes"></div>
+          <h2>Drift: when answers wander</h2>
+    <p class="goal"><b>You'll be able to</b> spot the two kinds of drift, within a chat and over time, and correct for them.</p>
+          <p class="lead">Ever noticed a chat that started brilliantly slowly getting worse? Or a prompt that worked perfectly last term giving something different now? That's <span class="hl">drift</span>, and it comes in two kinds.</p>
+
+          <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+            <div class="box"><h4>1. Conversation drift</h4><p>In a long chat, the AI gradually loses hold of what you asked for at the start. It rereads the whole conversation every time it replies, and the longer that gets, the less weight your early instructions carry. Very long chats can go past its working memory (its <b>context window</b>), and the oldest messages are dropped or squashed into a summary.</p><p>It also treats its own earlier answers as facts. One small mistake early on gets built on, reply after reply.</p></div>
+            <div class="box"><h4>2. Model drift</h4><p>The tool itself changes. Companies update their models every few months, and some tools swap to a different company's engine altogether (see <i>Who's really answering?</i>). The same prompt can give a different style, length or quality next term, and features move or disappear.</p></div>
+          </div>
+
+          <h3>Spot the drift</h3>
+          <p>A teacher set clear rules at the start of a chat, then made worksheet after worksheet in it.</p>
+          <div class="chat">
+            <div class="msg you"><small>You · message 1</small>Make me Year 8 worksheets on forces. UK spelling, reading age about 11, 8 questions each, answers in a separate key at the end.</div>
+            <div class="msg ai"><small>AI · reply 1</small>Here's your first worksheet on balanced and unbalanced forces… <i>(perfect: Year 8 level, UK spelling, answer key at the end)</i></div>
+            <div class="msg you"><small>You · message 23</small>Great, now one on friction please.</div>
+            <div class="msg ai"><small>AI · reply 23</small>Here's a worksheet on friction! 1. Analyze how the coefficient of friction affects… (Answer: μ = F/N) 2. Explain why tires with less tread… <i>(12 questions, American spelling, answers mixed in)</i></div>
+          </div>
+          <p>Every rule from message 1 has worn off: the level, the spelling, the number of questions and where the answers go. Nothing went wrong in a single step. It drifted.</p>
+
+          <h3>Signs your chat is drifting</h3>
+          <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+            <div class="box bad"><h4>It forgets your rules</h4><p>Spelling, level, format or length creep back to its own defaults.</p></div>
+            <div class="box bad"><h4>It repeats or contradicts itself</h4><p>The same questions come back, or it says the opposite of an earlier answer.</p></div>
+            <div class="box bad"><h4>Old mistakes return</h4><p>Something you corrected earlier reappears, stated confidently.</p></div>
+          </div>
+
+          <h3>How to keep it on track</h3>
+          <ul>
+            <li><b>One job per chat.</b> A new worksheet or topic gets a new chat.</li>
+            <li><b>Restate the rules</b> with each big request: "Same rules as before: Year 8, UK spelling, answers separate."</li>
+            <li><b>Check what it remembers:</b> ask "List the rules you're following for these worksheets." Fix anything missing.</li>
+            <li><b>Restart with a summary</b> when it drifts. Ask for one, then paste it into a fresh chat:</li>
+          </ul>
+          <div class="move"><b>Fresh-start summary</b><pre id="drift-prompt">Summarise everything we've agreed in this chat (the audience, level, style, rules and what a good result looks like) as a single prompt I can paste into a new chat to carry on.</pre><button class="btn ghost small" id="drift-copy">Copy</button></div>
+          <div class="note"><b>For model drift:</b> keep your best prompts in a document with the date you last tested them, and try them again at the start of each term. If the results have changed, tweak the prompt rather than assuming you've done something wrong.</div>
+
+          <h3>Quick check</h3>
+          <div id="q-drift"></div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="drift">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 6 -->
+      <section id="m6" data-title="Planning & resources" data-group="Using AI in your work">
+        <div class="page">
+          <div class="eyebrow" data-time="20 minutes"></div>
+          <h2>Planning and creating resources</h2>
+    <p class="goal"><b>You'll be able to</b> adapt tested prompts to plan lessons and make resources, and check what comes back.</p>
+          <p class="lead">A starter library of tested prompts. Copy one, swap the <span class="hl">[square-bracket]</span> parts for your class and topic, and paste it into Copilot or any other tool.</p>
+
+          <div class="libbar">
+            <input type="search" id="lib-search" placeholder="Search prompts, e.g. quiz, letter, revision" aria-label="Search prompts">
+          </div>
+          <div class="chips" id="lib-chips" role="group" aria-label="Filter prompts"></div>
+          <div class="lib" id="lib"></div>
+
+          <div class="note"><b>Workflow tip:</b> ask for the resource, then in the same chat ask it to "check this for factual errors and anything above a Year [X] reading level". It won't catch everything, but it often flags its own slips.</div>
+          <div class="tryit"><b>Try it</b> Pick one prompt for a lesson you're teaching next week. Run it, follow up at least twice using a move from Module 5, and compare the final version with the first.</div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m6">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <section id="ideas" data-title="Ideas by subject" data-group="Using AI in your work">
+        <div class="page">
+          <div class="eyebrow" data-time="Browse"></div>
+          <h2>Ideas by subject</h2>
+    <p class="goal"><b>You'll be able to</b> find AI ideas for your subject.</p>
+          <p class="lead">The quickest way to get good with AI is to see what other teachers do with it. Pick your subject, find an idea you like, copy the prompt and try it on next week's lesson.</p>
+
+          <div class="libbar">
+            <input type="search" id="idea-search" placeholder="Search ideas, e.g. quiz, timeline, speaking" aria-label="Search ideas">
+            <select id="idea-tool" aria-label="Filter by tool" style="flex:0 1 200px"></select>
+          </div>
+          <div class="chips" id="idea-subjects" role="group" aria-label="Choose a subject"></div>
+          <p id="idea-count" style="font-size:.88rem;color:var(--muted);margin:0 0 10px"></p>
+          <div class="lib" id="idea-list"></div>
+
+          <div class="note"><b>Tool badges</b> show the tool that tends to do that job best, and the <b>Open in…</b> button copies the prompt and opens that tool so you can paste it straight in. "Any tool" means Copilot will do it well, so start there. For other tools, check the school's AI policy and keep personal data out.</div>
+          <div class="tryit"><b>Try it</b> Find one idea from your own subject and one from a completely different subject that you could borrow. The best ideas often travel.</div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="ideas">Mark module complete</button></div>
+        </div>
+      </section>
+
+
+      <!-- 7 -->
+      <section id="m7" data-title="Assessment & feedback" data-group="Using AI in your work">
+        <div class="page">
+          <div class="eyebrow" data-time="15 minutes"></div>
+          <h2>Assessment and feedback</h2>
+    <p class="goal"><b>You'll be able to</b> use AI to support assessment and feedback without handing over judgement.</p>
+          <p class="lead">AI can take a lot of the legwork out of assessment: writing questions, model answers and whole-class feedback. Judging individual pupils' work is where you need to be most careful.</p>
+
+          <div class="grid2">
+            <div class="box"><h4>Before assessment</h4><p>Question banks, hinge questions, exam-style questions in your board's command words, model answers at different grades.</p></div>
+            <div class="box"><h4>After marking</h4><p>Turn your notes on common errors into a whole-class feedback sheet, re-teach activities and targeted practice.</p></div>
+            <div class="box"><h4>You make the judgement</h4><p>AI can suggest, but the mark and the professional judgement stay with you. You are accountable for both.</p></div>
+          </div>
+
+          <h3>Sort it: green, amber or red?</h3>
+          <p>Decide how sensible each use is. <span class="lamp g"></span>Go ahead <span class="lamp a"></span>Only with care <span class="lamp r"></span>Don't</p>
+          <div id="sort3"></div>
+          <div class="row" style="margin-top:8px"><span id="sort3-score" class="mono"></span></div>
+
+          <div class="note"><b>AI detectors:</b> tools that claim to detect AI-written text are unreliable and can wrongly accuse pupils, especially those writing in a second language. Never treat a detector's score as evidence on its own. Follow your school's and the exam boards' procedures instead.</div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m7">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 8 -->
+      <section id="m8" data-title="Making interactive resources" data-group="Using AI in your work">
+        <div class="page">
+          <div class="eyebrow" data-time="20 minutes"></div>
+          <h2>Making interactive resources</h2>
+    <p class="goal"><b>You'll be able to</b> make an interactive resource with AI.</p>
+          <p class="lead">AI can now write small working web pages: quizzes, sorting activities, flashcards, simulations. You describe it; it builds it. No coding knowledge needed, though some patience helps.</p>
+
+          <h3>What's possible</h3>
+          <div class="grid2">
+            <div class="box"><h4>Self-marking quizzes</h4><p>Multiple choice or typed answers with instant feedback and an explanation for each question.</p></div>
+            <div class="box"><h4>Sort and match</h4><p>Drag cards into categories, match terms to definitions, put events in order.</p></div>
+            <div class="box"><h4>Explorers</h4><p>A slider that changes a graph, a circuit you can switch, a timeline you can click through.</p></div>
+            <div class="box"><h4>Whole worksheets</h4><p>Like this course: sections, answer boxes, progress saved in the browser.</p></div>
+          </div>
+
+          <h3>How to do it</h3>
+          <ol>
+            <li><b>Describe it clearly:</b> who it's for, what pupils do, what feedback they get, and that you want <b>one single HTML file</b>.</li>
+            <li><b>Preview it:</b> several chatbots can show a working preview of the page they write (sometimes called a canvas or an artifact). Otherwise, save the code as a file ending <code>.html</code> and open it in your browser.</li>
+            <li><b>Test it as a pupil:</b> answer some questions wrongly on purpose, try it on a phone.</li>
+            <li><b>Ask for fixes:</b> "The drag and drop doesn't work on an iPad", "Make the text bigger", "Question 4's answer is wrong, it should be…".</li>
+          </ol>
+
+          <h3>Starter prompt</h3>
+          <div class="out" style="position:static">
+            <div class="row" style="justify-content:space-between"><b>Interactive quiz prompt</b><button class="btn small" id="int-copy">Copy prompt</button></div>
+            <pre id="int-prompt">Create a single, self-contained HTML file (all CSS and JavaScript inside it, nothing loaded from other websites) for a [10]-question interactive quiz for [Year 9] on [topic].
+
+- Mix multiple choice and short typed answers.
+- After each answer, show whether it was right and a one-sentence explanation.
+- Show a score at the end with a "Try again" button that shuffles the questions.
+- Large, clear text and buttons that work on phones, tablets and with a keyboard.
+- Do not collect, store or send any data.
+- Use UK spelling.
+
+Here are the facts the questions must be based on: [paste your notes or spec points].</pre>
+          </div>
+
+          <h3>Before you share it</h3>
+          <ul class="checklist" id="int-checks"></ul>
+          <div class="note"><b>Sharing:</b> use your school's approved routes for sharing files with pupils. A good habit is to share it with your department too, so colleagues can reuse it.</div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m8">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 9 -->
+      <section id="m9" data-title="Pupils and AI" data-group="Responsibility">
+        <div class="page">
+          <div class="eyebrow" data-time="15 minutes"></div>
+          <h2>Pupils and AI</h2>
+    <p class="goal"><b>You'll be able to</b> set clear expectations for AI use on each task, so pupils use it to think more, not less.</p>
+          <p class="lead">Pupils are already using AI. The question is whether they use it to think more or to think less. Being clear about what's allowed on each task makes a big difference.</p>
+
+          <h3>Be clear about the level of AI allowed</h3>
+          <div class="levels">
+            <div style="--c:#b4372f"><small>Level 0</small><b>No AI</b><p>Done independently, often in class. Tests what pupils can do on their own.</p></div>
+            <div style="--c:#a86400"><small>Level 1</small><b>AI for ideas</b><p>Brainstorm or plan with AI, then write it yourself. Note what you used.</p></div>
+            <div style="--c:#1f5fae"><small>Level 2</small><b>AI as a tutor</b><p>AI explains, quizzes and gives feedback, but doesn't write the work.</p></div>
+            <div style="--c:#1d7a4c"><small>Level 3</small><b>AI as a collaborator</b><p>AI drafts are allowed; pupils must critique, improve and show the chat.</p></div>
+          </div>
+
+          <h3>Try it: set the level for a task</h3>
+          <div class="chips" id="tasks" role="group" aria-label="Choose a task"></div>
+          <div class="task-out" id="task-out" aria-live="polite"></div>
+
+          <h3>Things to teach pupils explicitly</h3>
+          <div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))">
+            <div class="box"><h4>Ask it to quiz you</h4><p>"Ask me 5 questions on [topic], one at a time, and tell me what I got wrong" is a brilliant revision tool.</p></div>
+            <div class="box"><h4>Check what it says</h4><p>Pupils should know it can be confidently wrong, just like the Great Fire example in Module 1.</p></div>
+            <div class="box"><h4>Keep it private</h4><p>No personal details, photos of themselves or friends, or anything they wouldn't post publicly.</p></div>
+            <div class="box"><h4>Be honest about use</h4><p>Say when AI helped. Passing off AI work as your own in assessed work is malpractice.</p></div>
+          </div>
+
+          <div class="note"><b>Qualifications:</b> for work that counts towards a GCSE or A level (coursework, NEA), follow JCQ's guidance on AI use in assessments and your exam board's rules. Misuse of AI there is treated as malpractice. Also check each tool's minimum age and your school policy before asking pupils to use it.</div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m9">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 10 -->
+      <section id="m10" data-title="Safe & responsible use" data-group="Responsibility">
+        <div class="page">
+          <div class="eyebrow" data-time="15 minutes"></div>
+          <h2>Safe and responsible use</h2>
+    <p class="goal"><b>You'll be able to</b> use AI responsibly: check accuracy, watch for bias and protect personal data.</p>
+          <p class="lead">AI can be confidently wrong, it can reflect bias, and it can leak information if you're careless. You are the professional in the loop.</p>
+
+          <h3>The four checks before anything reaches pupils</h3>
+          <div class="grid2">
+            <div class="box"><h4>Accurate?</h4><p>Check facts, dates, formulas and answer keys. Pay special attention to numbers, quotations and references.</p></div>
+            <div class="box"><h4>Aligned?</h4><p>Compare against the specification and your scheme of work, not just "the topic".</p></div>
+            <div class="box"><h4>Appropriate?</h4><p>Right reading level, culturally inclusive, free from stereotypes and bias.</p></div>
+            <div class="box"><h4>Yours?</h4><p>Edit it so it sounds like you and fits how your department teaches.</p></div>
+          </div>
+
+          <h3>Sort it: OK to paste, or keep out?</h3>
+          <p>Decide whether each item is safe to put into an AI prompt, even in a protected school tool.</p>
+          <div id="sort"></div>
+          <div class="row" style="margin-top:8px"><span id="sort-score" class="mono"></span></div>
+
+          <h3>Bias and copyright</h3>
+          <div class="grid2">
+            <div class="box"><h4>Bias</h4><p>Ask for "a range of names from different backgrounds" in examples and word problems, and look out for stereotypes about jobs, gender and culture.</p></div>
+            <div class="box"><h4>Other people's work</h4><p>Don't paste whole published resources or exam papers into tools that aren't approved, and don't present AI versions of someone else's resource as your own.</p></div>
+            <div class="box"><h4>Images of real people</h4><p>Never create or edit images of real pupils, colleagues or parents.</p></div>
+          </div>
+
+          <div class="note"><b>Remember:</b> the Department for Education expects schools to have clear policies on generative AI, to protect personal data, and to keep teachers accountable for the work they set and mark. If you are unsure, anonymise it or leave it out, and ask.</div>
+          <div class="finish"><span class="done-msg" data-done-msg></span><button class="btn" data-complete="m10">Mark module complete</button></div>
+        </div>
+      </section>
+
+      <!-- 11 -->
+      <section id="m11" data-title="Final quiz" data-group="Finish">
+        <div class="page">
+          <div class="eyebrow" data-time="10 minutes"></div>
+          <h2>Final quiz</h2>
+          <p class="lead">Thirteen questions covering the whole course. Score ten or more to complete it.</p>
+          <div id="final"></div>
+          <div class="finish">
+            <div><div class="score" id="final-score">0 / 13</div><span class="done-msg" data-done-msg></span></div>
+            <div class="row"><button class="btn ghost" id="final-reset">Try again</button><button class="btn" data-complete="m11" id="final-complete" disabled>Complete course</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <p class="made">Made by Chris Eccles. Free to use and to share with staff. <a href="https://christophereccles.co.uk">christophereccles.co.uk</a></p>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const P='aift-';   // storage prefix for this course
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)}
+function copy(text,label){
+  const done=()=>toast(label||'Copied');
+  try{navigator.clipboard.writeText(text).then(done,()=>fallback(text,done))}catch(e){fallback(text,done)}
+}
+function fallback(text,done){const t=document.createElement('textarea');t.value=text;document.body.appendChild(t);t.select();try{document.execCommand('copy');done()}catch(e){toast('Select the text and copy it manually')}t.remove()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- navigation & progress ---------- */
+const sections=$$('main section');
+sections.forEach((s,i)=>{const e=s.querySelector('.eyebrow');if(e)e.textContent=`Module ${i+1} · ${e.dataset.time}`});
+let done=store.get(P+'done',[]).filter(id=>sections.some(s=>s.id===id));
+const rail=$('#rail');
+let lastGroup='';
+sections.forEach((s,i)=>{
+  if(s.dataset.group!==lastGroup){lastGroup=s.dataset.group;const g=document.createElement('div');g.className='rail-group';g.textContent=lastGroup;rail.appendChild(g)}
+  const b=document.createElement('button');b.dataset.target=s.id;
+  b.innerHTML=`<span class="n">${i+1}</span><span>${s.dataset.title}</span><span class="tick">✓</span>`;
+  b.onclick=()=>show(s.id,true);rail.appendChild(b);
+});
+const note=document.createElement('div');note.className='rail-note';note.textContent='Work through in order, or jump to what you need. Progress is saved in this browser.';rail.appendChild(note);
+function show(id,scroll){
+  if(!sections.some(s=>s.id===id))id=sections[0].id;
+  sections.forEach(s=>s.classList.toggle('active',s.id===id));
+  $$('#rail button').forEach(b=>b.setAttribute('aria-current',b.dataset.target===id));
+  {const cur=document.querySelector('#rail button[aria-current="true"]'),r=document.getElementById('rail');
+   if(cur&&r){const top=cur.offsetTop-r.offsetTop,h=r.clientHeight,w=r.clientWidth,left=cur.offsetLeft-r.offsetLeft;
+    if(r.scrollHeight>h+1&&(top<r.scrollTop||top+cur.offsetHeight>r.scrollTop+h))r.scrollTo({top:Math.max(0,top-h/3),behavior:'smooth'});
+    if(r.scrollWidth>w+1&&(left<r.scrollLeft||left+cur.offsetWidth>r.scrollLeft+w))r.scrollTo({left:Math.max(0,left-16),behavior:'smooth'});}}
+  store.set(P+'cur',id);
+  if(scroll){const m=$('#main');const y=m.getBoundingClientRect().top+window.scrollY-16;if(window.scrollY>y)window.scrollTo({top:y,behavior:'smooth'})}
+}
+function renderProgress(){
+  $$('#rail button').forEach(b=>b.classList.toggle('done',done.includes(b.dataset.target)));
+  $('#pct').textContent=`${done.length} of ${sections.length} modules`;
+  $('#pbar').style.width=(done.length/sections.length*100)+'%';
+  sections.forEach(s=>{const m=s.querySelector('[data-done-msg]');if(m)m.textContent=done.includes(s.id)?'✓ Module complete':''});
+}
+$$('[data-complete]').forEach(b=>b.onclick=()=>{
+  const id=b.dataset.complete;if(!done.includes(id))done.push(id);store.set(P+'done',done);renderProgress();
+  const i=sections.findIndex(s=>s.id===id);
+  if(i<sections.length-1){toast('Module complete');show(sections[i+1].id,true)}else toast('Course complete. Well done!');
+});
+// A link such as /course#drift opens straight at that module (used by "Used in" links on resources)
+show(location.hash.slice(1)||store.get(P+'cur','m1'));renderProgress();
+window.addEventListener('hashchange',()=>show(location.hash.slice(1),true));
+
+/* ---------- reusable MCQ ---------- */
+function mcq(container,items,onAnswer){
+  container.innerHTML='';
+  items.forEach((it,qi)=>{
+    const r=document.createElement('div');r.className='round';
+    r.innerHTML=`<p class="q">${qi+1}. ${it.q}</p><div class="choices"></div>`;
+    const ch=r.querySelector('.choices');
+    it.a.forEach((txt,ai)=>{
+      const b=document.createElement('button');b.className='choice'+(it.mono?' mono':'');b.innerHTML=esc(txt);
+      b.onclick=()=>{
+        if(r.dataset.answered)return;r.dataset.answered=1;
+        const right=ai===it.c;b.classList.add(right?'right':'wrong');
+        if(!right)ch.children[it.c].classList.add('right');
+        [...ch.children].forEach(x=>x.setAttribute('disabled',''));
+        const f=document.createElement('p');f.className='fb';f.innerHTML=(right?'<b>Correct.</b> ':'<b>Not quite.</b> ')+it.why;r.appendChild(f);
+        onAnswer&&onAnswer(right);
+      };ch.appendChild(b);
+    });
+    container.appendChild(r);
+  });
+}
+
+/* ---------- M1: next word + spot the error ---------- */
+const nw=[['Pudding','72'],['Bread','11'],['Baker','6'],['Fish','3'],['Thames','2']];
+$('#nw1').innerHTML=nw.map(([w,p])=>`<div class="nwbar"><span>${w}</span><span class="t"><i style="width:${p}%"></i></span><span class="p">${p}%</span></div>`).join('')+'<p style="font-size:.85rem;color:var(--muted);margin:8px 0 0">Illustration only: the model scores possible next words and usually picks a likely one. "Pudding Lane" wins because it appears so often in history writing, not because the model looked it up.</p>';
+
+const spot1=[
+ {t:'The Great Fire of London began in September 1666 in a bakery on Pudding Lane.',err:false,why:'True. It started in Thomas Farriner\'s bakery on 2 September 1666.'},
+ {t:'It burned for about four days and destroyed much of the old City, including St Paul\'s Cathedral.',err:false,why:'True. Old St Paul\'s was destroyed.'},
+ {t:'The diarist Samuel Pepys famously buried his parmesan cheese in his garden to save it.',err:false,why:'True, and the oddest-sounding claim in the paragraph. Pepys wrote about burying his wine and parmesan.'},
+ {t:'Around 70,000 people died in the fire.',err:true,why:'Wrong. Very few deaths were officially recorded (single figures). Around 70,000 is roughly the number of people made homeless. A real figure attached to the wrong fact: a classic hallucination.'},
+ {t:'Afterwards, Sir Christopher Wren designed the new St Paul\'s Cathedral, which was completed in 1910.',err:true,why:'Wrong date. Wren\'s cathedral was finished in the early 1700s (declared complete in 1711), not 1910.'}
+];
+let flags=new Set(),checked=false;
+function renderSpot1(){
+  $('#spot1').innerHTML=spot1.map((s,i)=>{
+    let cls='sent';
+    if(checked){cls+=s.err?(flags.has(i)?' right':' miss'):(flags.has(i)?' wrongflag':'')}
+    else if(flags.has(i))cls+=' flag';
+    return `<button class="${cls}" data-i="${i}" aria-pressed="${flags.has(i)}">${esc(s.t)}</button> `;
+  }).join('');
+  $$('#spot1 .sent').forEach(b=>b.onclick=()=>{if(checked)return;const i=+b.dataset.i;flags.has(i)?flags.delete(i):flags.add(i);renderSpot1()});
+  if(checked){
+    const found=spot1.filter((s,i)=>s.err&&flags.has(i)).length, falseF=spot1.filter((s,i)=>!s.err&&flags.has(i)).length;
+    $('#spot1-score').textContent=`Found ${found} of 2 errors${falseF?`, ${falseF} true sentence${falseF>1?'s':''} flagged`:''}.`;
+    $('#spot1-why').innerHTML=spot1.map(s=>`<div class="${s.err?'e':'t'}"><b>${s.err?'Error':'True'}:</b> ${esc(s.why)}</div>`).join('');
+  } else {$('#spot1-score').textContent='';$('#spot1-why').innerHTML=''}
+}
+$('#spot1-check').onclick=()=>{checked=true;renderSpot1()};
+$('#spot1-reset').onclick=()=>{checked=false;flags=new Set();renderSpot1()};
+renderSpot1();
+
+mcq($('#q-m1'),[
+ {q:'Why does an AI chatbot sometimes state wrong facts confidently?',a:['It is trying to trick you','It predicts likely-sounding words rather than looking facts up','It only makes mistakes when the internet is slow'],c:1,why:'It generates plausible text. When a fact is rare or specific, plausible and true can come apart, and the tone doesn\'t change.'},
+ {q:'Which of these is AI most likely to get wrong?',a:['Rewording a paragraph more simply','The exact wording of your exam board\'s mark scheme','Turning a list of facts into a table'],c:1,why:'Exam-board specifics are niche and change over time. Always check them against the board\'s own documents.'}
+]);
+
+/* ---------- Different tools (M2) ---------- */
+const models=[
+ {k:'Copilot',who:'Microsoft',best:['Emails, letters and replies, right inside Outlook','Summarising documents, long email threads and Teams meetings','Anything that uses school files or information','Quizzes in Forms and resources through Teach'],other:'For polished interactive web pages or high-quality images, other tools often do better. Copilot is still the safe default for anything involving school data.',safe:'Covered by the school\'s data agreement when you sign in with your school account.'},
+ {k:'Gemini',who:'Google',best:['Making and editing images: illustrations, diagram styles, slide backgrounds','Working with Google Docs, Slides and YouTube videos','Long documents and summarising video content','Talking it through out loud on a phone'],other:'For anything involving school email or files, stay in Copilot. Remember AI images often garble labels.',safe:'Personal account: no pupil or staff personal data. Check the school policy.'},
+ {k:'Claude',who:'Anthropic',best:['Interactive web pages: quizzes, sorts, simulations and worksheets','Showing a live preview of what it builds, so you can test it straight away','Careful, longer writing and following detailed instructions','Reading and working with long documents you give it'],other:'It doesn\'t make images. For email and school files, use Copilot.',safe:'Personal account: no pupil or staff personal data. Check the school policy.'},
+ {k:'ChatGPT',who:'OpenAI',best:['A strong all-rounder for brainstorming and drafting','Making images from a description','Voice conversations, useful for practising a language','Editing a document side by side with you'],other:'Like the others, it isn\'t covered by the school\'s agreement, so keep school data in Copilot.',safe:'Personal account: no pupil or staff personal data. Check the school policy.'},
+ {k:'NotebookLM',who:'Google',best:['Answering only from the documents you upload, with references to where it found each answer','Turning your notes into study guides, FAQs and quizzes','Making a podcast-style audio summary of your sources','Getting to grips with a long report or a set of readings'],other:'It\'s not for open-ended creative work, because it sticks to your sources (which is the point).',safe:'Upload only material with no personal data. Check the school policy.'}
+];
+let msel=0;
+function renderModels(){
+  $('#models').innerHTML=models.map((m,i)=>`<button class="chip" aria-pressed="${i===msel}" data-i="${i}">${m.k}</button>`).join('');
+  $$('#models .chip').forEach(b=>b.onclick=()=>{msel=+b.dataset.i;renderModels()});
+  const m=models[msel];
+  $('#model-out').innerHTML=`<h4>${m.k} <span style="font-weight:500;color:var(--muted);font-size:.9rem">by ${m.who}</span></h4><p><b>Reach for it for:</b></p><ul style="margin:4px 0 0;padding-left:20px">${m.best.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><b>Reach for something else when:</b> ${esc(m.other)}</p><p style="font-size:.9rem;color:var(--muted)"><b>Data:</b> ${esc(m.safe)}</p>`;
+}
+renderModels();
+const TL=['Copilot','Gemini','Claude','NotebookLM'];
+mcq($('#q-match'),[
+ {q:'Reply to a parent\'s email about homework, using the thread in your inbox.',a:TL,c:0,why:'Copilot is in Outlook, can read the thread, and it\'s covered by the school\'s data agreement. The email involves a family, so keep it in the school tool.'},
+ {q:'An illustration of a Roman fort to go at the top of a worksheet.',a:TL,c:1,why:'Gemini is strong at images. Check it for historical accuracy, and add any labels yourself.'},
+ {q:'A drag-and-drop activity sorting animals into vertebrate groups.',a:TL,c:2,why:'Claude writes working interactive pages and shows a live preview, so you can test it straight away.'},
+ {q:'A revision guide built only from your own department\'s notes on a topic.',a:TL,c:3,why:'NotebookLM answers only from the sources you upload and shows where each answer came from, so it stays faithful to what you taught.'},
+ {q:'Summarise yesterday\'s department meeting from the Teams recording into actions.',a:TL,c:0,why:'Copilot works inside Teams and is the right place for internal school information.'}
+]);
+
+/* ---------- Ideas by subject ---------- */
+const ideas=[
+ // English
+ ['English','Mark the AI essay','Generate a deliberately mid-grade answer; pupils annotate what works and what\'s missing, then improve it.','Any','Write a GCSE English Literature answer to this question: [question]. Pitch it at about a grade [5]: some relevant quotations and analysis, but with a weak introduction, little on context and one misreading. Don\'t label the weaknesses. Under 400 words.'],
+ ['English','Point-of-view rewrite','Rewrite a key scene from another character\'s viewpoint, then compare what changes.','Any','Rewrite [scene] from [novel/play] from [character]\'s point of view in about 250 words. Keep the events the same but change what is noticed, felt and believed. Then list 5 differences pupils could analyse.'],
+ ['English','Quotation quiz','A self-marking quiz matching quotations to characters and themes.','Claude','Create a single self-contained HTML file: a quiz where pupils match 12 quotations from [text] to the speaker and to a theme. Instant feedback, a score, and a "try again" that shuffles. Use only these quotations: [paste].'],
+ ['English','Vocabulary ladders','Synonyms ranked from everyday to ambitious, to lift descriptive writing.','Any','For the words [sad, big, walked, said, happy], give a "vocabulary ladder" of 5 synonyms each, from everyday to ambitious, with a short example sentence for the top two. For a [Year 8] class.'],
+ // Maths
+ ['Maths','Faded worked examples','One full worked example, then the next few with fewer steps shown.','Any','Create a faded worked-example sequence for [topic] for [Year 9]: example 1 fully worked, example 2 with the last step missing, example 3 with the last two steps missing, then 4 practice questions. Answers at the end.'],
+ ['Maths','Spot the mistake','Six worked solutions, each containing one common error to find and fix.','Any','Write 6 worked solutions to [topic] questions for [Year 10]. Each should contain exactly one common pupil mistake (e.g. [sign errors, BIDMAS, units]). Don\'t say where the mistakes are. Give a separate answer key explaining each error.'],
+ ['Maths','Graph explorer','Sliders that change a graph live, so pupils see what each value does.','Claude','Create a single HTML file showing the graph of y = mx + c with sliders for m and c (-5 to 5). Show the equation updating as the sliders move, a grid with labelled axes, and 3 challenge questions underneath (e.g. "make a line parallel to y = 2x + 1").'],
+ ['Maths','Context bank','Word problems set in familiar places with a range of names.','Any','Write 10 word problems on [topic] for [Year 7], set in everyday contexts around [your town]: shops, sport, trips, cooking. Use a diverse range of names. Increase difficulty gradually. Answers separately.'],
+ // Science
+ ['Science','Practical simulator','A virtual version of an experiment to practise variables and results.','Claude','Create a single HTML file simulating [a pendulum / rates of reaction] experiment for [Year 9]. Pupils change one variable with a slider, press "Run", and get a results table with realistic small random errors. Add questions about independent, dependent and control variables.'],
+ ['Science','Diagram illustrations','A clear illustration (a cell, the heart, a circuit setup) to label yourself.','Gemini','Create a clean, simple textbook-style illustration of [a plant cell] on a white background with no text or labels, suitable for a [Year 7] worksheet. (Then add your own labels: AI images often get them wrong.)'],
+ ['Science','Exam answer with common errors','A mark scheme plus the mistakes pupils typically make on it.','Any','For this [AQA GCSE Biology] question: [question], write a mark scheme with marking points, then list the 4 most common mistakes pupils make and how to address each one in class.'],
+ ['Science','Science in the news','A recent story rewritten at three reading levels with questions.','Copilot','Rewrite this news article about [topic] at three levels: KS3, GCSE, and stretch. Keep the science accurate. Add 4 questions to each linking it to the [topic] we\'re studying. Article: [paste]'],
+ // History
+ ['History','Timeline sort','Drag events into the right order, with feedback.','Claude','Create a single HTML file: a drag-and-drop timeline where pupils put these 10 events from [topic] in order. It must work on tablets. On "Check", show which are in the wrong place with a one-line explanation. Events and dates: [paste].'],
+ ['History','Two interpretations','Two contrasting (clearly invented) historian-style views to compare and evaluate.','Any','Write two short contrasting interpretations of [e.g. why the Normans won in 1066], each about 120 words, in the style of a historian. Label them clearly as invented for teaching. Then write 4 questions asking pupils to compare and evaluate them.'],
+ ['History','Scenes from the past','An illustration of everyday life in a period, to discuss and critique.','Gemini','Create a realistic illustration of [a street in a medieval English town] for a [Year 7] lesson. No text. (Then ask pupils: what has the AI got right, and what might be inaccurate or anachronistic?)'],
+ ['History','Revision guide from your notes','A study guide that only uses what your department actually teaches.','NotebookLM','(Upload your department\'s notes on [topic].) Create a study guide with key dates, key people, 5 causes, 5 consequences and 10 revision questions, using only these sources.'],
+ // Geography
+ ['Geography','Stakeholder viewpoints','Contrasting opinions for a decision-making exercise.','Any','For a decision-making exercise on [a proposed flood defence scheme in a coastal town], write short viewpoints from 6 stakeholders (e.g. resident, business owner, environmental group, council). Each 60 words. Then a table of costs and benefits pupils can complete.'],
+ ['Geography','Practice data set','Realistic (clearly fictional) data for graph and analysis skills.','Any','Create a realistic but fictional data set for a [Year 10] [river study]: 8 sites with width, depth and velocity. Include one anomaly. Then write 6 questions on drawing graphs, describing patterns and explaining the anomaly.'],
+ ['Geography','Landform illustrations','Cross-section style illustrations of landforms to annotate.','Gemini','Create a simple, clear cross-section illustration of [a waterfall and plunge pool] in a textbook style, white background, no labels, suitable for annotating.'],
+ ['Geography','Case study fact file','A fact file built only from your chosen sources.','NotebookLM','(Upload your sources on [case study].) Make a one-page fact file: location, causes, social/economic/environmental effects, responses, and 5 exam-style questions.'],
+ // MFL
+ ['Languages','Speaking partner','Pupils practise a role-play conversation out loud with AI.','ChatGPT','You are a [French] café waiter. Have a short conversation with me in simple [French] at [GCSE Foundation] level. Ask one question at a time, wait for my answer, and gently correct my mistakes in English after each reply. (Check age rules and school policy before pupils use this.)'],
+ ['Languages','Graded reader','A short story that only uses vocabulary your class knows.','Any','Write a 200-word story in [Spanish] for [Year 8] using mainly these words: [paste vocab list] and the present and past tense. Add a glossary of any extra words, and 6 comprehension questions in English.'],
+ ['Languages','Vocab match game','A matching game for this week\'s vocabulary.','Claude','Create a single HTML file: a memory-pairs card game matching these [German] words to their English meanings: [paste list]. Show a score and time, and make it work on phones.'],
+ ['Languages','Typical errors','A paragraph full of mistakes English speakers make, to correct.','Any','Write a [French] paragraph of about 120 words for [Year 10] containing 8 errors English speakers typically make (gender, agreement, word order, false friends). Don\'t mark them. Give a separate corrected version with explanations.'],
+ // RE / Philosophy
+ ['RE & Philosophy','Steelman both sides','The strongest case for and against an ethical question.','Any','For the question "[Is it ever right to break the law?]", write the strongest argument for and the strongest argument against, each about 150 words, at [GCSE] level. Then give 3 evaluative questions.'],
+ ['RE & Philosophy','Argument card sort','Sort arguments into for/against and rank them by strength.','Claude','Create a single HTML file: pupils drag 10 arguments about [euthanasia] into "for" and "against" columns, then rank them by strength. Show model answers on "Reveal". Arguments: [paste or ask AI to write them].'],
+ ['RE & Philosophy','Perspectives grid','How different traditions approach one question.','Any','Create a table showing how [Christianity, Islam, Humanism and one other] approach [the sanctity of life], with a key teaching or source for each. (Check each against the faith\'s own sources before using.)'],
+ ['RE & Philosophy','Socratic questions','A chain of questions that pushes pupils\' thinking deeper.','Any','Write a sequence of 8 Socratic questions on [Does God exist?] for [Year 9], starting accessible and getting more challenging, with a note on what each question is trying to draw out.'],
+ // Art
+ ['Art','Style exploration','The same subject shown in different artistic styles, to discuss.','Gemini','Create 4 images of [a still life with fruit and a jug] in these styles: Cubism, Impressionism, Pop Art and Art Nouveau. (Then discuss what makes each style recognisable, and the ethics of AI art.)'],
+ ['Art','Artist research sheet','A scaffolded research page on an artist.','Any','Create a research sheet on [Frida Kahlo] for [Year 9]: a short biography, 3 key works with what to look for, techniques used, and 6 analysis questions using the content/form/process/mood framework.'],
+ ['Art','Colour mixer','An interactive colour wheel for complementary and analogous colours.','Claude','Create a single HTML file: an interactive colour wheel. Pupils click a colour to see its complementary, analogous and triadic colours, with a short explanation of each. Add a quiz mode.'],
+ ['Art','Critique practice','Compare an AI image with a real artist\'s work.','Gemini','Create an image of [a stormy seascape]. (Then pupils compare it with [Turner] and discuss: composition, brushwork, emotion. What does the human artist do that the AI doesn\'t?)'],
+ // Music
+ ['Music','Listening guide','Structured listening questions for a set work.','Any','Create a listening guide for [set work] for [GCSE Music]: a section-by-section outline, key features to listen for in each section (melody, harmony, texture, instrumentation), and 8 questions. Don\'t give timings, I\'ll add them myself.'],
+ ['Music','Notation quiz','A self-marking quiz on note values and rests.','Claude','Create a single HTML file: a quiz on note values and rests, drawn with simple SVG, 15 questions, with instant feedback and a score. For [Year 7].'],
+ ['Music','Lyric writing frame','A scaffold that helps pupils write their own lyrics.','Any','Create a lyric-writing frame for [Year 8] writing a song about [a place that matters to them]: verse/chorus structure, rhyme scheme options, a word bank of imagery and 3 example lines. The lyrics must be the pupils\' own.'],
+ ['Music','Revision podcast','An audio summary of your notes on a set work.','NotebookLM','(Upload your notes on [set work].) Make an audio overview focusing on the key musical features pupils need for the exam.'],
+ // DT
+ ['Design & Technology','Client profiles','Realistic clients to design for.','Any','Write 4 contrasting client profiles for a [Year 9] project designing [a phone stand]: age, needs, budget, preferences, one surprising constraint. Then a design specification template.'],
+ ['Design & Technology','Concept visuals','Quick visualisations of a design idea.','Gemini','Create a concept render of [a desk organiser made from bamboo and acrylic], three-quarter view on a plain background. (Use it to discuss form and function, not as pupils\' own design work.)'],
+ ['Design & Technology','Materials sort','Sort materials by properties.','Claude','Create a single HTML file: pupils drag 12 materials into categories (woods, metals, polymers, composites) and then match each to a property and a typical use. Feedback on "Check".'],
+ ['Design & Technology','Practical risk assessment','A starting point for a workshop activity.','Copilot','Draft a risk assessment for [Year 8] using [a pillar drill] in the workshop: hazards, who is at risk, control measures, PPE. I will check it against our department procedures.'],
+ // Drama
+ ['Drama','Improvisation starters','Scenario cards with a twist.','Any','Write 12 improvisation starters for [Year 8], each with a setting, two characters, what each wants, and a twist to introduce halfway. Keep them school-appropriate.'],
+ ['Drama','Genre switch','A familiar scene rewritten in a different genre.','Any','Rewrite this short scene as [a horror / a comedy / a Brechtian piece]: [paste]. Keep it under 300 words. Then list the techniques used to create the new genre.'],
+ ['Drama','Design ideas','Lighting, sound and set ideas for a scene.','Any','For [Act 1 Scene 3 of set text], suggest a lighting, sound and set design that reflects the mood. Explain each choice and link it to the play\'s context. For [GCSE Drama].'],
+ ['Drama','Context pack','A context pack for a set text from your sources.','NotebookLM','(Upload your context sources for [set text].) Create a context pack: historical/social context, the playwright\'s intentions, original staging, and 6 questions linking context to performance.'],
+ // PE
+ ['PE','Training programme template','A plan for one fitness component, for theory lessons.','Any','Create a 6-week training programme template to improve [cardiovascular endurance] for a fictional [16-year-old footballer], using FITT principles and showing progressive overload. For GCSE PE theory.'],
+ ['PE','Skeleton and muscle quiz','A labelling quiz for anatomy.','Claude','Create a single HTML file: a quiz where pupils click on a simple SVG body diagram to identify [10 major muscles]. Instant feedback, a score, works on tablets.'],
+ ['PE','Applied exam examples','Sport-specific examples for theory topics.','Any','For each of these GCSE PE topics, give one example from [football], one from [netball] and one from [athletics]: [types of lever, aerobic vs anaerobic, guidance types].'],
+ ['PE','Fixture generator','A round-robin fixture list for a house tournament.','Copilot','Create a round-robin fixture list for [6] house teams over [3] lunchtimes, with no team playing twice in a row. Present it as a table I can paste into Excel.'],
+ // Computing
+ ['Computing','Bug hunt','Code with deliberate errors to find and fix.','Any','Write a [Python] program for [Year 9] that [calculates a test average] containing 4 deliberate bugs (2 syntax, 2 logic). Give a separate answer key explaining each bug.'],
+ ['Computing','Simulator','An interactive logic gates or binary simulator.','Claude','Create a single HTML file: a logic gate simulator where pupils toggle two inputs and see the outputs of AND, OR, NOT and XOR gates, with a truth table that fills in as they try combinations.'],
+ ['Computing','Parsons problem','Shuffled lines of code to put in order.','Claude','Create a single HTML file: a Parsons problem where pupils drag shuffled lines of this [Python] program into the correct order and indentation, then press Check: [paste program].'],
+ ['Computing','Explain this code','Line-by-line explanations for revision.','Any','Explain this code line by line for a [GCSE] pupil, then write 5 questions testing their understanding: [paste code].'],
+ // Business & Economics
+ ['Business & Economics','Case study company','A fictional business with data to analyse.','Any','Create a fictional small business case study for [A-level Business]: background, 3 years of financial data, a current problem, and 4 exam-style questions including one 16-marker.'],
+ ['Business & Economics','Supply and demand','An interactive graph showing shifts.','Claude','Create a single HTML file: an interactive supply and demand graph. Pupils shift the curves with buttons (e.g. "rise in income", "new tax") and see the new equilibrium price and quantity, with an explanation.'],
+ ['Business & Economics','Pitch feedback rubric','A rubric for a Dragons\' Den-style pitch.','Any','Create a rubric for [Year 10] business pitches with 5 criteria (idea, market research, finance, presentation, answering questions) and 4 levels each in pupil-friendly language.'],
+ ['Business & Economics','News explained','A weekly business news summary at pupil level.','Copilot','Summarise this article for [A-level Economics] students in 150 words, explain which economic concepts it links to, and add 2 discussion questions. Article: [paste]'],
+ // PSHE & Tutor time
+ ['PSHE & Tutor time','Discussion scenarios','Age-appropriate scenarios for online safety discussions.','Any','Write 6 short, age-appropriate scenarios for [Year 8] about [online safety: group chats, sharing photos, scams]. Each ends with a choice to discuss. Add discussion questions and key messages for the tutor.'],
+ ['PSHE & Tutor time','Tutor time quiz','A weekly general knowledge quiz.','Any','Write a 10-question tutor time quiz for [Year 9] mixing current affairs (from this week: [paste headlines]), general knowledge and one puzzle. Answers at the end.'],
+ ['PSHE & Tutor time','Revision timetable','A revision timetable template for pupils to personalise.','Copilot','Create a revision timetable template for [Year 11] for the [6] weeks before mocks, balancing [9] subjects with breaks and activities, as a table I can paste into Excel or Word.'],
+ ['PSHE & Tutor time','Assembly outline','A structure for a 10-minute assembly.','Copilot','Plan a 10-minute assembly for [Year 7] on [kindness online]: a hook, a short story, three key messages, a reflection question and a closing thought. Include slide suggestions.'],
+ // SEND & inclusion
+ ['SEND & inclusion','Clear instructions','Turn task instructions into short numbered steps.','Copilot','Rewrite these task instructions as short numbered steps, one action per step, using simple words, with a "you will need" list at the top: [paste instructions].'],
+ ['SEND & inclusion','Dual-coded vocabulary','Key word cards with a picture and simple definition.','Gemini','Create a simple icon-style image for each of these key words, white background, no text: [list]. (Then pair each image with the word and a one-line definition on a card.)'],
+ ['SEND & inclusion','Social story','A short story preparing a pupil for a change or trip (no names).','Copilot','Write a short social story for a pupil in [Year 7] about [a school trip to a museum]: what will happen, who they\'ll be with, what it might feel like, and what they can do if they feel worried. Use "I" and simple sentences. No names.']
+].map(([subj,t,d,tool,p])=>({subj,t,d,tool,p}));
+const AI_LINKS={Any:'https://m365.cloud.microsoft/chat',Copilot:'https://m365.cloud.microsoft/chat',Gemini:'https://gemini.google.com',Claude:'https://claude.ai',ChatGPT:'https://chatgpt.com',NotebookLM:'https://notebooklm.google.com'};
+const subjects=['All',...new Set(ideas.map(x=>x.subj))];
+const toolsList=['All tools',...new Set(ideas.map(x=>x.tool))];
+let isub=store.get(P+'isub','All');if(!subjects.includes(isub))isub='All';
+$('#idea-tool').innerHTML=toolsList.map(t=>`<option>${t==='Any'?'Any tool':t}</option>`).join('');
+function renderIdeas(){
+  $('#idea-subjects').innerHTML=subjects.map(s=>`<button class="chip" aria-pressed="${s===isub}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
+  $$('#idea-subjects .chip').forEach(b=>b.onclick=()=>{isub=b.dataset.s;store.set(P+'isub',isub);renderIdeas()});
+  const q=$('#idea-search').value.trim().toLowerCase(), tsel=$('#idea-tool').value.replace('Any tool','Any');
+  const list=ideas.filter(x=>(isub==='All'||x.subj===isub)&&(tsel==='All tools'||x.tool===tsel)&&(!q||(x.t+' '+x.d+' '+x.p+' '+x.subj).toLowerCase().includes(q)));
+  $('#idea-count').textContent=`${list.length} idea${list.length===1?'':'s'}`;
+  $('#idea-list').innerHTML=list.length?list.map(x=>`<div class="card"><div class="meta"><span>${esc(x.subj)}</span><span class="where">${x.tool==='Any'?'Any tool':esc(x.tool)}</span></div><h4>${esc(x.t)}</h4><p style="margin:0;font-size:.93rem;color:var(--muted)">${esc(x.d)}</p><details><summary style="cursor:pointer;font-weight:700;font-size:.9rem">Show the prompt</summary><pre style="margin-top:8px">${esc(x.p)}</pre></details><div class="row"><button class="btn ghost small" data-i="${ideas.indexOf(x)}">Copy prompt</button><a class="btn small openai" href="${AI_LINKS[x.tool]||AI_LINKS.Any}" target="_blank" rel="noopener noreferrer" data-o="${ideas.indexOf(x)}">Open in ${x.tool==='Any'?'Copilot':esc(x.tool)} ↗</a></div></div>`).join(''):'<p class="empty">No ideas match. Try another word or subject.</p>';
+  $$('#idea-list [data-i]').forEach(b=>b.onclick=()=>copy(ideas[b.dataset.i].p,'Prompt copied'));
+  // Opening the tool also copies the prompt, so teachers just paste it in
+  $$('#idea-list [data-o]').forEach(a=>a.onclick=()=>copy(ideas[a.dataset.o].p,'Prompt copied: paste it into the chat'));
+}
+$('#idea-search').addEventListener('input',renderIdeas);
+$('#idea-tool').addEventListener('change',renderIdeas);
+renderIdeas();
+
+/* ---------- M3: Teach + reading level ---------- */
+const tools=[
+ {k:'Lesson plan',s:'Curriculum planning',d:'Builds a structured lesson plan in a guided form, then saves it to Word.',steps:['In Teach, choose <b>Lesson plan</b>.','Enter the topic, age or year group, language and lesson length.','Add your learning objectives, and attach or paste source material such as spec points.','Generate, then refine using the follow-up options or your own edits.','Save it as a Word document and adapt it for your class.'],tip:'"Pupils can explain why the Normans won at Hastings" beats "Battle of Hastings".'},
+ {k:'Quiz',s:'Homework & assessment',d:'Creates a Microsoft Forms quiz from your topic or content, ready to share.',steps:['Choose <b>Quiz</b>.','Give the topic, year group and number of questions, or attach your own content.','Review every question and answer key.','Open it in Forms to set it to self-mark, then share or assign it through Teams.'],tip:'Basing the quiz on your own resource keeps the vocabulary consistent with what you taught.'},
+ {k:'Rubric',s:'Homework & assessment',d:'Generates assessment criteria with level descriptors for a task.',steps:['Choose <b>Rubric</b>.','Describe the assignment, year group and criteria.','Choose the scale and generate.','Edit descriptors into pupil-friendly language and save to Word.'],tip:'Ask for "I can…" statements so pupils can use it for self-assessment.'},
+ {k:'Flashcards',s:'Study aids',d:'Turns your notes or a text into interactive flashcards for revision.',steps:['Choose <b>Flashcards</b>.','Paste text or attach a file such as a knowledge organiser.','Remove any cards that are inaccurate.','Save and share the link with your class.'],tip:'Cards made from your knowledge organiser give retrieval practice on exactly what you taught.'},
+ {k:'Modify content',s:'Adapt existing work',d:'Rewrites existing material: reading level, differentiated instructions, translation, length or difficulty.',steps:['Choose <b>Modify existing content</b>.','Paste text or attach your resource.','Pick a modification.','Compare with the original to make sure no key content has been lost.'],tip:'Translated instructions can support pupils with EAL and their families. Ask a fluent speaker to check important letters.'}
+];
+let tsel=0;
+function renderTools(){
+  $('#tools').innerHTML=tools.map((t,i)=>`<button class="tool" aria-pressed="${i===tsel}" data-i="${i}"><b>${t.k}</b><span>${t.s}</span></button>`).join('');
+  $$('#tools .tool').forEach(b=>b.onclick=()=>{tsel=+b.dataset.i;renderTools()});
+  const t=tools[tsel];
+  $('#tool-detail').innerHTML=`<h4 style="margin:0;font-family:var(--f-display);font-size:1.2rem">${t.k}</h4><p style="margin:4px 0 8px;color:var(--muted)">${t.d}</p><ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol><p style="margin:10px 0 0"><span class="hl">Tip</span> ${t.tip}</p>`;
+}
+renderTools();
+const passages=[
+ 'The sun warms water in seas and lakes. The water turns into a gas called water vapour and goes up into the sky. High up it is cold, so the vapour turns back into tiny drops. These drops make clouds. When the drops get big and heavy, they fall as rain. The rain flows back into rivers and the sea, and it all starts again.',
+ 'Energy from the sun heats water in oceans, lakes and rivers, causing it to evaporate and rise as water vapour. As the vapour rises it cools and condenses into tiny droplets, forming clouds. When the droplets join together and become heavy, they fall as precipitation, such as rain, sleet or snow. The water then collects in rivers, lakes and oceans, or soaks into the ground, and the cycle repeats.',
+ 'Solar radiation provides the energy that drives the water cycle, causing evaporation from oceans and transpiration from plants. As water vapour rises, it cools and condenses around particles such as dust to form clouds, releasing latent heat. Precipitation returns water to the surface, where it is stored, infiltrates the soil, or travels as surface runoff and groundwater flow back to the oceans. Human activity, such as deforestation and urbanisation, can alter these flows and increase flood risk.'
+];
+const lvl=$('#lvl');const setLvl=()=>$('#passage').innerHTML=`<p>${passages[lvl.value]}</p>`;lvl.oninput=setLvl;setLvl();
+mcq($('#q-m3'),[
+ {q:'You open Copilot Chat but there is no "Protected" label or green shield. What is the most likely reason?',a:['Copilot is switched off for teachers','You are signed in with a personal Microsoft account','Your prompt was too short'],c:1,why:'Enterprise data protection only applies when you sign in with your school account. Sign out and back in with your school email.'},
+ {q:'Teach has produced a lesson plan that looks good. What should you do before teaching it?',a:['Nothing, Teach is aligned to standards','Check it against your specification and scheme of work, then adapt it','Ask Copilot whether it is correct'],c:1,why:'Teach is a starting point. Its standards may not match your exam board exactly, and you know your class.'}
+]);
+
+/* ---------- M4: prompt builder ---------- */
+const examples=[
+ {r:'an experienced KS3 history teacher',g:'Create a 10-question retrieval quiz on the causes of the First World War.',c:'For a mixed-ability Year 9 class who finished this unit three weeks ago. Several pupils have low reading ages.',s:'Use the MAIN causes (militarism, alliances, imperialism, nationalism) and the assassination of Franz Ferdinand.',e:'Multiple choice with four options each. Keep questions under 20 words. Put the answer key in a separate table at the end.'},
+ {r:'a GCSE Computer Science examiner',g:'Write three model answers to a 6-mark question explaining how a CPU uses the fetch-decode-execute cycle.',c:'For GCSE pupils preparing for their mock. I want to show what a 2-mark, 4-mark and 6-mark answer look like.',s:'Base the content on the OCR J277 specification section 1.1 (systems architecture), including the roles of the PC, MAR, MDR and ACC.',e:'Label each answer with its mark. After each one, add two bullet points explaining why it earned that mark. Keep each answer under 150 words.'},
+ {r:'a friendly, organised head of year',g:'Draft a short email to parents about next week\'s Year 7 trip to the Science Museum.',c:'Parents need the timings, what to bring and that packed lunches are required. Warm but brief.',s:'Leaving school at 8:15am on Thursday, returning about 5pm. Uniform must be worn. Payment due on ParentPay by Monday.',e:'Under 150 words. A clear subject line. Key details as a short bulleted list. Sign off as "The Year 7 Team".'}
+];
+let exI=0;
+const F={r:$('#b-role'),g:$('#b-goal'),c:$('#b-ctx'),s:$('#b-src'),e:$('#b-exp')};
+function loadEx(ex){Object.keys(F).forEach(k=>F[k].value=ex[k]||'');build()}
+function build(){
+  const v=k=>F[k].value.trim();
+  const parts=[];
+  if(v('r'))parts.push('Act as '+v('r').replace(/^act as\s+/i,'').replace(/\.$/,'')+'.');
+  ['g','c','s','e'].forEach(k=>{if(v(k))parts.push(v(k))});
+  if($('#b-uk').checked)parts.push('Use UK spelling and terminology.');
+  if($('#b-ask').checked)parts.push('Ask me any questions you need before you start.');
+  $('#b-out').textContent=parts.length?parts.join('\n\n'):'Start typing in the boxes and your prompt appears here.';
+  const all=parts.join(' ').toLowerCase();
+  const checks=[
+   ['Gives the AI a role',v('r').length>3],
+   ['Goal starts with a clear action',/^(create|write|draft|plan|make|generate|rewrite|summarise|summarize|design|produce|suggest|explain|list|turn)/i.test(v('g'))],
+   ['Names who it is for (year group, key stage or audience)',/(year\s?\d|ks\d|key stage|gcse|a[ -]level|parents|pupils|students|class|reception)/i.test(v('c'))],
+   ['Points to a source or specification',v('s').length>15],
+   ['Sets a quantity or length',/\d/.test(v('e'))||/(short|brief|one page|paragraph)/i.test(v('e'))],
+   ['Specifies a format',/(table|bullet|list|multiple choice|heading|label|subject line|slide|question)/i.test(v('e'))],
+   ['Mentions answers, tone or spelling',/(uk spelling|tone|answer|mark scheme|key|warm|friendly)/i.test(all)]
+  ];
+  $('#b-checks').innerHTML=checks.map(([t,ok])=>`<li class="${ok?'ok':''}">${t}</li>`).join('');
+  [...$('#b-meter').children].forEach((m,i)=>m.classList.toggle('on',!!v('rgcse'[i])));
+  store.set(P+'builder',{r:v('r'),g:v('g'),c:v('c'),s:v('s'),e:v('e')});
+}
+Object.values(F).forEach(f=>f.addEventListener('input',build));
+$('#b-uk').onchange=build;$('#b-ask').onchange=build;
+$('#b-example').onclick=()=>{exI=(exI+1)%examples.length;loadEx(examples[exI])};
+$('#b-clear').onclick=()=>{Object.values(F).forEach(f=>f.value='');build();F.r.focus()};
+$('#b-copy').onclick=()=>copy($('#b-out').textContent,'Prompt copied');
+const saved=store.get(P+'builder',null);
+loadEx(saved&&Object.values(saved).some(Boolean)?saved:examples[0]);
+
+mcq($('#spot'),[
+ {q:'Which prompt will give a more useful starter activity?',mono:true,a:['Give me a starter on fractions.','Act as an experienced primary maths teacher. Create a 5-minute starter for a Year 6 class on equivalent fractions. Include 6 questions that get harder, with one common misconception to discuss. Show the answers separately.'],c:1,why:'It has a role, a clear goal, the audience, the focus, and expectations about quantity, difficulty and answers.'},
+ {q:'You want a worksheet that matches your department\'s style. Which approach works best?',mono:true,a:['Make a worksheet like the ones we use.','Using the attached worksheet as a model for layout and question style, create a new worksheet on photosynthesis for Year 8 with the same number of questions.'],c:1,why:'AI can\'t see "the ones we use" unless you show it. An example is the fastest way to match your house style.'}
+]);
+
+/* ---------- M5: follow-ups ---------- */
+mcq($('#q-m5'),[
+ {q:'The worksheet is pitched too high. Which follow-up will fix it best?',mono:true,a:['Make it easier.','Rewrite these for a Year 8 class with a reading age of about 11. Use short sentences, explain any scientific word the first time it appears, and keep the same 10 topics.'],c:1,why:'"Easier" could mean anything. Saying the reading age, the style and what to keep tells it exactly what "easier" means for you.'},
+ {q:'The answers are mixed in with the questions. What do you say?',mono:true,a:['Remove the answers from the questions and put them in a separate answer key at the end, numbered to match.','Start a new chat and ask again more carefully.'],c:0,why:'A specific follow-up in the same chat keeps all your context. Starting again throws it away.'},
+ {q:'You\'re not sure the draft is any good. Which follow-up helps most?',mono:true,a:['Is this good?','Act as a head of science reviewing this for a Year 8 class. List its three biggest weaknesses, then rewrite it to fix them.'],c:1,why:'"Is this good?" usually gets "Yes!". Asking it to critique from a specific point of view, then improve, gets real changes.'}
+]);
+const moves=[
+ ['Ask me first','Before you start, ask me up to 5 questions about my class and what I need.'],
+ ['Critique, then improve','Act as an experienced head of department. List the three biggest weaknesses of your draft, then rewrite it to fix them.'],
+ ['Give me options','Give me three quite different versions of this so I can choose.'],
+ ['Pin down the length','Cut this to fit on one side of A4, keeping [the key parts].'],
+ ['Check yourself','Check this for factual errors, ambiguous questions and anything above a Year [X] reading level. List what you changed.'],
+ ['Change the format','Turn this into a table with columns for [question, answer, common mistake].'],
+ ['Explain your thinking','Explain why you chose these questions and what each one tests.'],
+ ['Use my example','Here is one I like: [paste]. Make the rest match its style and difficulty.']
+];
+$('#moves').innerHTML=moves.map(([t,p],i)=>`<div class="move"><b>${esc(t)}</b><pre>${esc(p)}</pre><button class="btn ghost small" data-i="${i}">Copy</button></div>`).join('');
+$$('#moves [data-i]').forEach(b=>b.onclick=()=>copy(moves[b.dataset.i][1],'Copied'));
+
+/* ---------- Who's really answering? ---------- */
+mcq($('#q-engines'),[
+ {q:'A colleague recommends a paid "AI lesson planner for teachers". What is the most useful thing to find out first?',a:['Whether it has nice templates','Which AI model it uses and where what you type goes','Whether it is newer than ChatGPT'],c:1,why:'Most teacher tools send your text to one of a few model companies. Knowing which one, and where your data goes, tells you how it will behave and whether the school can approve it.'},
+ {q:'Which is true of a tool built on top of another company\'s model?',a:['It can\'t hallucinate because it was made for teachers','It shares the strengths and mistakes of the model underneath','It never sends your text to another company'],c:1,why:'The front end adds templates and settings, but the answers still come from the engine underneath, mistakes included.'}
+]);
+
+/* ---------- Drift ---------- */
+$('#drift-copy').onclick=()=>copy($('#drift-prompt').textContent,'Copied');
+mcq($('#q-drift'),[
+ {q:'Forty messages into a chat, the AI has gone back to American spelling and harder questions. What is the best move?',a:['Keep correcting it every time','Ask it to summarise the rules you agreed, then paste that into a fresh chat','Give up: the tool has stopped working'],c:1,why:'That is conversation drift. A fresh chat with a summary of your rules puts them back at the front of its attention.'},
+ {q:'A prompt that worked well last term now gives quite different results. What is the most likely reason?',a:['You must have typed it differently','The model behind the tool has been updated or changed','The AI remembers you and is getting bored'],c:1,why:'That is model drift. Companies update models regularly, so retest your favourite prompts each term.'}
+]);
+
+/* ---------- M6: library ---------- */
+const lib=[
+ {cat:'Planning',t:'Unit overview',p:'Act as an experienced [subject] head of department. Plan a [6]-lesson sequence on [topic] for [Year 10]. For each lesson give a learning objective, a starter, a main activity, a plenary and one likely misconception. Present it as a table. Use UK spelling.'},
+ {cat:'Planning',t:'Hinge questions',p:'Write 3 hinge questions for the middle of a [Year 8] lesson on [topic]. Each should be multiple choice with 4 options, where each wrong answer reveals a specific misconception. Explain which misconception each wrong answer diagnoses.'},
+ {cat:'Planning',t:'Explain it five ways',p:'Explain [concept] to a [Year 9] class in five different ways: an everyday analogy, a worked example, a diagram I could draw on the board (describe it), a common misconception and how to correct it, and a question to check understanding.'},
+ {cat:'Planning',t:'Slides from a plan',p:'Turn this lesson plan into a slide outline: one idea per slide, no more than 30 words of text per slide, and speaker notes with the key teaching points. Plan: [paste or attach]'},
+ {cat:'Resources',t:'Worksheet in house style',p:'Using the attached worksheet as a model for layout, tone and question style, create a new worksheet on [topic] for [Year 7] with the same number of questions. Put answers in a separate key.'},
+ {cat:'Resources',t:'Knowledge organiser',p:'Create a one-page knowledge organiser for [topic] for [Year 10 / exam board]. Include key vocabulary with definitions, 6 key facts, a simple diagram description, and 5 self-quiz questions. Use the attached spec points: [paste].'},
+ {cat:'Resources',t:'Reading with questions',p:'Write a [400]-word reading on [topic] for [Year 8], at a reading age of about [12]. Then write 6 questions: 2 retrieval, 2 inference, 2 that ask for an opinion with evidence. Include a short answer guide.'},
+ {cat:'Assessment',t:'Retrieval quiz',p:'Create a 10-question retrieval quiz on [topic] for [Year 9], mixing questions from [last lesson], [last month] and [last term]. Multiple choice with 4 options. Answer key in a separate table.'},
+ {cat:'Assessment',t:'Exam-style questions',p:'Write [5] exam-style questions on [topic] in the style of [AQA / OCR / Edexcel] [GCSE subject], from 1 to 6 marks. Provide a mark scheme for each, using that board\'s command words. I will check these against the board\'s own materials.'},
+ {cat:'Assessment',t:'Graded model answers',p:'Here is an exam question: [paste]. Write three answers: one at grade [4], one at [6], one at [8]. After each, explain in two bullet points what moves it up to the next grade.'},
+ {cat:'Differentiation',t:'Three-level text',p:'Rewrite the text below at three levels: one for a reading age of [9], one for [12], and one for able [Year 9] readers with ambitious vocabulary. Keep the key facts identical. Text: [paste]'},
+ {cat:'Differentiation',t:'Writing frame',p:'Create a writing frame for a [Year 7] [persuasive letter] about [topic]. Include sentence starters for each paragraph, a word bank of 10 key terms with simple definitions, and a checklist pupils can tick.'},
+ {cat:'Differentiation',t:'Stretch challenge',p:'My [Year 11] class has finished the core task on [topic]. Suggest 3 challenge tasks that go deeper rather than just longer, each linked to [A-level / real-world] thinking, with a brief success criterion for each.'},
+ {cat:'Feedback',t:'Whole-class feedback',p:'I marked [Year 10] essays on [topic]. Common strengths: [list]. Common errors: [list]. Create a one-page whole-class feedback sheet with "what went well", "even better if", 3 model sentences and a short redraft task. Do not include any pupil names.'},
+ {cat:'Feedback',t:'Rubric',p:'Create a 4-level rubric for a [Year 8] [project] on [topic]. Criteria: [research, design, making, evaluation]. Write each descriptor in pupil-friendly language starting with "I can…".'},
+ {cat:'Feedback',t:'Re-teach activity',p:'Many of my [Year 9] pupils think that [misconception]. Design a 10-minute re-teach activity that confronts this misconception directly, with 3 questions to check it has been fixed.'},
+ {cat:'Admin',t:'Parent email',p:'Draft a [warm, professional] email to parents of [Year 9] about [upcoming assessment week]. Include [dates, what to revise, how to support at home]. Under 180 words, with a clear subject line and key dates in bold.'},
+ {cat:'Admin',t:'Trip risk assessment draft',p:'Draft a starting-point risk assessment for a [Year 7] trip to [venue] by [coach]. Use a table with hazard, who is at risk, control measures, and residual risk (low/medium/high). I will check it against our school\'s procedures.'},
+ {cat:'Admin',t:'Meeting summary',p:'Summarise these meeting notes into: decisions made, actions (with owner and deadline), and items to carry forward. Use bullet points. Notes: [paste]'},
+ {cat:'Pupils',t:'Revision tutor (for pupils)',p:'I am a [Year 11] pupil revising [topic]. Ask me 5 questions one at a time. Wait for my answer each time, tell me what I got right and wrong, and give me a hint rather than the answer if I\'m stuck.'}
+];
+const cats=['All',...new Set(lib.map(x=>x.cat))];
+let cat=store.get(P+'cat','All');if(!cats.includes(cat))cat='All';
+function renderLib(){
+  $('#lib-chips').innerHTML=cats.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join('');
+  $$('#lib-chips .chip').forEach(b=>b.onclick=()=>{cat=b.dataset.c;store.set(P+'cat',cat);renderLib()});
+  const q=$('#lib-search').value.trim().toLowerCase();
+  const list=lib.filter(x=>(cat==='All'||x.cat===cat)&&(!q||(x.t+' '+x.p+' '+x.cat).toLowerCase().includes(q)));
+  $('#lib').innerHTML=list.length?list.map(x=>`<div class="card"><div class="meta"><span>${x.cat}</span><span class="where">Any tool</span></div><h4>${esc(x.t)}</h4><pre>${esc(x.p)}</pre><button class="btn ghost small" data-i="${lib.indexOf(x)}">Copy prompt</button></div>`).join(''):'<p class="empty">No prompts match. Try another word.</p>';
+  $$('#lib [data-i]').forEach(b=>b.onclick=()=>copy(lib[b.dataset.i].p,'Prompt copied'));
+}
+$('#lib-search').addEventListener('input',renderLib);
+renderLib();
+
+/* ---------- M7: traffic-light sort ---------- */
+const L={g:'Go ahead',a:'Only with care',r:'Don\'t'};
+const sort3=[
+ {t:'Generate a bank of retrieval questions on a topic you\'ve taught',v:'g',why:'Low risk and a big time saver. Check the answers.'},
+ {t:'Write model answers at grades 4, 6 and 8 to discuss with a class',v:'g',why:'Great for teaching what quality looks like. Check them against the mark scheme first.'},
+ {t:'Turn your notes on common errors into a whole-class feedback sheet',v:'g',why:'Uses your judgement, contains no personal data, and saves a lot of time.'},
+ {t:'Paste an anonymised piece of pupil work into the school tool for suggested feedback',v:'a',why:'Only if your policy allows it, with names and identifying details removed, and you decide what feedback the pupil actually gets.'},
+ {t:'Let AI decide the final marks for coursework that counts towards a qualification',v:'r',why:'Marking assessed work is your professional responsibility and must follow exam-board rules.'},
+ {t:'Use an AI detector score as proof that a pupil cheated',v:'r',why:'Detectors are unreliable. Follow your school\'s and the exam boards\' malpractice procedures instead.'}
+];
+let s3={};
+function renderSort3(){
+  $('#sort3').innerHTML=sort3.map((it,i)=>{
+    const a=s3[i];const cls=a===undefined?'':(a===it.v?'ok-right':'ok-wrong');
+    return `<div class="sort-item ${cls}"><p>${esc(it.t)}</p><div class="row">${a===undefined?['g','a','r'].map(k=>`<button class="btn ghost small" data-i="${i}" data-v="${k}"><span class="lamp ${k}"></span>${L[k]}</button>`).join(''):`<b style="color:var(--${a===it.v?'good':'bad'})">${a===it.v?'Correct':'Think again'}: <span class="lamp ${it.v}"></span>${L[it.v]}</b>`}</div>${a!==undefined?`<span class="why">${esc(it.why)}</span>`:''}</div>`
+  }).join('');
+  $$('#sort3 [data-i]').forEach(b=>b.onclick=()=>{s3[b.dataset.i]=b.dataset.v;renderSort3()});
+  const n=Object.keys(s3).length,r=Object.entries(s3).filter(([i,v])=>sort3[i].v===v).length;
+  $('#sort3-score').textContent=n?`${r} of ${n} correct${n===sort3.length?'. Done.':''}`:'';
+}
+renderSort3();
+
+/* ---------- M8: interactive ---------- */
+$('#int-copy').onclick=()=>copy($('#int-prompt').textContent,'Prompt copied');
+const intChecks=['Every answer and explanation is correct','It works on a phone and a tablet','It can be used with a keyboard, and the text is easy to read','It doesn\'t ask pupils for names or send data anywhere','You tested it by getting answers wrong on purpose','It fits your scheme of work and exam board'];
+const ic=store.get(P+'intchecks',[]);
+$('#int-checks').innerHTML=intChecks.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${ic.includes(i)?'checked':''}> ${esc(t)}</label></li>`).join('');
+$$('#int-checks input').forEach(c=>c.onchange=()=>{const v=$$('#int-checks input').filter(x=>x.checked).map(x=>+x.dataset.i);store.set(P+'intchecks',v)});
+
+/* ---------- M9: AI levels ---------- */
+const LV={0:['No AI','#b4372f'],1:['AI for ideas','#a86400'],2:['AI as a tutor','#1f5fae'],3:['AI as a collaborator','#1d7a4c']};
+const tasks=[
+ {k:'Timed essay practice',l:0,p:'The point is to show what they can do alone under exam conditions. Do it in class on paper or with AI tools unavailable.'},
+ {k:'Homework research project',l:1,p:'Let pupils use AI to find angles and questions to investigate, then research and write it themselves. Ask them to list the prompts they used.'},
+ {k:'Revision for a test',l:2,p:'Encourage "quiz me" and "explain it differently" prompts. AI is a patient tutor, but the remembering has to happen in their heads.'},
+ {k:'Improving a draft',l:3,p:'Pupils ask AI for feedback on their own draft, then decide which suggestions to accept and explain why. Ask to see the chat.'},
+ {k:'Coursework / NEA',l:0,p:'Work counting towards a qualification follows JCQ and exam-board rules. Check exactly what is permitted for your subject and make sure pupils understand that misuse is malpractice.'},
+ {k:'Critiquing AI writing',l:3,p:'Give pupils an AI-written answer and have them mark it, find the errors and improve it. A great way to build both subject knowledge and AI literacy.'}
+];
+let tk=0;
+function renderTasks(){
+  $('#tasks').innerHTML=tasks.map((t,i)=>`<button class="chip" aria-pressed="${i===tk}" data-i="${i}">${esc(t.k)}</button>`).join('');
+  $$('#tasks .chip').forEach(b=>b.onclick=()=>{tk=+b.dataset.i;renderTasks()});
+  const t=tasks[tk],[name,col]=LV[t.l];
+  $('#task-out').innerHTML=`<h4>${esc(t.k)}</h4><span class="lv" style="--c:${col}">Level ${t.l}: ${name}</span><p>${esc(t.p)}</p>`;
+}
+renderTasks();
+
+/* ---------- M10: data sort ---------- */
+const sortItems=[
+ {t:'A paragraph from a textbook chapter you are teaching from',ok:true,why:'Fine as source material in your school tool. Don\'t publish the output as your own.'},
+ {t:'"Jamie Smith in 9B has ADHD and dyslexia; write him an individual support plan"',ok:false,why:'Names plus special category health data. Describe needs anonymously instead: "a Year 9 pupil with low working memory".'},
+ {t:'Your school\'s published Year 10 scheme of work',ok:true,why:'Non-personal school planning documents are fine with a school account.'},
+ {t:'A spreadsheet of pupil names with their reading ages and free school meals status',ok:false,why:'Identifiable personal and sensitive data. Remove names and identifiers first, or keep it out entirely.'},
+ {t:'An anonymised summary of common errors from your marking',ok:true,why:'No individuals can be identified, so this is a good use of AI.'},
+ {t:'An email from a parent describing a family safeguarding concern',ok:false,why:'Never put safeguarding information into AI tools. Follow your safeguarding procedures and speak to your DSL.'}
+];
+let sorted={};
+function renderSort(){
+  $('#sort').innerHTML=sortItems.map((it,i)=>{
+    const a=sorted[i];const cls=a===undefined?'':(a===it.ok?'ok-right':'ok-wrong');
+    return `<div class="sort-item ${cls}"><p>${esc(it.t)}</p><div class="row">${a===undefined?`<button class="btn ghost small" data-i="${i}" data-v="1">OK to paste</button><button class="btn ghost small" data-i="${i}" data-v="0">Keep out</button>`:`<b style="color:var(--${a===it.ok?'good':'bad'})">${a===it.ok?'Correct':'Think again'}: ${it.ok?'OK to paste':'Keep out'}</b>`}</div>${a!==undefined?`<span class="why">${esc(it.why)}</span>`:''}</div>`
+  }).join('');
+  $$('#sort [data-i]').forEach(b=>b.onclick=()=>{sorted[b.dataset.i]=b.dataset.v==='1';renderSort()});
+  const n=Object.keys(sorted).length,r=Object.entries(sorted).filter(([i,v])=>sortItems[i].ok===v).length;
+  $('#sort-score').textContent=n?`${r} of ${n} correct${n===sortItems.length?'. Done.':''}`:'';
+}
+renderSort();
+
+/* ---------- M11: final quiz ---------- */
+const finalQs=[
+ {q:'What is "conversation drift"?',a:['When the AI deliberately changes the subject','When a long chat slowly loses hold of the instructions you gave at the start','When your internet connection drops mid-chat','When the AI translates into another language'],c:1,why:'Long chats weaken the pull of early instructions. One job per chat, restating rules and fresh-start summaries keep things on track.'},
+ {q:'Many "AI for teachers" tools are…',a:['Built from scratch by each school','Front ends built on top of models from a few companies, such as OpenAI, Anthropic and Google','Not really AI at all','Guaranteed accurate because they are made for education'],c:1,why:'A handful of companies make the models. Most tools add templates and settings on top, so they share that model\'s strengths and mistakes.'},
+ {q:'Why can an AI chatbot give a wrong answer in a confident tone?',a:['It checks facts but sometimes runs out of time','It generates likely-sounding text rather than looking facts up','It only gets things wrong on purpose','It can\'t; confident answers are always right'],c:1,why:'Plausible and true usually match, but not always, and the tone is the same either way.'},
+ {q:'Which tool should you reach for first for everyday school work?',a:['Whichever free website is quickest','The school\'s approved tool, signed in with your school account','A personal account so your chats stay private','Any tool, as long as you use incognito mode'],c:1,why:'The school tool is covered by the school\'s data protection agreement. Other tools only if your policy allows.'},
+ {q:'Which prompt is most likely to give a usable result first time?',a:['Write about volcanoes.','Volcano worksheet please, Year 7.','Act as a KS3 geography teacher. Create a Year 7 worksheet on how volcanoes form, with 8 questions that get harder and a separate answer key. Use UK spelling.','Be creative and make something about volcanoes.'],c:2,why:'It has a role, a goal, an audience, and clear expectations about quantity, progression and format.'},
+ {q:'The first draft is close but too long. What\'s the best next step?',a:['Start a new chat','"Make it shorter."','"Cut this to one side of A4, keeping questions 1 to 6 and the answer key."','Give up and write it yourself'],c:2,why:'A specific follow-up in the same chat keeps the context and says exactly what "shorter" means.'},
+ {q:'What does the green shield or "Protected" label in Copilot Chat tell you?',a:['The answer has been fact-checked','Enterprise data protection applies to your school account','Pupils can see your chat','The content is copyright free'],c:1,why:'It confirms you\'re signed in with your school account. It says nothing about accuracy.'},
+ {q:'AI gives you a mark scheme for a GCSE question. What should you do?',a:['Use it as it is','Check it against the exam board\'s own mark schemes and specification','Ask pupils to check it','Regenerate it until it looks right'],c:1,why:'AI can sound authoritative while being wrong, especially on exam-board specifics.'},
+ {q:'A pupil\'s essay gets a high score from an AI detector. What should you do?',a:['Treat it as proof of cheating','Ignore it completely and never discuss AI','Don\'t rely on the score; follow your school\'s and exam boards\' procedures','Ask the AI if it wrote the essay'],c:2,why:'Detectors are unreliable and can wrongly flag genuine work.'},
+ {q:'You want an interactive quiz page from AI. What should you ask for?',a:['"A quiz app"','A single, self-contained HTML file with the questions, feedback and no data collection','A link to a quiz website','Nothing; AI can\'t make interactive pages'],c:1,why:'One self-contained file is easy to test, share and keep, and asking for no data collection keeps it safe.'},
+ {q:'Pupils are revising for a test. Which level of AI use fits best?',a:['Level 0: no AI at all','Level 2: AI as a tutor that quizzes and explains','Level 3: let AI write their revision notes for them','It doesn\'t matter'],c:1,why:'AI quizzing and explaining supports learning; the remembering still happens in their heads.'},
+ {q:'You want an illustration of a plant cell with labels for a worksheet. What\'s the best approach?',a:['Ask an image tool for the labelled diagram and use it as it is','Generate the picture without labels, check it, then add the labels yourself','Copy a diagram from a textbook into the AI','AI can\'t make images'],c:1,why:'Image tools are good at pictures but often garble text and labels. Check the image and add labels yourself.'},
+ {q:'Which of these should never go into an AI prompt?',a:['Your scheme of work','An anonymised list of common misconceptions','Details of a safeguarding concern about a named pupil','A spec point from the exam board'],c:2,why:'Safeguarding information belongs only in your school\'s safeguarding system and with your DSL.'}
+];
+const PASS=10;
+let fScore=0,fAns=0;
+function renderFinal(){
+  fScore=0;fAns=0;$('#final-score').textContent=`0 / ${finalQs.length}`;$('#final-complete').disabled=!done.includes('m11');
+  mcq($('#final'),finalQs,right=>{
+    fAns++;if(right)fScore++;$('#final-score').textContent=`${fScore} / ${finalQs.length}`;
+    if(fAns===finalQs.length){
+      if(fScore>=PASS){$('#final-complete').disabled=false;toast(`You scored ${fScore}. Complete the course!`)}
+      else toast(`You scored ${fScore}. Review the modules and try again.`);
+    }
+  });
+}
+$('#final-reset').onclick=renderFinal;
+renderFinal();
+})();
+</script>
+<script>
+/* Heading levels: no skipped levels for screen readers (h2 then h4 becomes level 3) */
+(function(){function fix(){document.querySelectorAll("main section").forEach(function(sec){var last=2;sec.querySelectorAll("h2,h3,h4,h5,h6").forEach(function(h){var nat=+(h.dataset.hl||h.tagName.charAt(1));h.dataset.hl=nat;var lv=nat;if(nat>last+1){lv=last+1;h.setAttribute("aria-level",lv);}else h.removeAttribute("aria-level");last=lv;});});}
+fix();var t,m=document.querySelector("main");if(m)try{new MutationObserver(function(){clearTimeout(t);t=setTimeout(fix,50);}).observe(m,{childList:true,subtree:true});}catch(e){}})();
+</script>
+</body>
+</html>
