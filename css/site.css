@@ -137,3 +137,15 @@ figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .admin table{width:100%;border-collapse:collapse;margin:1.5rem 0;font-variant-numeric:tabular-nums}
 .admin caption{text-align:left;font-weight:650;margin-bottom:.4rem}
 .admin th,.admin td{text-align:left;padding:.5rem 0;border-top:1px solid var(--rule)}
+
+/* a project's video and pictures */
+.showcase{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:clamp(1.2rem,2.5vw,2rem);margin-top:clamp(2.5rem,5vw,4rem);align-items:start}
+.video{display:block;position:relative;width:100%;aspect-ratio:9/16;border:0;border-radius:10px;overflow:hidden;background:#12302e}
+.video img{width:100%;height:100%;object-fit:cover}
+.video span{position:absolute;left:50%;bottom:1.2rem;transform:translateX(-50%);white-space:nowrap;background:var(--yellow);color:var(--ink);font-weight:650;padding:.7rem 1.1rem;border-radius:8px}
+.video:hover span{background:#fff}
+.stills{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,2.5vw,2rem)}
+.stills img{width:100%;border-radius:10px}
+.more-stills{grid-template-columns:repeat(3,1fr);margin-top:clamp(1.2rem,2.5vw,2rem)}
+@media(max-width:800px){.more-stills{grid-template-columns:1fr 1fr}.showcase{grid-template-columns:1fr}.video{max-width:340px;margin-inline:auto}}
+@media(max-width:480px){.stills:not(.more-stills){grid-template-columns:1fr}}
