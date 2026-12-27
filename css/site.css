@@ -147,5 +147,6 @@ figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .stills{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,2.5vw,2rem)}
 .stills img{width:100%;border-radius:10px}
 .more-stills{grid-template-columns:repeat(3,1fr);margin-top:clamp(1.2rem,2.5vw,2rem)}
+.project-main+.more-stills{margin-top:clamp(2.5rem,5vw,4rem)}
 @media(max-width:800px){.more-stills{grid-template-columns:1fr 1fr}.showcase{grid-template-columns:1fr}.video{max-width:340px;margin-inline:auto}}
 @media(max-width:480px){.stills:not(.more-stills){grid-template-columns:1fr}}
