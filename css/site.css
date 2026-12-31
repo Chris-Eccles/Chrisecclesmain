@@ -150,3 +150,4 @@ figure{margin:0}figcaption{font-size:1rem;color:var(--soft);margin-top:.6rem}
 .project-main+.more-stills{margin-top:clamp(2.5rem,5vw,4rem)}
 @media(max-width:800px){.more-stills{grid-template-columns:1fr 1fr}.showcase{grid-template-columns:1fr}.video{max-width:340px;margin-inline:auto}}
 @media(max-width:480px){.stills:not(.more-stills){grid-template-columns:1fr}}
+.project+.project{border-top:1px solid var(--rule)}

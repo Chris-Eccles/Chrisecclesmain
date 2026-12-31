@@ -6,7 +6,7 @@ document.querySelectorAll('a[data-video]').forEach(function (link) {
     event.preventDefault();
     var player = document.createElement('iframe');
     player.src = 'https://www.youtube-nocookie.com/embed/' + link.dataset.video + '?autoplay=1&playsinline=1&rel=0';
-    player.title = 'Hoardbreaker video';
+    player.title = link.dataset.title || 'Hoardbreaker video';
     player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
     player.referrerPolicy = 'strict-origin-when-cross-origin';
     player.className = 'video';
