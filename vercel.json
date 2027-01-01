@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "redirects": [
     { "source": "/contact", "destination": "/#contact", "permanent": false },
+    { "source": "/writing", "destination": "/", "permanent": false },
     { "source": "/politics", "destination": "/", "permanent": false },
     { "source": "/local", "destination": "/", "permanent": false },
     { "source": "/news/:path*", "destination": "/", "permanent": false }
