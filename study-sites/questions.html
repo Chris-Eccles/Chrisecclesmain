@@ -63,7 +63,7 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{width:100%;
 
   function subject(s, i) { const p = 'subjects.' + i, e = s.level === '11+', o = s.level === 'Other', n = F.subjectName(s);
     return `<div class="card"><div class="hd"><h3>${esc(n || 'Subject ' + (i + 1))}</h3>${S.subjects.length > 1 ? `<button type="button" class="btn quiet" data-drop="${i}">Remove</button>` : ''}</div>
-      ${chips(p + '.level', 'Level', ['GCSE', 'A level', '11+', ['Other', 'Something else']], { need: 1, redraw: 1 })}
+      ${chips(p + '.level', 'Level', ['GCSE', 'A level', ['Other', 'Something else']], { need: 1, redraw: 1 })}
       ${e ? chips(p + '.papers', 'Which papers?', F.PAPERS, { many: 1 }) : o ? `<div class="two">${text(p + '.other', 'Subject', { need: 1, max: 40 })}${text(p + '.otherLevel', 'Qualification', { hint: 'Such as BTEC National', max: 40 })}</div>` : pick(p + '.subject', 'Subject', [...F.SUBJECTS[s.level], ['other', 'Another subject']], { need: 1, redraw: 1 }) + (s.subject === 'other' ? text(p + '.other', 'Which subject?', { need: 1, max: 40 }) : '')}
       ${chips(p + '.board', e ? 'Which test?' : 'Exam board', e ? F.TESTS : F.BOARDS, { need: 1, redraw: 1, hint: 'School can tell you. “Not sure” is fine, and we’ll help you find out.' })}
       ${s.board === 'Another' ? text(p + '.boardOther', e ? 'Test name' : 'Exam board name', { max: 40 }) : ''}
