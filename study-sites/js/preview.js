@@ -24,38 +24,40 @@ const make=async text=>{const t=norm(text).replace(/\bd ?& ?d\b/g,'dnd').slice(0
  const o=await objects(),got=parts.slice(0,3).map(p=>{const r=ready(p);if(r)return{w:r,t:[...new Set([...p.split(' ').map(x=>o[x]?x:one(x)).filter(x=>o[x]).slice(0,1),...r.things])]};const f=find(p.split(' '),o);return f.length?{t:f}:null}).filter(Boolean);
  if(got.length){const a=got[0],b=got[1],t3=[a.t[0],b?.t[0],a.t[1],got[2]?.t[0],b?.t[1],...a.t.slice(2)].filter(Boolean),base=a.w||got.find(g=>g.w)?.w;
   if(base&&!b)return{world:{...base,things:[...new Set(a.t)].slice(0,5)},how:'matched'};
-  const m=blend([...new Set(t3)],o,base?{scene:base.scene}:{});return{world:base?{...m,sky:base.sky,floor:base.floor,type:base.type,main:b?.w?.main||base.main,name:base.name,line:base.line,item:base.item}:m,how:'matched'}}
+  const m=blend([...new Set(t3)],o,base?{scene:base.scene}:{});if(base)m.pic=base.pic;return{world:base?{...m,sky:base.sky,floor:base.floor,type:base.type,main:b?.w?.main||base.main,name:base.name,line:base.line,item:base.item}:m,how:base?'matched':'near'}}
  const ai=await askAI(t);if(ai?.stop)return{stop:true};
  if(ai?.words){const f=[...new Set(ai.words.slice(0,8).map(w=>find([norm(String(w)),...norm(String(w)).split(' ')],o)[0]).filter(Boolean))];if(f.length>1)return{world:blend(f,o,ai),how:'ai'}}
  return{world:blend(['sparkles','light-bulb','rocket','artist-palette','headphone'],o,{scene:'room'}),how:'starter'}};
 /* ---- drawing it ---- */
 const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hex=a=>'#'+a.map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''),mix=(a,b,t)=>{const x=rgb(a),y=rgb(b);return hex(x.map((v,i)=>v+(y[i]-v)*t))},lum=h=>{const c=rgb(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]},on=h=>lum(h)>.179?'#161513':'#ffffff';
-const R=(seed=>()=>(seed=seed*16807%2147483647)/2147483647)(7);const bits=[...Array(46)].map(()=>[R()*400,R()*190,R()*1.5+.5]);
-const back=w=>{const s=w.sky,f=w.floor,far=mix(f,s,.55),mid=mix(f,s,.28),dk=mix(f,'#000000',.16),sun=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r*1.7}" fill="#fff" opacity=".16"/><circle cx="${x}" cy="${y}" r="${r}" fill="${mix(s,'#ffffff',.72)}"/>`,ground=`<path d="M0 222Q200 204 400 222V320H0Z" fill="${f}"/><path d="M0 268Q200 250 400 268V320H0Z" fill="${dk}" opacity=".5"/>`;
- const tree=(x,y,h,c)=>`<path d="M${x} ${y-h}l${h*.34} ${h}h${-h*.68}Z" fill="${c}"/>`;
- const g={garden:sun(304,74,30)+`<path d="M0 196Q110 140 220 184T400 166V320H0Z" fill="${far}"/><path d="M0 216Q150 176 270 206T400 198V320H0Z" fill="${mid}"/>`+ground+`<path d="M176 320Q196 268 190 222h20Q214 268 262 320Z" fill="${mix(s,'#fff6ea',.7)}" opacity=".85"/>`+[[18,1],[72,.72],[330,.72],[384,1]].map(([x,k])=>`<g transform="translate(${x} 236) scale(${k})"><path d="M-3 0h6v-22h-6Z" fill="${mix(f,'#3a2a22',.7)}"/><circle cy="-36" r="21" fill="${dk}"/><circle cy="-66" r="14" fill="${dk}"/><circle cy="-87" r="8" fill="${dk}"/>${[[-9,-40],[8,-31],[4,-68],[-5,-58],[1,-88]].map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3" fill="#ffd6e6"/>`).join('')}</g>`).join('')+bits.slice(0,16).map(b=>`<path d="M${b[0]} ${b[1]*.55+6}l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="#fff" opacity="${.35+b[2]*.25}"/>`).join(''),
- field:sun(310,70,30)+`<path d="M0 190Q90 128 210 184T400 160V320H0Z" fill="${far}"/><path d="M0 214Q140 160 260 206T400 192V320H0Z" fill="${mid}"/>`+ground,
- forest:sun(92,72,32)+[...Array(13)].map((_,i)=>tree(i*34-6,214,92+bits[i][0]%46,far)).join('')+[...Array(9)].map((_,i)=>tree(i*52-14,226,70+bits[i+9][0]%42,mid)).join('')+ground,
- sea:sun(300,84,34)+`<path d="M0 168H400V320H0Z" fill="${far}"/>`+[188,218,252].map((y,i)=>`<path d="M-40 ${y}${'q20 -14 40 0t40 0'.repeat(6)}V330H-40Z" fill="${[mid,f,dk][i]}"/>`).join(''),
- snow:sun(86,66,26)+`<path d="M-20 224L74 96l44 54 66-96 96 128 54-58 96 100Z" fill="${mix(s,'#27466b',.34)}"/><path d="M184 54l30 41-18-6-13 13-12-14-14 7ZM74 96l20 25-14-4-10 9-11-10Z" fill="#fff"/>`+ground,
- space:bits.map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="#fff" opacity=".8"/>`).join('')+`<circle cx="318" cy="76" r="40" fill="${mix(f,'#ffffff',.25)}"/><circle cx="304" cy="66" r="40" fill="${s}" opacity=".35"/><ellipse cx="200" cy="372" rx="330" ry="160" fill="${f}"/><ellipse cx="200" cy="398" rx="330" ry="160" fill="${dk}"/>`,
- city:sun(90,70,28)+[...Array(12)].map((_,i)=>`<path d="M${i*36-8} ${104+bits[i][0]%76}h30V240h-30Z" fill="${far}"/>`).join('')+[...Array(8)].map((_,i)=>`<path d="M${i*54-10} ${150+bits[i+12][0]%50}h40V240h-40Z" fill="${mid}"/>`).join('')+ground,
- stage:`<path d="M70 -10L10 250h120ZM200 -10L120 260h160ZM330 -10L270 250h120Z" fill="${mix(w.main,'#ffffff',.4)}" opacity=".2"/><path d="M0 0h34q14 110-10 240H0ZM400 0h-34q-14 110 10 240h24Z" fill="${mix(f,'#000000',.3)}"/><ellipse cx="200" cy="292" rx="260" ry="74" fill="${f}"/><ellipse cx="200" cy="284" rx="170" ry="36" fill="${mix(f,'#ffffff',.22)}"/>`,
- room:`<rect x="40" y="26" width="112" height="118" rx="6" fill="${mix(s,'#ffffff',.6)}"/><path d="M96 26v118M40 85h112" stroke="${s}" stroke-width="6"/><path d="M238 92h130" stroke="${mix(s,'#000000',.24)}" stroke-width="7" stroke-linecap="round"/><path d="M0 218H400V320H0Z" fill="${f}"/><path d="M0 218H400v12H0Z" fill="${mix(f,'#000000',.12)}"/>`};
- return`<svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="400" height="320" fill="${s}"/>${g[w.scene]}</svg>`};
-const POS=[[27,9,46],[3,16,27],[71,14,26],[10,46,17],[69,46,17]];
-let packs={};const src=async n=>{const map=window.PACKS;if(!map)return ROOT+'objects/'+n+'.webp';const p=map[n];packs[p]=packs[p]||fetch(ROOT+'packs/'+p+'.json').then(r=>r.json());return(await packs[p])[n]};
-const site=$('#site'),scene=$('.scene',site);
-const draw=async w=>{const urls=await Promise.all(w.things.map(src));await Promise.all(urls.map(u=>{const i=new Image;i.src=u;return Promise.race([i.decode().catch(()=>{}),new Promise(r=>setTimeout(r,1800))])}));return()=>{
+/* One set of pictures per interest. Anything that isn't on the list gets the set for its setting. */
+const PX=window.PICTURES,set=w=>PX.worlds[w.pic]||PX.worlds['scene-'+w.scene]||PX.worlds['scene-room'],svg=n=>`<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PX.icons[n]||''}</svg>`;
+/* k is how far each layer moves with the page: far things move less, near things more */
+const DEPTH=[['bk',.05],['o o1',.1],['o o2',.18],['o o3',.24],['o o4',.42]];
+const site=$('#site');
+const draw=async world=>{const[pic,i1,i2]=set(world),w={...world,sky:PX.dark[pic]},urls=['pics/'+pic+'.webp',...(PX.objects[pic]||[]).slice(0,4).map((n,i)=>'pieces/'+n+(i?'-s':'')+'.webp')].map(u=>ROOT+u);await Promise.all(urls.map(u=>{const im=new Image;im.src=u;return Promise.race([im.decode().catch(()=>{}),new Promise(r=>setTimeout(r,2500))])}));return()=>{
  const dark=lum(w.sky)<.16,page=dark?mix(w.sky,'#000000',.12):mix(w.sky,'#ffffff',.62),b=document.body;
- let main=w.main;if(!dark&&lum(main)>.42)main=mix(main,'#000000',.35);while(dark&&lum(main)<.3)main=mix(main,'#ffffff',.2);
- const v={page,fg:dark?'#ffffff':'#161513',soft:dark?'#d5d3e4':'#4a4843',main,bfg:on(main),tint:dark?mix(w.sky,'#ffffff',.9):mix(w.sky,'#ffffff',.72),deep:dark?w.sky:mix(main,'#000000',.62),card:dark?mix(w.sky,'#ffffff',.1):'#ffffff'};
+ let main=dark&&PX.vivid[pic]||dark&&lum(w.main)<.17&&PX.glow[pic]||w.main;if(!dark&&lum(main)>.42)main=mix(main,'#000000',.35);while(dark&&lum(main)<.3)main=mix(main,'#ffffff',.2);
+ const v={page,fg:dark?'#ffffff':'#161513',soft:dark?'#d5d3e4':'#4a4843',main,bfg:on(main),tint:dark?mix(w.sky,'#ffffff',.9):mix(w.sky,'#ffffff',.72),deep:dark?w.sky:mix(main,'#000000',.62),card:dark?mix(w.sky,'#ffffff',.07):'#ffffff'};
  for(const k in v)b.style.setProperty('--'+k,v[k]);b.dataset.type=w.type;
- scene.innerHTML=back(w)+w.things.map((n,i)=>{const[x,y,s]=POS[i];return`<button type="button" class="o" style="left:${x}%;bottom:${y}%;width:${s}%;--i:${i};z-index:${5-(i>2?4:i)}" aria-hidden="true" tabindex="-1"><img alt=""></button>`}).join('');$$('.o img',scene).forEach((e,i)=>e.src=urls[i]);
+ const layers=document.createElement('div');layers.innerHTML=urls.map((u,i)=>i?`<button type="button" class="${DEPTH[i][0]}${i===1&&(PX.tall||[]).includes(pic)?' tall':''}" data-k="${DEPTH[i][1]}" tabindex="-1" aria-hidden="true"><i><img src="${u}" alt=""></i></button>`:`<img class="bk" data-k="${DEPTH[0][1]}" src="${u}" alt="">`).join('');
+ const ph=$('.ph',site).cloneNode(false);ph.append(...$('.ph',site).childNodes);site.replaceChildren(...layers.childNodes,ph,$('#want'));move();
+ $('.ics',site).innerHTML=[[i1,'Topics'],['calendar-dots','Plan'],[i2,'Practise'],['trophy','Progress']].map(([i,t])=>`<li>${svg(i)}${t}</li>`).join('');
  $('.nm',site).textContent=w.name;$('.ln',site).textContent=w.line;$('.qq',site).textContent=`Share 60 ${w.item} in the ratio 2\u00a0:\u00a03. How big is the larger share?`;
- $$('.ans button',site).forEach(x=>x.className='');$('output',site).textContent='';$('.bar i',site).style.width='34%';$('.pc',site).textContent='33 of 97 topics done';site.classList.remove('won');site.dataset.ready=1}};
-scene.addEventListener('click',e=>{const o=e.target.closest('.o');if(o&&!calm)o.animate([{transform:'none'},{transform:'translateY(-26%) rotate(-7deg)'},{transform:'none'},{transform:'translateY(-8%)'},{transform:'none'}],{duration:620,easing:'ease-out'})});
-$$('.ans button',site).forEach(b=>b.onclick=()=>{if(site.classList.contains('won'))return;const ok=b.textContent==='36';b.className=ok?'yes':'no';$('output',site).textContent=ok?'Yes! 60 ÷ 5 = 12, and 3 × 12 = 36.':'Not yet. 2 + 3 makes 5 equal parts.';if(ok){site.classList.add('won');$('.bar i',site).style.width='35%';$('.pc',site).textContent='34 of 97 topics done';$$('.o',scene).forEach((o,i)=>calm||setTimeout(()=>o.click(),i*70))}});
+ $$('.ans button',site).forEach(x=>x.className='');$('output',site).textContent='';$('.bar i',site).style.width='34%';$('.pc',site).textContent='33 of 97 topics done';site.classList.remove('won');site.dataset.ready=1;
+ $$('.fl img[data-p]').forEach(e=>{const n=+e.dataset.p,b=e.parentElement.matches('.s0,.h0');e.src=b?urls[1+n].replace('-s.','.'):urls[1+n]});$('#start .bg').src=urls[0];LOOK={page,card:v.card,soft:v.soft,things:urls.slice(1).map(u=>u.replace(ROOT,''))};drift()}};
+/* the objects further down: only the ones on screen move */
+let LOOK={},due=0;const near2=new Set,watch=new IntersectionObserver(l=>{l.forEach(x=>x.isIntersecting?near2.add(x.target):near2.delete(x.target));drift()},{rootMargin:'120px'});
+function drift(){if(due||calm||!near2.size)return;due=requestAnimationFrame(()=>{due=0;const H=innerHeight/2;[...near2].map(e=>{const r=e.parentElement.getBoundingClientRect();return[e,(r.top+r.height/2-H)*e.dataset.k2]}).forEach(([e,y])=>{e.style.transform=`translate3d(0,${Math.max(-40,Math.min(12,y)).toFixed(1)}px,0)`})})}
+$$('.fl').forEach(e=>watch.observe(e));addEventListener('scroll',drift,{passive:true});
+/* depth: at most one small move per frame, and only while the preview is on screen */
+let seen=true,wait=0,mx=0,my=0;
+function move(){if(wait||calm)return;wait=requestAnimationFrame(()=>{wait=0;if(!seen)return;const y=site.getBoundingClientRect().top;$$('[data-k]',site).forEach(e=>{const k=+e.dataset.k;e.style.transform=`translate3d(${(-mx*k*110).toFixed(1)}px,${(Math.max(-110,Math.min(18,y*k))-my*k*70).toFixed(1)}px,0)`})})}
+new IntersectionObserver(e=>{seen=e[0].isIntersecting;site.classList.toggle('off',!seen);move()}).observe(site);addEventListener('scroll',move,{passive:true});
+if(matchMedia('(hover:hover)').matches)$('#top').addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;move()});
+site.addEventListener('click',e=>{const o=e.target.closest('.o');if(o&&!calm)$('i',o).animate([{transform:'none'},{transform:'translateY(-24px) rotate(-14deg) scale(1.08)'},{transform:'translateY(4px) rotate(6deg)'},{transform:'none'}],{duration:700,easing:'ease-out'})});
+$$('.ans button',site).forEach(b=>b.onclick=()=>{if(site.classList.contains('won'))return;const ok=b.textContent==='36';b.className=ok?'yes':'no';$('output',site).textContent=ok?'Yes! 60 ÷ 5 = 12, and 3 × 12 = 36.':'Not yet. 2 + 3 makes 5 equal parts.';if(ok){site.classList.add('won');$('.bar i',site).style.width='35%';$('.pc',site).textContent='34 of 97 topics done';$$('.o',site).forEach((o,i)=>calm||setTimeout(()=>o.click(),i*70))}});
+const OWN={fox:/fox/,wildlife:/lion|animal|safari|zoo|wildlife/,farm:/sheep|lamb|farm/,bird:/owl|bird/,insects:/butterfl|insect|bug/,ocean:/dolphin|ocean|sea/,rabbit:/rabbit|bunn/},odd=(w,t)=>{const r=OWN[set(w)[0]];return!!r&&!r.test(norm(t))};
 /* ---- the form ---- */
 const form=$('#try'),box=$('#likes'),msg=$('#said'),go=$('button',form);let run=0;
 const show=async(text,from,first)=>{const me=++run;form.classList.add('busy');site.classList.add('busy');msg.textContent=first?'':'Building it now…';
@@ -63,7 +65,7 @@ const show=async(text,from,first)=>{const me=++run;form.classList.add('busy');si
  if(r.stop){form.classList.remove('busy');site.classList.remove('busy');msg.textContent='Let’s try something else. What do they love doing?';return}
  const put=await draw(r.world);if(!first)await new Promise(k=>setTimeout(k,Math.max(0,500-(Date.now()-t0))));if(me!==run)return;
  form.classList.remove('busy');site.classList.remove('busy');
- const done=()=>{put();if(first)return;try{sessionStorage.setItem('preview-look',JSON.stringify({likes:text.trim().slice(0,40),main:getComputedStyle(document.body).getPropertyValue('--main').trim(),type:r.world.type}))}catch{}msg.textContent=r.how==='starter'?'That’s a new one on us, so here’s a starter look. Yours would be made for them.':'There it is. Tap the pictures, or answer the question.';document.body.classList.add('made')};
+ const done=()=>{put();if(first)return;try{sessionStorage.setItem('preview-look',JSON.stringify({likes:text.trim().slice(0,40),main:getComputedStyle(document.body).getPropertyValue('--main').trim(),type:r.world.type,...LOOK}))}catch{}msg.textContent=/starter|near|ai/.test(r.how)||odd(r.world,text)?'We’d design this one specially for them. Here’s a taste of how it could feel.':'There it is. Tap the pictures, or try the question.';document.body.classList.add('made')};
  const view=()=>{if(!first&&innerWidth<820)site.scrollIntoView({block:'start',behavior:'auto'})};
  if(first||calm||!document.startViewTransition){done();view();return}
  const a=from.getBoundingClientRect(),x=a.left+a.width/2,y=innerWidth<820?innerHeight*.35:a.top+a.height/2,vt=document.startViewTransition(()=>{done();view()});
