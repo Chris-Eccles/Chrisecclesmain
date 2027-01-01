@@ -34,7 +34,9 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{width:100%;
 .sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);border-radius:14px;padding:20px;margin-top:24px;font-size:16px}.note{background:var(--tint);border-radius:14px;padding:18px 20px;margin-top:26px}.miss li{padding:10px 0}.miss a{color:inherit;font-weight:600;text-underline-offset:4px}
 @media(max-width:760px){.band .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:30px}.band .words{padding:0}.band p{font-size:17px;margin-top:10px}.small .words p,.small .site{display:none}.small .wrap{padding-block:16px}.small h1{font-size:20px}.steps{padding-top:20px}.steps a{font-size:0;padding:14px 0}.count{display:block;color:var(--mut);font-size:15px}.two{grid-template-columns:minmax(0,1fr)}.two .q+.q{margin-top:24px}form{padding-top:14px}.card{padding:18px 16px}.acts .btn:first-child{flex:1}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.soon{position:sticky;top:0;z-index:8;background:#ffd23f;color:#12172a;text-align:center;padding:12px 20px;font-size:17px;line-height:1.35}.soon b{font-weight:800;font-size:20px;margin-right:6px}@media(max-width:520px){.soon b{display:block;margin:0}.soon{font-size:15px;padding:9px 16px}}
 </style></head><body>
+<div class="soon" role="note"><b>Coming soon</b> Sending this form registers your interest. It isn’t an order, and there’s nothing to pay.</div>
 <div class="band" id="band"><div class="wrap"><div class="words"><h1 id="title">Let’s build your study site</h1><p>Answer a few questions and we’ll make a site for the subjects, the exams and the person using it. It takes about ten minutes.</p></div><div class="site" id="mini" aria-hidden="true"></div></div></div>
 <main class="wrap"><nav class="steps" id="steps" aria-label="Steps"></nav><p class="count" id="count"></p><form id="form" novalidate autocomplete="off"></form></main>
 <script src="/study-sites/form-core.js"></script>
