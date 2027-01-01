@@ -1,13 +1,21 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Your study site questions</title>
+<title>Tell us about your child</title>
 <meta name="claude:search" content="A questionnaire for families ordering a personal study website. Six short steps cover the student, subjects and exam boards, study days, colours and interests, and links and permission, with a small preview of the site that changes as you answer. The last step sends the answers by WhatsApp or email, or copies them.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
 <style>
+@font-face{font-family:Host;src:url(/study-sites/fonts/host.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Inter Tight;src:url(/study-sites/fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Sofia Cond;src:url(/study-sites/fonts/sofia.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:Roboto Cond;src:url(/study-sites/fonts/roboto.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Fredoka;src:url(/study-sites/fonts/fredoka.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Fraunces;src:url(/study-sites/fonts/fraunces.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Unbounded;src:url(/study-sites/fonts/unbounded.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:Chakra;src:url(/study-sites/fonts/chakra.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--main:#1f5fd0;--on:#fff;--ink:#17171a;--mut:#5b5b61;--tint:#f4f4f2;--edge:#17171a26;--line:#85858c;--bad:#a8330c;--ok:#0e7a41;--g:max(4vw,18px)}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
-body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.5 "Inter Tight",Inter,Arial,sans-serif;overflow-x:clip}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.5 Host,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3,p,fieldset,ol,ul{margin:0;padding:0;border:0}ol,ul{list-style:none}
 h1,h2,h3{font-weight:600;letter-spacing:-.022em;line-height:1.08;text-wrap:balance;overflow-wrap:break-word}h1{font-size:clamp(32px,4vw,50px)}h2{font-size:clamp(28px,3vw,38px)}h3{font-size:21px}
 button,input,select,textarea{font:inherit;color:inherit}button,summary,label{touch-action:manipulation;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}h2:focus{outline:0}
@@ -18,7 +26,7 @@ button,input,select,textarea{font:inherit;color:inherit}button,summary,label{tou
 .site .top{display:flex;justify-content:space-between;padding:13px 18px;font-weight:600;font-size:15px;border-bottom:1px solid var(--edge)}.site .top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .site .hero{padding:20px 18px 18px}.site .hero b{display:block;font-size:27px;line-height:1.05;letter-spacing:-.022em;font-weight:600}.site .hero i{display:block;height:7px;border-radius:4px;margin-top:16px;background:linear-gradient(90deg,var(--main) 34%,#17171a22 34%)}
 .site ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 18px 18px}.site li{border-radius:10px;box-shadow:0 0 0 1px var(--edge);padding:12px 13px;font-size:15px;line-height:1.3;font-weight:600;overflow-wrap:break-word}.site li small{display:block;font-size:13px;font-weight:400;color:var(--mut)}.site li.no{color:var(--mut);font-weight:400}
-.site.club .top{background:var(--main);color:var(--on);border:0}.site.club .hero{background:var(--main);color:var(--on);margin-bottom:16px}.site.club .hero b,.site.club .top span:first-child{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;letter-spacing:0}.site.club .hero b{font-size:42px;line-height:.95}.site.club .top span:first-child{font-size:21px;line-height:1.1}.site.club .hero i{background:linear-gradient(90deg,var(--on) 34%,color-mix(in srgb,var(--on) 28%,transparent) 34%)}.site.club li{border-radius:20px}
+.site.club .top{background:var(--main);color:var(--on);border:0}.site.club .hero{background:var(--main);color:var(--on);margin-bottom:16px}.site.club .hero b,.site.club .top span:first-child{font-family:"Sofia Cond","Arial Narrow",Impact,sans-serif;font-weight:900;letter-spacing:0}.site.club .hero b{font-size:42px;line-height:.95}.site.club .top span:first-child{font-size:21px;line-height:1.1}.site.club .hero i{background:linear-gradient(90deg,var(--on) 34%,color-mix(in srgb,var(--on) 28%,transparent) 34%)}.site.club li{border-radius:20px}
 /* steps */
 .steps{display:flex;gap:6px;padding-top:28px}.steps a{flex:1;text-decoration:none;color:var(--mut);font-size:15px;padding:14px 0 8px;border-top:5px solid #17171a1f}.steps a.past{border-color:var(--main)}.steps a[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:600}.count{display:none}
 form{max-width:760px;padding:34px 0 80px}.lead{color:var(--mut);margin-top:10px;max-width:58ch}
@@ -34,12 +42,22 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{width:100%;
 .err{color:var(--bad);font-weight:600;margin-top:8px}.err:empty{display:none}.bad>input,.bad>select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
 .sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);border-radius:14px;padding:20px;margin-top:24px;font-size:16px}.note{background:var(--tint);border-radius:14px;padding:18px 20px;margin-top:26px}.miss li{padding:10px 0}.miss a{color:inherit;font-weight:600;text-underline-offset:4px}
 @media(max-width:760px){.band .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:30px}.band .words{padding:0}.band p{font-size:17px;margin-top:10px}.small .words p,.small .site{display:none}.small .wrap{padding-block:16px}.small h1{font-size:20px}.steps{padding-top:20px}.steps a{font-size:0;padding:14px 0}.count{display:block;color:var(--mut);font-size:15px}.two{grid-template-columns:minmax(0,1fr)}.two .q+.q{margin-top:24px}form{padding-top:14px}.card{padding:18px 16px}.acts .btn:first-child{flex:1}}
+/* same look as the front page: calm, tinted, lettering from the interest they typed */
+:root{--page:#f5f3ee;--hf:Host;--hw:600;--hs:1;--hl:-.045em;--line:#b9b5ac;--mut:#5b5852;--ink:#161513;--tint:#f5f3ee}
+body{font-size:18px}h1,h2{font-family:var(--hf),Host,Arial,sans-serif;font-weight:var(--hw);letter-spacing:var(--hl)}h1{font-size:calc(clamp(38px,5vw,64px)*var(--hs))}h2{font-size:calc(clamp(30px,3.4vw,42px)*var(--hs))}h3{letter-spacing:-.02em}
+body[data-type=clean]{--hf:"Inter Tight"}body[data-type=tall]{--hf:"Sofia Cond";--hw:850;--hs:1.3;--hl:-.01em}body[data-type=bold]{--hf:Unbounded;--hw:750;--hs:.76}body[data-type=soft]{--hf:Fredoka;--hs:1.04;--hl:-.02em}body[data-type=classic]{--hf:Fraunces;--hl:-.035em}body[data-type=tech]{--hf:Chakra;--hw:700;--hl:-.03em}
+.hd1{background:var(--page)}.hd1 .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px}.hd1 a:last-child{min-height:44px;display:inline-flex;align-items:center;font-size:16px;color:inherit;text-underline-offset:5px}.mark{display:inline-flex;align-items:center;gap:.3em;min-height:44px;font:700 22px/1 Host,Arial,sans-serif;letter-spacing:-.03em;white-space:nowrap;color:inherit;text-decoration:none}.mark.long{font-size:17px;font-weight:600;letter-spacing:-.02em}.mark i{font-style:normal;background:var(--main);color:var(--on);padding:.16em .36em;border-radius:.28em}
+.band{background:var(--page);color:var(--ink);transition:background-color .3s}.band .wrap{align-items:end;padding-top:36px}.band .words{padding-bottom:48px}.band p{color:var(--mut)}.site{border-radius:22px 22px 0 0;box-shadow:0 0 0 1px #00000014,0 10px 50px -10px #0004}.site.whole{border-radius:22px;box-shadow:0 0 0 1px #0000001f}.site .top{background:var(--main);color:var(--on);border:0;padding:15px 18px}.site li{box-shadow:none;background:#16151310;border-radius:13px}
+.steps{gap:5px}.steps a{border-top-width:6px;border-radius:3px}.steps a[aria-current]{border-color:var(--main)}
+input:not([type=radio],[type=checkbox],[type=color]),select,textarea{min-height:58px;border:2px solid var(--line);border-radius:15px;padding:12px 16px;font-size:18px}input:not([type=radio],[type=checkbox],[type=color]):focus,select:focus,textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 2px var(--main)}
+.chip{min-height:52px;padding:8px 18px;border-radius:15px;box-shadow:none;background:#16151310}.chip:has(:checked){background:var(--main);color:var(--on)}.card{border-radius:22px;box-shadow:0 0 0 1px #0000001f;padding:26px}.btn{min-height:58px;border-radius:15px;padding:0 28px;box-shadow:none}.btn.line{box-shadow:inset 0 0 0 2px var(--line)}.sum,.note{border-radius:20px;background:var(--page)}.q{margin-top:36px}
+@media(max-width:760px){#mini{display:none}.band .words{padding:0}.band .wrap{padding-top:14px;padding-bottom:26px}.small .wrap{padding-block:4px 16px}.small .words p{display:none}.small h1{font:600 17px/1.3 Host,Arial,sans-serif;letter-spacing:-.01em}.card{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.soon{position:sticky;top:0;z-index:8;background:#ffd23f;color:#12172a;text-align:center;padding:12px 20px;font-size:17px;line-height:1.35}.soon b{font-weight:800;font-size:20px;margin-right:6px}@media(max-width:520px){.soon b{display:block;margin:0}.soon{font-size:15px;padding:9px 16px}}.soon{position:static}
+.soon{position:sticky;top:0;z-index:8;background:#161513;color:#fff;text-align:center;padding:12px 20px;font-size:17px;line-height:1.35}.soon b{font-weight:800;font-size:20px;margin-right:6px}@media(max-width:520px){.soon b{display:block;margin:0}.soon{position:static;font-size:15px;padding:9px 16px;text-wrap:balance}}.soon{position:static}@media(max-width:760px){.soon.soon{padding:10px 18px}.soon.soon b{font-size:16px;display:inline}.soon span{display:none}}
 </style></head><body>
-<div style="padding:6px 20px;border-bottom:1px solid #d9dfd8;font-size:16px"><a href="/study-sites" style="display:inline-flex;align-items:center;min-height:44px;color:inherit">Back to study websites</a></div>
-<div class="soon" role="note"><b>Coming soon</b> Sending this form registers your interest. It isn’t an order, and there’s nothing to pay.</div>
-<div class="band" id="band"><div class="wrap"><div class="words"><h1 id="title">Let’s build your study site</h1><p>Answer a few questions and we’ll make a site for the subjects, the exams and the person using it. It takes about ten minutes.</p></div><div class="site" id="mini" aria-hidden="true"></div></div></div>
+<div class="soon" role="note"><b>Coming soon</b><span> Sending this form registers your interest. It isn’t an order, and there’s nothing to pay.</span></div>
+<header class="hd1"><div class="wrap"><a class="mark long" href="/study-sites" aria-label="Study websites by Chris Eccles">Study websites by Chris Eccles</a><a href="/study-sites">Back</a></div></header>
+<div class="band" id="band"><div class="wrap"><div class="words"><h1 id="title">Tell us about your child</h1><p>Six short steps. It takes about ten minutes.</p></div><div class="site" id="mini" aria-hidden="true"></div></div></div>
 <main class="wrap"><nav class="steps" id="steps" aria-label="Steps"></nav><p class="count" id="count"></p><form id="form" novalidate autocomplete="off"></form></main>
 <script src="/study-sites/form-core.js"></script>
 <script>
@@ -53,7 +71,8 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{width:100%;
   const COLOURS = [['Red', '#d42e12'], ['Orange', '#ff5a26'], ['Yellow', '#f2b705'], ['Green', '#12805c'], ['Blue', '#1f5fd0'], ['Purple', '#7a2cd0'], ['Pink', '#d6246e'], ['Black', '#22252b']];
   const newSubject = () => ({ level: 'GCSE', subject: '', papers: [] });
   const fresh = () => ({ name: '', year: '', exams: '', subjects: [newSubject()], days: [], time: '', devices: [], ease: [], colour: '', likes: [{}, {}, {}], feel: '', who: 'parent', studentLink: 'same', agree: false });
-  let S = fresh(), step = 'student', asked = false;
+  let S = fresh(), step = 'student', asked = false, from = {};
+  try { from = JSON.parse(sessionStorage.getItem('preview-look')) || {}; } catch (e) {} // the interest they typed on the front page, kept in this tab only
   const get = p => p.split('.').reduce((o, k) => o?.[k], S), put = (p, v) => { const k = p.split('.'), l = k.pop(); k.reduce((o, x) => o[x], S)[l] = v; };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -120,8 +139,8 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{width:100%;
     need('links', 'agree', S.agree, 'Tick to give permission'); return m; }
 
   /* drawing */
-  function paint() { const c = hex() || '#1f5fd0', l = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), lum = .2126 * l[0] + .7152 * l[1] + .0722 * l[2];
-    const r = document.documentElement.style; r.setProperty('--main', c); r.setProperty('--on', lum > .19 ? '#141216' : '#fff');
+  function paint() { const c = hex() || (/^#[0-9a-f]{6}$/.test(from.main) ? from.main : '#1f5fd0'), l = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), lum = .2126 * l[0] + .7152 * l[1] + .0722 * l[2];
+    const r = document.documentElement.style; r.setProperty('--main', c); r.setProperty('--on', lum > .179 ? '#161513' : '#fff'); r.setProperty('--page', `color-mix(in srgb,${c} 14%,#fff)`); document.body.dataset.type = from.type || '';
     const n = S.name.trim(), subs = S.subjects.map(s => [F.subjectName(s), s.level === 'Other' ? s.otherLevel : s.level === '11+' ? '' : s.level, s.board === 'Not sure' || s.board === 'Another' ? '' : s.board]).filter(s => s[0]);
     const h = `<div class="top"><span>${esc((S.site || '').trim() || (n ? n + '’s site' : 'Your study site'))}</span></div><div class="hero"><b>${n ? 'Ready when you are, ' + esc(n) : 'Every topic, in one place'}</b><i></i></div><ul>${(subs.length ? subs : [['Your first subject', '', '', 1], ['Your next one', '', '', 1]]).slice(0, 4).map(s => `<li class="${s[3] ? 'no' : ''}">${esc(s[0])}<small>${esc([s[2], s[1]].filter(Boolean).join(' '))}</small></li>`).join('')}</ul>`;
     for (const e of [$('#mini'), $('#mini2')]) if (e) { e.innerHTML = h; e.classList.toggle('club', F.FEELS[S.feel] === 'club'); } }
@@ -135,6 +154,7 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{width:100%;
   function route() { const h = location.hash.slice(1); step = STEPS.some(s => s[0] === h) ? h : 'student'; asked = false; draw(true); }
 
   function start(d) { try { S = { ...fresh(), ...(d?.S || JSON.parse(localStorage.getItem(KEY)) || {}) }; } catch (e) {}
+    if (from.likes && !S.likes.some(l => l.what)) S.likes[0].what = String(from.likes).slice(0, 40);
     const f = $('#form');
     f.addEventListener('input', e => { const t = e.target; if (t.id === 'f-own') { S.colour = `My own (${t.value})`; document.querySelectorAll('[name=colour]').forEach(r => r.checked = false); } else if (t.dataset.k) { const k = t.dataset.k; if ('many' in t.dataset) { const l = new Set(get(k) || []); t.checked ? l.add(t.value) : l.delete(t.value); put(k, [...l]); } else put(k, t.type === 'checkbox' ? t.checked : t.value);
         if (/\.level$/.test(k)) { const s = S.subjects[k.split('.')[1]]; s.board = ''; s.boardOther = ''; s.tier = ''; if (!F.SUBJECTS[s.level]?.includes(s.subject)) s.subject = ''; } }
