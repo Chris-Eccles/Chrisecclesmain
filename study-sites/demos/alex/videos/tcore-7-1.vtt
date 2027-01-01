@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.801
+A beam sits on two supports.
+
+00:00:01.801 --> 00:00:05.790
+Put 12 kN in the middle, and each support pushes up with 6 kN.
+
+00:00:06.067 --> 00:00:07.750
+Slide the load to the left.
+
+00:00:07.750 --> 00:00:11.118
+The left support takes more, and the right takes less.
+
+00:00:11.118 --> 00:00:12.677
+They always add up to 12.
+
+00:00:12.967 --> 00:00:16.060
+To find them, take moments about the left support.
+
+00:00:16.060 --> 00:00:19.525
+The load is 2 m away, and the right support is 6 m away.
+
+00:00:19.800 --> 00:00:21.004
+12 × 2 = R × 6.
+
+00:00:21.004 --> 00:00:26.384
+So the right support takes 4 kN, and the left takes the other 8 kN.
+
+00:00:27.867 --> 00:00:30.528
+Now draw the shear force. Start at the left.
+
+00:00:30.528 --> 00:00:31.012
+Go up 8.
+
+00:00:31.012 --> 00:00:34.217
+Nothing changes until the load, where it drops by 12.
+
+00:00:34.217 --> 00:00:36.697
+At the right support, it comes back up 4.
+
+00:00:36.967 --> 00:00:40.632
+The bending moment adds up the area under that.
+
+00:00:40.632 --> 00:00:43.440
+8 × 2 = 16. Then it falls back to 0.
+
+00:00:43.733 --> 00:00:47.088
+The biggest bending moment is right where the shear crosses zero.
+
+00:00:47.088 --> 00:00:50.804
+That’s where the beam works hardest, and where it’s most likely to fail.
+
+00:00:52.200 --> 00:00:52.874
+Your turn.
+
+00:00:52.874 --> 00:00:56.178
+Put the 12 kN back in the middle of the 6 m beam.
+
+00:00:56.178 --> 00:00:58.470
+What’s the biggest bending moment?
+
+00:00:58.767 --> 00:01:01.113
+Pause the video and have a go.
+
+00:01:06.500 --> 00:01:08.526
+Each support takes 6 kN.
+
+00:01:08.526 --> 00:01:10.383
+The load is 3 m along.
+
+00:01:10.667 --> 00:01:12.149
+6 × 3 = 18 kN m.
+
+00:01:12.149 --> 00:01:15.948
+The middle is the worst place for a load.
+
+00:01:17.233 --> 00:01:18.043
+So remember.
+
+00:01:18.043 --> 00:01:21.347
+Take moments about one support to find the other.
+
+00:01:21.633 --> 00:01:24.899
+Shear goes up at a support, and down at a load.
+
+00:01:25.167 --> 00:01:28.623
+And where shear crosses zero, bending is biggest.
+

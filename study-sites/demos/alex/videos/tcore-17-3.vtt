@@ -1,0 +1,89 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.935
+Four jobs to finish a project.
+
+00:00:01.935 --> 00:00:06.386
+Design it, make the frame, order the parts, then fit it all together.
+
+00:00:06.667 --> 00:00:10.302
+The design takes 2 days, and it has to come first.
+
+00:00:10.600 --> 00:00:13.411
+Then two jobs can happen at the same time.
+
+00:00:13.411 --> 00:00:16.222
+Making takes 6 days, and ordering takes 4.
+
+00:00:16.500 --> 00:00:20.360
+Fitting takes 3, but it can’t start until both are done.
+
+00:00:20.633 --> 00:00:22.468
+So the project takes 11 days.
+
+00:00:22.468 --> 00:00:23.607
+Design, make, fit.
+
+00:00:23.607 --> 00:00:27.403
+That’s the longest chain, and it’s called the critical path.
+
+00:00:27.700 --> 00:00:29.428
+Ordering has 2 spare days.
+
+00:00:29.428 --> 00:00:30.757
+That’s called float.
+
+00:00:30.757 --> 00:00:33.481
+It can slip by 2, and nothing else moves.
+
+00:00:33.767 --> 00:00:37.235
+But if making takes one day longer, fitting starts late,
+
+00:00:37.235 --> 00:00:39.093
+and the whole project is late.
+
+00:00:39.367 --> 00:00:43.125
+So if you’ve got extra people or money, put them on the critical path.
+
+00:00:43.125 --> 00:00:45.004
+Anywhere else won’t save you a day.
+
+00:00:46.300 --> 00:00:48.794
+Your turn. Go back to the first plan.
+
+00:00:48.794 --> 00:00:50.411
+Design 2, make 6, fit 3.
+
+00:00:50.411 --> 00:00:52.500
+Ordering goes from 4 days to 7.
+
+00:00:52.500 --> 00:00:54.859
+How long does the project take now?
+
+00:00:55.133 --> 00:00:57.480
+Pause the video and have a go.
+
+00:01:02.867 --> 00:01:04.202
+Add up each chain.
+
+00:01:04.202 --> 00:01:06.427
+Through making, it’s still 11.
+
+00:01:06.700 --> 00:01:08.351
+Through ordering, it’s 12.
+
+00:01:08.351 --> 00:01:12.035
+So it’s 12 days, and ordering is on the critical path now.
+
+00:01:13.333 --> 00:01:14.217
+So remember.
+
+00:01:14.217 --> 00:01:17.089
+The critical path is the longest chain.
+
+00:01:17.367 --> 00:01:20.524
+Float is how many days a job can slip.
+
+00:01:20.800 --> 00:01:24.363
+And if a job on the path is late, everything is late.
+

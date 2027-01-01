@@ -1,0 +1,119 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.557
+Here’s a right-angled triangle with an angle of 30°.
+
+00:00:03.557 --> 00:00:05.609
+The slope is the longest side.
+
+00:00:05.900 --> 00:00:09.444
+The side facing the angle is half as long as the slope.
+
+00:00:09.444 --> 00:00:11.312
+Now make the triangle bigger.
+
+00:00:11.600 --> 00:00:14.187
+Both sides grow. But it’s still a half.
+
+00:00:14.187 --> 00:00:16.044
+For 30°, it’s always a half.
+
+00:00:16.044 --> 00:00:18.564
+That number is called the sine of 30°.
+
+00:00:19.733 --> 00:00:23.603
+Every angle has its own number, and your calculator knows them all.
+
+00:00:23.603 --> 00:00:25.452
+You just need to name the sides.
+
+00:00:25.733 --> 00:00:27.775
+The hypotenuse is the longest.
+
+00:00:27.775 --> 00:00:29.749
+The opposite faces the angle.
+
+00:00:29.749 --> 00:00:31.858
+And the adjacent is next to it.
+
+00:00:32.133 --> 00:00:34.350
+Sine is opposite over hypotenuse.
+
+00:00:34.350 --> 00:00:36.701
+Cosine is adjacent over hypotenuse.
+
+00:00:36.701 --> 00:00:38.985
+Tangent is opposite over adjacent.
+
+00:00:38.985 --> 00:00:41.269
+People remember it as SOH CAH TOA.
+
+00:00:42.567 --> 00:00:44.109
+Let’s find a side.
+
+00:00:44.109 --> 00:00:47.794
+The angle is 35°, and the hypotenuse is 12.
+
+00:00:47.794 --> 00:00:48.993
+How long is x?
+
+00:00:49.267 --> 00:00:52.747
+x is opposite the angle, and 12 is the hypotenuse.
+
+00:00:52.747 --> 00:00:55.183
+Opposite and hypotenuse means sine.
+
+00:00:55.467 --> 00:00:59.225
+Multiply by 12, and x = 6.9.
+
+00:01:00.600 --> 00:01:02.078
+You can go backwards too.
+
+00:01:02.078 --> 00:01:04.917
+Here you know two sides, and you want the angle.
+
+00:01:05.200 --> 00:01:07.871
+5 is opposite, and 8 is adjacent.
+
+00:01:07.871 --> 00:01:09.086
+That’s tangent.
+
+00:01:09.086 --> 00:01:12.890
+Use shift and tan to turn ⅝ back into an angle.
+
+00:01:12.890 --> 00:01:13.376
+32.0°.
+
+00:01:14.767 --> 00:01:17.162
+Your turn. You stand 10 m from a tree.
+
+00:01:17.162 --> 00:01:20.187
+From the ground, the angle up to the top is 40°.
+
+00:01:20.187 --> 00:01:21.511
+How tall is the tree?
+
+00:01:21.800 --> 00:01:24.146
+Pause the video and have a go.
+
+00:01:29.533 --> 00:01:32.565
+The height is opposite, and 10 is adjacent.
+
+00:01:32.565 --> 00:01:33.693
+So it’s tangent.
+
+00:01:33.967 --> 00:01:37.693
+10 × tan 40° = 8.4 m.
+
+00:01:39.167 --> 00:01:40.040
+So remember.
+
+00:01:40.040 --> 00:01:43.022
+Label the sides, starting from the angle.
+
+00:01:43.300 --> 00:01:47.657
+See which two sides you’ve got, and pick sine, cosine or tangent.
+
+00:01:47.933 --> 00:01:51.306
+And if you’re finding an angle, use the shift button.
+

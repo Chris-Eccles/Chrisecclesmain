@@ -1,0 +1,128 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.181
+A bag has 3 red counters and 2 blue.
+
+00:00:02.181 --> 00:00:04.908
+You take one, put it back, then take another.
+
+00:00:04.908 --> 00:00:07.089
+What’s the chance that both are red?
+
+00:00:07.867 --> 00:00:09.057
+Draw the first go.
+
+00:00:09.057 --> 00:00:11.703
+⅗ of the time it’s red, and ⅖ it’s blue.
+
+00:00:11.703 --> 00:00:14.216
+Then draw the second go from each one.
+
+00:00:14.500 --> 00:00:17.616
+But why do you multiply along the branches?
+
+00:00:17.616 --> 00:00:19.573
+Imagine doing it 100 times.
+
+00:00:19.867 --> 00:00:21.301
+⅗ of 100 is 60.
+
+00:00:21.301 --> 00:00:24.648
+So about 60 of them start with red.
+
+00:00:24.933 --> 00:00:27.929
+And ⅗ of those 60 are red again. That’s 36.
+
+00:00:27.929 --> 00:00:29.670
+A fraction of a fraction.
+
+00:00:29.670 --> 00:00:31.272
+And that’s multiplying.
+
+00:00:31.567 --> 00:00:37.923
+⅗ × ⅗ = 9⁄25. The same as 36 out of 100.
+
+00:00:39.000 --> 00:00:41.088
+Now, what’s the chance of one of each?
+
+00:00:41.088 --> 00:00:43.232
+That’s red then blue, or blue then red.
+
+00:00:43.232 --> 00:00:45.100
+Two different routes, so add them.
+
+00:00:45.400 --> 00:00:47.259
+Multiply along the branches.
+
+00:00:47.259 --> 00:00:49.383
+Add between the routes you want.
+
+00:00:50.267 --> 00:00:51.978
+What about at least one red?
+
+00:00:51.978 --> 00:00:54.179
+That’s everything except blue, blue.
+
+00:00:54.179 --> 00:00:55.708
+So take that away from 1.
+
+00:00:57.000 --> 00:00:58.331
+Now change one thing.
+
+00:00:58.331 --> 00:01:01.372
+This time, you don’t put the first counter back.
+
+00:01:01.667 --> 00:01:04.559
+If the first was red, there are only 4 left.
+
+00:01:04.559 --> 00:01:05.479
+2 red, 2 blue.
+
+00:01:05.479 --> 00:01:07.846
+So the second branches are out of 4.
+
+00:01:08.133 --> 00:01:11.383
+If it was blue, there are 3 red and 1 blue.
+
+00:01:11.667 --> 00:01:15.636
+The chance of two reds is ⅗ × 2⁄4.
+
+00:01:15.636 --> 00:01:17.971
+6⁄20, which is 3⁄10.
+
+00:01:19.467 --> 00:01:20.065
+Your turn.
+
+00:01:20.065 --> 00:01:22.220
+A bag has 4 red counters and 6 blue.
+
+00:01:22.220 --> 00:01:24.555
+You take two, without putting any back.
+
+00:01:24.555 --> 00:01:26.770
+What’s the chance that both are blue?
+
+00:01:27.067 --> 00:01:29.413
+Pause the video and have a go.
+
+00:01:34.800 --> 00:01:36.432
+The first is 6 out of 10.
+
+00:01:36.432 --> 00:01:38.913
+Then there are 9 left, and 5 are blue.
+
+00:01:38.913 --> 00:01:40.741
+So the second is 5 out of 9.
+
+00:01:41.033 --> 00:01:45.107
+Multiply them, and it’s 30⁄90. That’s ⅓.
+
+00:01:46.600 --> 00:01:49.775
+So remember. Multiply along the branches.
+
+00:01:50.067 --> 00:01:52.487
+Add between the routes you want.
+
+00:01:52.767 --> 00:01:56.575
+And if it’s not put back, there’s one fewer the second time.
+

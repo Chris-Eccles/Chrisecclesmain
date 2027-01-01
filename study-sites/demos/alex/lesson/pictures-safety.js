@@ -1,0 +1,9 @@
+/* PICTURES for the safety lesson. */
+{ const { svg, T, B, L, A, I, Y, G } = KIT, LV = ['Eliminate', 'Substitute', 'Engineering', 'Administrative', 'PPE'];
+const pyramid = (hi, side) => LV.map((n, i) => { const y = 46 + i * 46, w = 290 - i * 46, x = 180 - w / 2, w2 = w - 46; return `<path d="M${x} ${y}h${w}l-23 42h${-w2}z" fill="${hi.includes(i) ? Y : G}" stroke="${I}" stroke-width="2"/>` + T(180, y + 27, n, { size: i === 3 ? 14 : 16 }); }).join('') + side;
+Object.assign(PICTURES, {
+  risk: () => svg('A grid of likelihood against severity. Risk gets higher towards the top right.', [0, 1, 2, 3].flatMap(r => [0, 1, 2, 3].map(c => { const v = (c + 1) * (4 - r); return B(76 + c * 62, 40 + r * 52, 62, 52, v >= 9 ? '#f0a58c' : v >= 4 ? '#f8dc8a' : '#cfe8d3') + T(107 + c * 62, 72 + r * 52, v, { size: 18 }); })).join('') + T(200, 282, 'How serious') + `<text transform="translate(54 144) rotate(-90)" style="font-size:16px;fill:${I};text-anchor:middle">How likely</text>` + A(200, 298, 300, 298)),
+  steps: () => svg('Five steps: identify, assess, control, record, review. An arrow goes from review back to the start.', ['Identify', 'Assess', 'Control', 'Record', 'Review'].map((n, i) => B(96, 22 + i * 58, 150, 40, i === 4 ? Y : '#fff') + T(171, 48 + i * 58, n, { size: 18 }) + (i < 4 ? A(171, 62 + i * 58, 171, 78 + i * 58) : '')).join('') + L('M246 274H300V42H262') + A(272, 42, 250, 42)),
+  order: () => svg('The hierarchy of control as an upside-down pyramid. Eliminate is widest, at the top. PPE is at the bottom.', pyramid([0], T(180, 32, 'Strongest', { size: 15 }) + T(180, 302, 'Weakest', { size: 15 }))),
+  why: () => svg('The top three controls work on the hazard. The bottom two rely on people.', pyramid([3, 4], T(180, 32, 'These work on the hazard', { size: 15 }) + T(180, 302, 'These rely on people', { size: 15 })))
+}); }
