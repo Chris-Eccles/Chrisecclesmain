@@ -53,11 +53,22 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{min-height:
 .chip{min-height:52px;padding:8px 18px;border-radius:15px;box-shadow:none;background:#16151310}.chip:has(:checked){background:var(--main);color:var(--on)}.card{border-radius:22px;box-shadow:0 0 0 1px #0000001f;padding:26px}.btn{min-height:58px;border-radius:15px;padding:0 28px;box-shadow:none}.btn.line{box-shadow:inset 0 0 0 2px var(--line)}.sum,.note{border-radius:20px;background:var(--page)}.q{margin-top:36px}
 @media(max-width:760px){#mini{display:none}.band .words{padding:0}.band .wrap{padding-top:14px;padding-bottom:26px}.small .wrap{padding-block:4px 16px}.small .words p{display:none}.small h1{font:600 17px/1.3 Host,Arial,sans-serif;letter-spacing:-.01em}.card{padding:22px 18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* the same deep colours as the page, with the objects they chose */
+:root{--page:#010d1d;--card:#132032;--ink:#fff;--mut:#d5d3e4;--tint:#132032;--line:#8d93a5;--edge:#ffffff2e;--bad:#ff9d85;--ok:#7be0a8}
+body{background:radial-gradient(120% 620px at 85% 0,color-mix(in srgb,var(--main) 20%,var(--page)),var(--page) 80%) no-repeat var(--page);color-scheme:dark}
+html{overflow-x:clip}.hd1,.band{background:none}.band{position:relative}.band .wrap{position:relative;min-height:230px;align-items:center}.band p{color:var(--mut)}
+.pc{position:absolute;pointer-events:none}.pc img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 16px 20px #0007)}.pc.a{right:2px;top:6px;width:150px;height:176px}.pc.b{right:128px;top:128px;width:60px;height:64px}
+.steps a{border-top-color:#ffffff2b}.steps a.past,.steps a[aria-current]{border-color:var(--main)}
+input:not([type=radio],[type=checkbox],[type=color]),select,textarea{background-color:var(--card)}select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+.chip{background:#ffffff1c}.card{background:#ffffff0d;box-shadow:inset 0 1.5px 0 #ffffff24}.btn.line{background:none}.sum,.note{background:var(--card)}.any input{background:none}.sw:has(:checked){box-shadow:0 0 0 3px var(--page),0 0 0 6px #fff}.sw{box-shadow:0 0 0 1.5px #ffffff59}.tick input{accent-color:var(--main)}
+.site{--ink:#17171a;--mut:#5b5b61;--edge:#17171a26;color:var(--ink);color-scheme:light}
+@media(max-width:760px){.band .wrap{min-height:190px}.band .words{max-width:64%}.small .wrap{min-height:0}.small .words{max-width:none}.small .pc{display:none}}
+@media(min-width:761px){.pc.a{right:auto;left:calc(50% - 130px);top:6px;width:300px;height:250px;z-index:0}.pc.b{right:-58px;top:30px;width:110px;height:120px;z-index:2}.band .words,.band .site{position:relative;z-index:1}.small .pc{display:none}}
 .soon{position:sticky;top:0;z-index:8;background:#161513;color:#fff;text-align:center;padding:12px 20px;font-size:17px;line-height:1.35}.soon b{font-weight:800;font-size:20px;margin-right:6px}@media(max-width:520px){.soon b{display:block;margin:0}.soon{position:static;font-size:15px;padding:9px 16px;text-wrap:balance}}.soon{position:static}@media(max-width:760px){.soon.soon{padding:10px 18px}.soon.soon b{font-size:16px;display:inline}.soon span{display:none}}
 </style></head><body>
 <div class="soon" role="note"><b>Coming soon</b><span> Sending this form registers your interest. It isn’t an order, and there’s nothing to pay.</span></div>
 <header class="hd1"><div class="wrap"><a class="mark long" href="/study-sites" aria-label="Study websites by Chris Eccles">Study websites by Chris Eccles</a><a href="/study-sites">Back</a></div></header>
-<div class="band" id="band"><div class="wrap"><div class="words"><h1 id="title">Tell us about your child</h1><p>Six short steps. It takes about ten minutes.</p></div><div class="site" id="mini" aria-hidden="true"></div></div></div>
+<div class="band" id="band"><div class="wrap"><div class="words"><h1 id="title">Tell us about your child</h1><p>Six short steps. It takes about ten minutes.</p></div><div class="site" id="mini" aria-hidden="true"></div><span class="pc a" aria-hidden="true"><img alt="" src="/study-sites/pieces/player.webp"></span><span class="pc b" aria-hidden="true"><img alt="" src="/study-sites/pieces/trophy-s.webp"></span></div></div>
 <main class="wrap"><nav class="steps" id="steps" aria-label="Steps"></nav><p class="count" id="count"></p><form id="form" novalidate autocomplete="off"></form></main>
 <script src="/study-sites/form-core.js"></script>
 <script>
@@ -74,6 +85,7 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{min-height:
   const fresh = () => ({ name: '', year: '', exams: '', subjects: [newSubject()], days: [], time: '', devices: [], ease: [], colour: '', likes: [{}, {}, {}], feel: '', who: 'parent', studentLink: 'same', agree: false });
   let S = fresh(), step = 'student', asked = false, from = {};
   try { from = JSON.parse(sessionStorage.getItem('preview-look')) || {}; } catch (e) {} // the interest they typed on the front page, kept in this tab only
+  if (Array.isArray(from.things)) document.querySelectorAll('.pc img').forEach((e, i) => { const t = from.things[i * 3]; if (/^pieces\/[a-z0-9-]+\.webp$/.test(t)) e.src = e.getAttribute('src').replace(/pieces\/.*$/, t); });
   const get = p => p.split('.').reduce((o, k) => o?.[k], S), put = (p, v) => { const k = p.split('.'), l = k.pop(); k.reduce((o, x) => o[x], S)[l] = v; };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 
@@ -140,8 +152,8 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{min-height:
     need('links', 'agree', S.agree, 'Tick to give permission'); return m; }
 
   /* drawing */
-  function paint() { const c = hex() || (/^#[0-9a-f]{6}$/.test(from.main) ? from.main : '#1f5fd0'), l = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), lum = .2126 * l[0] + .7152 * l[1] + .0722 * l[2];
-    const r = document.documentElement.style; r.setProperty('--main', c); r.setProperty('--on', lum > .179 ? '#161513' : '#fff'); r.setProperty('--page', `color-mix(in srgb,${c} 14%,#fff)`); document.body.dataset.type = from.type || '';
+  function paint() { const c = hex() || (/^#[0-9a-f]{6}$/.test(from.main) ? from.main : '#ff5a26'), l = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), lum = .2126 * l[0] + .7152 * l[1] + .0722 * l[2];
+    const r = document.documentElement.style; r.setProperty('--main', c); r.setProperty('--on', lum > .179 ? '#161513' : '#fff'); if (/^#[0-9a-f]{6}$/.test(from.page)) { r.setProperty('--page', from.page); r.setProperty('--card', /^#[0-9a-f]{6}$/.test(from.card) ? from.card : '#132032'); } document.body.dataset.type = from.type || '';
     const n = S.name.trim(), subs = S.subjects.map(s => [F.subjectName(s), s.level === 'Other' ? s.otherLevel : s.level === '11+' ? '' : s.level, s.board === 'Not sure' || s.board === 'Another' ? '' : s.board]).filter(s => s[0]);
     const h = `<div class="top"><span>${esc((S.site || '').trim() || (n ? n + '’s site' : 'Your study site'))}</span></div><div class="hero"><b>${n ? 'Ready when you are, ' + esc(n) : 'Every topic, in one place'}</b><i></i></div><ul>${(subs.length ? subs : [['Your first subject', '', '', 1], ['Your next one', '', '', 1]]).slice(0, 4).map(s => `<li class="${s[3] ? 'no' : ''}">${esc(s[0])}<small>${esc([s[2], s[1]].filter(Boolean).join(' '))}</small></li>`).join('')}</ul>`;
     for (const e of [$('#mini'), $('#mini2')]) if (e) { e.innerHTML = h; e.classList.toggle('club', F.FEELS[S.feel] === 'club'); } }

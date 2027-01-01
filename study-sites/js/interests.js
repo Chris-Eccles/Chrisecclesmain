@@ -95,4 +95,4 @@ hot air balloons,kites,balloons,parachutes,paragliding|parachute,kite,balloon,cl
 foxes,sloths,hedgehogs,badgers,squirrels,woodland animals,otters,ferrets|fox,hedgehog,badger,mushroom,fallen-leaf|forest|soft|#ffdcae,#4f7d46,#b0411a|The Burrow|Gather a little every day.|acorns
 collecting,stamps,collecting stamps,coin collecting,metal detecting,antiques|coin,postbox,magnifying-glass-tilted-left,old-key,package|room|classic|#e3d9c2,#a58a63,#1f4d4a|The Cabinet|Collect the full set of topics.|coins
 pizza,pasta,burgers,italian food,fast food,takeaways,lasagne|pizza,hamburger,french-fries,tomato,cheese-wedge|room|bold|#ffd9a8,#f9efe0,#b3261e|Extra Cheese|Slice it up. One topic at a time.|slices
-`.trim().split('\n').map(l=>{const [k,o,scene,type,c,name,line,item]=l.split('|');const [sky,floor,main]=c.split(',');return{keys:k.split(','),things:o.split(','),scene,type,sky,floor,main,name,line,item}});
+`.trim().split('\n').map(l=>{const [k,o,scene,type,c,name,line,item]=l.split('|');const [sky,floor,main]=c.split(',');return{pic:k.split(',')[0],keys:k.split(','),things:o.split(','),scene,type,sky,floor,main,name,line,item}});
