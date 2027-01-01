@@ -62,6 +62,7 @@ header{display:flex;align-items:center;justify-content:space-between;min-height:
 .demo{display:none;background:var(--bg);color:var(--fg)}.demo.on{display:grid;animation:in .35s ease-out}@keyframes in{from{opacity:.25}}
 .demo img{aspect-ratio:1;object-fit:cover}.w-space img{object-position:54% 50%}.w-ball img{object-position:50% 40%}
 .t{padding:30px var(--g) 40px}.t h3{font-family:var(--f);font-weight:var(--fw);letter-spacing:var(--ls);line-height:1;font-size:calc(34px*var(--fs))}.t p{margin:12px 0 26px}
+#film{padding-bottom:0}.film{position:relative;margin-top:28px;border-radius:20px;overflow:hidden;background:#ffd23f;aspect-ratio:4/5}.film video,.film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film video{visibility:hidden}.film button{position:absolute;inset:0;display:grid;place-items:center;align-content:center}.film button:focus-visible{outline-offset:-8px;color:#161513}.film i{width:88px;height:88px;border-radius:50%;background:#161513;display:grid;place-items:center;transition:transform .2s var(--ease)}.film i::before{content:"";margin-left:7px;border:solid transparent;border-width:16px 0 16px 26px;border-left-color:#fff}.film button:hover i{transform:scale(1.07)}.film span{margin-top:12px;background:#161513;color:#fff;font-size:16px;font-weight:600;padding:7px 14px;border-radius:99px}.film.on video{visibility:visible;object-fit:contain}.film.on picture,.film.on button{display:none}
 #inside .shot{margin:36px 0 12px;padding:36px 0 0;background:#ffd9cb;border-radius:20px;overflow:hidden}.shot div{width:66%;height:330px;margin:auto;overflow:hidden;border:6px solid #1b1130;border-bottom:0;border-radius:28px 28px 0 0}
 .list li{padding:20px 0;border-bottom:1px solid var(--line)}.list li:last-child{border:0;padding-bottom:0}.list p{margin-top:4px;color:var(--mut)}
 #how,#start{color:#161513}#how{background:var(--tint)}#how .list{margin-top:20px}
@@ -72,7 +73,7 @@ details p,details dl{margin:0;padding:0 20px 22px 0;color:var(--mut)}details a{d
 #start{background:var(--tint)}#start p{margin:14px 0 28px;color:var(--mut)}.acts a:not(.btn){display:flex;justify-content:center;align-items:center;min-height:48px;margin-top:10px;font-size:16px}
 footer{background:var(--deep);color:#c8c4bb;padding:36px var(--g);font-size:15px;display:grid;gap:8px}footer b{color:#fff;font-weight:600}footer p{max-width:90ch}
 @media(hover:hover){.btn:hover{opacity:.88}.pick button:hover{color:var(--ink)}}
-@media(min-width:820px){:root{--gap:clamp(96px,10vw,150px)}h1{font-size:calc(clamp(44px,4.9vw,72px)*var(--hs))}h2{font-size:calc(clamp(40px,4.2vw,58px)*var(--hs))}.btn{display:inline-flex}
+@media(min-width:820px){.film{aspect-ratio:16/9;margin-top:40px}:root{--gap:clamp(96px,10vw,150px)}h1{font-size:calc(clamp(44px,4.9vw,72px)*var(--hs))}h2{font-size:calc(clamp(40px,4.2vw,58px)*var(--hs))}.btn{display:inline-flex}
  header{min-height:76px}header nav{display:flex;gap:28px}header a{display:inline-flex;align-items:center;min-height:44px;font-size:17px;text-decoration:none}header a:hover{text-decoration:underline}
  #top{display:grid;grid-template-columns:5fr 6fr;gap:0 clamp(40px,6vw,96px);padding-top:28px;min-height:min(calc(100svh - 124px),860px)}.ask{align-self:center;padding-bottom:60px}#said{margin-bottom:0}#site{align-self:end;scroll-margin-top:60px}.scene{aspect-ratio:16/10}.in2{padding:26px 32px 20px}.ln{font-size:calc(36px*var(--hs))}#want{padding-inline:32px}
  .pick{padding-block:24px 28px;gap:36px;font-size:20px}.demo.on{grid-template-columns:7fr 5fr;min-height:600px}.demo img{aspect-ratio:auto;height:100%;max-height:680px}.t{align-self:center;padding:48px var(--g) 48px clamp(40px,5vw,80px)}.t h3{font-size:calc(clamp(40px,4.2vw,60px)*var(--fs))}.t p{margin:18px 0 32px}
@@ -100,6 +101,10 @@ footer{background:var(--deep);color:#c8c4bb;padding:36px var(--g);font-size:15px
  <article class="demo a w-space" id="d-space"><img src="/study-sites/img/w-space.webp" alt="A spacecraft parked on an icy planet." loading="lazy"><div class="t"><h3>Alex loves space</h3><p>GCSE maths, run from a flight deck.</p><a class="btn" href="/study-sites/demos/alex/site">Open Alex’s site</a></div></article>
 </section>
 
+<section id="film" class="band"><h2>See it in 30 seconds</h2>
+ <div class="film"><video playsinline preload="none" aria-label="Our advert, 30 seconds, music and on-screen words, no speech. What does your child love? Football. Buildings. Space. Now imagine a study website built around it, with lessons, worksheets, a planner and a parent page."></video><picture><source media="(min-width:820px)" srcset="/study-sites/video/wide.webp" width="1280" height="720"><img src="/study-sites/video/phone.webp" width="864" height="1080" alt="" loading="lazy"></picture><button type="button"><i></i><span>Play with music</span></button></div>
+</section>
+
 <section id="inside" class="band"><h2>What your child gets</h2>
  <div class="shot"><div><img src="/study-sites/img/plan.webp" width="640" height="1247" alt="A weekly plan on a phone, with one topic on each study day." loading="lazy"></div></div>
  <ul class="list"><li><h3>Every topic they need</h3><p>In order, for their exam board.</p></li><li><h3>Lessons and worksheets</h3><p>Short, with questions as they go.</p></li><li><h3>A weekly plan</h3><p>Built around the days they can study.</p></li><li><h3>A page for you</h3><p>See what’s going well and what isn’t.</p></li></ul>
@@ -125,6 +130,7 @@ footer{background:var(--deep);color:#c8c4bb;padding:36px var(--g);font-size:15px
 <section id="start" class="band"><h2>Ready when you are</h2><p>Tell us what your child is into, and we’ll build the studying around it.</p><div class="acts"><a class="btn" href="/study-sites/questions">Register your interest</a><a href="https://wa.me/447940813135?text=ENQUIRY%2C%20christophereccles.co.uk%0A%0A">Or ask a question on WhatsApp</a></div></section>
 </main>
 <footer><span class="mark long">Study websites by Chris Eccles</span><p>Maya, Johnny and Alex are made up, and each demo has some of its lessons ready to try. Not connected with or endorsed by any exam board. This page has no cookies or tracking.</p></footer>
+<script>{const f=document.querySelector('.film'),v=f.querySelector('video');f.querySelector('button').onclick=()=>{v.src='/study-sites/video/'+(matchMedia('(min-width:820px)').matches?'wide':'phone')+'.mp4';v.controls=true;f.classList.add('on');v.focus();v.play().catch(()=>{})}}</script>
 <script src="/study-sites/js/interests.js"></script><script src="/study-sites/js/preview.js"></script>
 </body>
 </html>
