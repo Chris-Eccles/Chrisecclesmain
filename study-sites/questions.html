@@ -69,7 +69,8 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{min-height:
   const WHO = SEND.whatsapp ? SEND.whatsapp.replace(/^44(\d{4})/, '0$1 ') : 'the person who sent you this form';
   const STEPS = [['student', 'Student'], ['subjects', 'Subjects'], ['using', 'Using it'], ['look', 'The look'], ['links', 'Links'], ['send', 'Send']];
   const COLOURS = [['Red', '#d42e12'], ['Orange', '#ff5a26'], ['Yellow', '#f2b705'], ['Green', '#12805c'], ['Blue', '#1f5fd0'], ['Purple', '#7a2cd0'], ['Pink', '#d6246e'], ['Black', '#22252b']];
-  const newSubject = () => ({ level: 'GCSE', subject: '', papers: [] });
+  const LEVELS = ["GCSE"]; // set by settings.json
+  const newSubject = () => ({ level: LEVELS[0], subject: '', papers: [] });
   const fresh = () => ({ name: '', year: '', exams: '', subjects: [newSubject()], days: [], time: '', devices: [], ease: [], colour: '', likes: [{}, {}, {}], feel: '', who: 'parent', studentLink: 'same', agree: false });
   let S = fresh(), step = 'student', asked = false, from = {};
   try { from = JSON.parse(sessionStorage.getItem('preview-look')) || {}; } catch (e) {} // the interest they typed on the front page, kept in this tab only
@@ -88,7 +89,7 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{min-height:
 
   function subject(s, i) { const p = 'subjects.' + i, e = s.level === '11+', o = s.level === 'Other', n = F.subjectName(s);
     return `<div class="card"><div class="hd"><h3>${esc(n || 'Subject ' + (i + 1))}</h3>${S.subjects.length > 1 ? `<button type="button" class="btn quiet" data-drop="${i}">Remove</button>` : ''}</div>
-      ${chips(p + '.level', 'Level', ['GCSE', 'A level', ['Other', 'Something else']], { need: 1, redraw: 1 })}
+      ${LEVELS.length > 1 ? chips(p + '.level', 'Level', LEVELS, { need: 1, redraw: 1 }) : ''}
       ${e ? chips(p + '.papers', 'Which papers?', F.PAPERS, { many: 1 }) : o ? `<div class="two">${text(p + '.other', 'Subject', { need: 1, max: 40 })}${text(p + '.otherLevel', 'Qualification', { hint: 'Such as BTEC National', max: 40 })}</div>` : pick(p + '.subject', 'Subject', [...F.SUBJECTS[s.level], ['other', 'Another subject']], { need: 1, redraw: 1 }) + (s.subject === 'other' ? text(p + '.other', 'Which subject?', { need: 1, max: 40 }) : '')}
       ${chips(p + '.board', e ? 'Which test?' : 'Exam board', e ? F.TESTS : F.BOARDS, { need: 1, redraw: 1, hint: 'School can tell you. “Not sure” is fine, and we’ll help you find out.' })}
       ${s.board === 'Another' ? text(p + '.boardOther', e ? 'Test name' : 'Exam board name', { max: 40 }) : ''}
@@ -101,7 +102,7 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{min-height:
   const PAGES = {
     student: () => `<h2 tabindex="-1">Who is the site for?</h2><p class="lead">A first name or nickname is all we need. Please leave out surnames, birthdays and the name of their school.</p>
       ${text('name', 'First name', { need: 1, max: 30 })}${pick('year', 'School year', ['Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12', 'Year 13', 'Not at school'], { need: 1 })}${pick('exams', 'When are the main exams?', seasons(), { need: 1 })}`,
-    subjects: () => `<h2 tabindex="-1">What is ${who()} studying?</h2><p class="lead">Add each subject you’d like on the site. The exam board decides which topics go in.</p>${S.subjects.map(subject).join('')}
+    subjects: () => `<h2 tabindex="-1">What is ${who()} studying?</h2><p class="lead">Add each ${LEVELS.length > 1 ? '' : LEVELS[0] + ' '}subject you’d like on the site. The exam board decides which topics go in.</p>${S.subjects.map(subject).join('')}
       <div class="acts" style="margin-top:20px"><button type="button" class="btn line" id="add">Add another subject</button></div>`,
     using: () => `<h2 tabindex="-1">How will ${who()} use it?</h2><p class="lead">The site makes a weekly plan around these days.</p>
       ${chips('days', 'Which days are good for study?', F.DAYS, { many: 1 })}${chips('time', 'How long on each day?', ['Up to 30 minutes', '30 to 60 minutes', 'Over an hour', 'It varies'])}${chips('devices', 'What will it be used on?', ['Phone', 'Tablet', 'Computer'], { many: 1 })}
@@ -154,6 +155,7 @@ input:not([type=radio],[type=checkbox],[type=color]),select,textarea{min-height:
   function route() { const h = location.hash.slice(1); step = STEPS.some(s => s[0] === h) ? h : 'student'; asked = false; draw(true); }
 
   function start(d) { try { S = { ...fresh(), ...(d?.S || JSON.parse(localStorage.getItem(KEY)) || {}) }; } catch (e) {}
+    S.subjects = S.subjects.filter(s => LEVELS.some(l => (Array.isArray(l) ? l[0] : l) === s.level)); if (!S.subjects.length) S.subjects = [newSubject()];
     if (from.likes && !S.likes.some(l => l.what)) S.likes[0].what = String(from.likes).slice(0, 40);
     const f = $('#form');
     f.addEventListener('input', e => { const t = e.target; if (t.id === 'f-own') { S.colour = `My own (${t.value})`; document.querySelectorAll('[name=colour]').forEach(r => r.checked = false); } else if (t.dataset.k) { const k = t.dataset.k; if ('many' in t.dataset) { const l = new Set(get(k) || []); t.checked ? l.add(t.value) : l.delete(t.value); put(k, [...l]); } else put(k, t.type === 'checkbox' ? t.checked : t.value);
