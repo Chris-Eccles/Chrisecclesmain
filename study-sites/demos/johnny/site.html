@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Johnny's engineering studio</title>
+<meta name="claude:search" content="Design demo of a personal study website that looks like an architecture practice's site. Nine engineering topics are shown as nine buildings. Unfinished topics appear as line drawings and turn into photographs when a question is answered correctly. Has a project index, drawing-to-photo sliders, a revision programme and a 3D topic inside. White, minimal, large images. Also known as a bespoke tuition site mock-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap">
+<style>
+:root{--ink:#111;--mut:#5d5d59;--line:#d9d7d1;--paper:#f5f3ee;--red:#d42e12;--g:max(4vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.5 "Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:500;letter-spacing:-.025em;line-height:1.04;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,64px)}h2{font-size:clamp(32px,4vw,54px)}h3{font-size:17px;font-weight:500;line-height:1.35}
+p{max-width:60ch;text-wrap:pretty}a{color:inherit}img{display:block;width:100%;height:100%;object-fit:cover}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.mut{color:var(--mut)}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--ink);color:#fff;font-weight:500;text-decoration:none;transition:background .2s}.btn:hover{background:var(--red)}
+.line{background:none;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}.line:hover{color:#fff}
+header{position:sticky;top:0;z-index:5;background:#fff;display:flex;gap:clamp(16px,3vw,44px);align-items:center;height:68px;padding:0 var(--g)}
+header a{text-decoration:none;padding:12px 0}header a:first-child{margin-right:auto;font-weight:500;font-size:20px;letter-spacing:-.01em}
+header a:not(:first-child):hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+
+/* drawing-to-photo slider */
+.cmp{position:relative;overflow:hidden;background:var(--paper);--p:33}
+.cmp img{position:absolute;inset:0}
+.cmp .d{clip-path:inset(0 calc(100% - var(--p)*1%) 0 0)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp i{position:absolute;top:0;bottom:0;left:calc(var(--p)*1%);width:2px;margin-left:-1px;background:#fff;pointer-events:none}
+.cmp i::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23111' stroke-width='2'%3E%3Cpath d='M19 17l-7 7 7 7M29 17l7 7-7 7'/%3E%3C/svg%3E");box-shadow:0 2px 14px #0003}
+.cmp:has(input:focus-visible) i::after{outline:3px solid var(--red)}
+.cmp.lock i,.cmp.lock input{display:none}
+#hero .cmp{height:calc(100svh - 68px - 210px);min-height:340px}
+.cap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px 6vw;padding:30px var(--g) 0;align-items:start}
+.cap p{margin-bottom:18px}
+
+section{padding:clamp(72px,9vw,150px) var(--g) 0}
+.head{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:36px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px 24px}.tabs button{min-height:44px;color:var(--mut);border-bottom:1px solid transparent}.tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.tabs button:hover{color:var(--ink)}#view{margin-left:clamp(0px,3vw,40px)}
+
+/* projects */
+#grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(32px,4.5vw,72px) clamp(16px,2vw,32px)}
+#grid a{text-decoration:none;grid-column:span 6;display:block}
+#grid a:nth-child(5n+1){grid-column:span 8}#grid a:nth-child(5n+2){grid-column:span 4}#grid a:nth-child(5n+3){grid-column:span 4}#grid a:nth-child(5n+4){grid-column:span 8}#grid a:nth-child(5n){grid-column:span 12}
+#grid .pic{position:relative;overflow:hidden;height:clamp(260px,38vw,600px);background:var(--paper)}#grid a:nth-child(5n) .pic{height:clamp(260px,48vw,760px)}
+#grid.few a{grid-column:span 6!important}#grid.few .pic{height:clamp(260px,34vw,520px)!important}
+.pic img{position:absolute;inset:0;transition:clip-path .9s cubic-bezier(.7,0,.2,1),transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.pic .d{clip-path:inset(0 0 0 0)}.pic.half .d{clip-path:inset(0 67% 0 0)}
+@media(hover:hover){#grid a:hover .d{clip-path:inset(0 0 0 100%)}#grid a:hover img{transform:scale(1.02)}}
+.lab{display:flex;justify-content:space-between;gap:16px;padding-top:12px}
+.st{white-space:nowrap;color:var(--mut)}.st.on{color:var(--red)}
+#list{border-top:1px solid var(--ink)}#list a{display:grid;grid-template-columns:3.2em minmax(0,1.3fr) minmax(0,1.2fr) minmax(0,1fr) 5em;gap:20px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);text-decoration:none}
+#list .st{text-align:right}#list b{font-weight:500;font-size:clamp(20px,2.2vw,30px);letter-spacing:-.02em;line-height:1.15}#list a:hover b{color:var(--red)}
+#peek{height:auto;position:fixed;z-index:6;width:min(34vw,460px);aspect-ratio:16/10;pointer-events:none;opacity:0;transition:opacity .2s;left:0;top:0}#peek.on{opacity:1}
+
+/* practice */
+.wide{margin-top:clamp(72px,9vw,150px);height:clamp(320px,62vw,86vh);overflow:hidden}
+@supports(animation-timeline:view()){.wide img{height:118%;animation:par linear both;animation-timeline:view()}@keyframes par{from{transform:translateY(-15%)}to{transform:none}}}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:48px}.facts div{border-top:1px solid var(--ink);padding-top:14px}
+.facts strong{display:block;font-weight:500;font-size:clamp(40px,6vw,88px);letter-spacing:-.04em;line-height:1.05}
+/* programme */
+#gantt{border-top:1px solid var(--ink);position:relative}
+#gantt a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3.2fr);align-items:center;min-height:46px;border-bottom:1px solid var(--line);text-decoration:none}
+#gantt a:hover{background:var(--paper)}
+#gantt span.t{position:relative;height:46px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/12))}
+#gantt span.t i{position:absolute;top:15px;height:16px;background:var(--ink)}#gantt span.t i.plan{background:#fff;box-shadow:inset 0 0 0 1px var(--ink)}#gantt span.t i.now{background:linear-gradient(90deg,var(--red) 67%,#fff 0);box-shadow:inset 0 0 0 1px var(--red)}
+footer{margin-top:clamp(72px,9vw,150px);padding:28px var(--g) 40px;border-top:1px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px 48px;justify-content:space-between;font-size:15px}
+
+/* project page */
+#proj .cmp{height:calc(100svh - 68px - 120px);min-height:340px}
+#proj .ttl{display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;align-items:baseline;padding:26px var(--g) 0}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:40px 7vw;padding:clamp(40px,5vw,80px) var(--g) 0}
+dl{border-top:1px solid var(--ink)}dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}dt{color:var(--mut)}
+.txt p{font-size:clamp(20px,1.9vw,26px);line-height:1.38;letter-spacing:-.01em}
+.fx{font-size:clamp(28px,4vw,54px);letter-spacing:-.02em;line-height:1.15;margin:36px 0;padding:28px 0;border-block:1px solid var(--line)}
+.fx small{display:block;font-size:16px;letter-spacing:0;line-height:1.5;color:var(--mut);margin-top:12px}
+#quiz{background:var(--paper);padding:clamp(22px,3vw,40px)}#quiz p{font-size:18px;margin:10px 0 22px}
+#quiz form{display:flex;flex-wrap:wrap;gap:12px;align-items:end}#quiz label{flex:1 1 170px;color:var(--mut)}
+#a{display:block;width:100%;height:50px;border:0;border-bottom:1px solid var(--ink);border-radius:0;background:none;font-size:24px;color:var(--ink)}
+#a:focus-visible{outline:0;border-bottom:2px solid var(--red)}
+#quiz output{display:block;margin-top:20px;min-height:1.5em}#quiz output.no{color:var(--red)}
+.enter{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between;margin-bottom:36px;padding-bottom:36px;border-bottom:1px solid var(--line)}
+.enter p{font-size:18px;flex:1 1 260px}
+.next{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:0 7vw;margin:clamp(72px,9vw,140px) var(--g) 0;border-top:1px solid var(--ink);padding-top:20px;text-decoration:none}.next .pic{position:relative;height:clamp(220px,30vw,460px);overflow:hidden}
+.next h2{margin-top:6px}
+#room{position:fixed;inset:0;z-index:20;background:#fff;display:flex;flex-direction:column}#room div{display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 var(--g)}#room a{padding:12px 0}#room iframe{flex:1;border:0;width:100%}
+[hidden]{display:none!important}
+::view-transition-group(*){animation-duration:.55s;animation-timing-function:cubic-bezier(.7,0,.2,1)}
+::view-transition-old(shot),::view-transition-new(shot){height:100%;object-fit:cover}
+
+@media(max-width:760px){
+ header{gap:18px;height:60px}header a:first-child{font-size:18px}header .x{display:none}
+ #hero .cmp{height:56svh}#proj .cmp{height:54svh}
+ .cap,.body,.next{grid-template-columns:minmax(0,1fr)}.next .pic{order:-1;margin-bottom:16px}
+ #grid{display:flex;flex-direction:column;gap:36px}#grid .pic,#grid a:nth-child(5n) .pic,#grid.few .pic{height:64vw!important}
+ .head .tabs{gap:4px 18px}#view{margin-left:0}
+ #list a{grid-template-columns:2.2em minmax(0,1fr) auto}#list .x{display:none}
+ .facts{gap:14px}.facts span{font-size:15px;line-height:1.35;display:block}
+ #gantt a{grid-template-columns:minmax(0,1.1fr) minmax(0,1.7fr);font-size:15px;gap:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::view-transition-group(*){transition:none!important;animation:none!important}}
+</style></head><body>
+<header><a href="#top">Studio Johnny</a><a href="#projects">Projects</a><a href="#practice">Practice</a><a href="#programme" class="x">Programme</a><a href="#studio" class="x">Studio</a></header>
+
+<main id="home">
+<div id="hero"><div id="h0"></div><div class="cap"><h1 id="h1"></h1><div><p id="hp"></p><a class="btn" id="hb" href="#b1">Continue</a></div></div></div>
+
+<section id="projects"><div class="head"><h2>Projects</h2><div class="tabs"><span id="filter" class="tabs"></span><span id="view" class="tabs"><button data-v="grid" aria-pressed="true">Images</button><button data-v="list" aria-pressed="false">List</button></span></div></div>
+<div id="grid"></div><div id="list" hidden></div></section>
+
+<div class="wide"><img src="img/W1.webp" srcset="img/W1-s.webp 880w,img/W1.webp 1760w" sizes="100vw" alt="Lit concrete vaults reflected in a long pool at dusk" loading="lazy"></div>
+
+<section id="practice"><div class="cap" style="padding-inline:0"><h2>Every project here is a topic you will be examined on</h2><p class="mut">A topic starts as a drawing. Get its question right and it is built. The buildings are invented, but each one is shaped by the engineering it teaches.</p></div>
+<div class="facts"><div><strong>9</strong><span>topics in Unit 1, Engineering Principles</span></div><div><strong>90</strong><span>marks on the exam paper</span></div><div><strong>2¼</strong><span>hours to answer it</span></div></div></section>
+
+<section id="programme"><div class="head"><h2>Programme</h2><p class="mut">Twelve weeks to the exam. Black is built, red is on site, outline is still to come.</p></div><div id="gantt"></div></section>
+
+<section id="studio"><div class="cap" style="padding-inline:0"><h2>Johnny is learning to be an architect</h2><div><p>This studio belongs to one student. It follows the course they are taking, uses the subject they care about, and keeps their work in one place.</p><p class="mut">Many architecture degrees ask for a portfolio, so the first project includes a sketch pad for trying out building shapes.</p><a class="btn line" href="#b1-sketch">Open the sketch pad</a></div></div></section>
+</main>
+
+<main id="proj" hidden></main>
+<div id="room" hidden><div><span>Cantilever House</span><a href="#b1">Close</a></div></div>
+<img id="peek" alt="" hidden>
+<footer><span>Studio Johnny. Built around Pearson BTEC National in Engineering (Extended Certificate), Unit 1.</span><span class="mut">Design demo. Johnny, the progress and the programme are made up, and the buildings are computer images. Not linked to Pearson.</span></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// id, topic, building, section, status(2 built,1 on site,0 drawing), picture, story, formula, what it means, question, unit, answer, working, start week, weeks
+const T=[
+['B1','Static systems','Cantilever House','Mechanical',1,'Long concrete house reaching out over a pool with nothing under one end','Most of this house has no ground under it. The hidden end holds the rest up, because every force and every moment on it adds up to zero.','M = F × d','Bending moment is force times distance from the support, so the longest overhang works the wall hardest.','A 2 kN load stands at the tip of a cantilever that is 6 m long. What is the bending moment at the wall, from that load alone?','kN m',12,'2 × 6 = 12 kN m',5,2],
+['A2','Trigonometry','Three Gables','Mathematics',2,'Three steep black gabled buildings with timber-framed glass fronts','Each gable is two right-angled triangles back to back. Fix the width and the height, and trigonometry gives you the slope, the rafter length and the amount of roof.','tan θ = opposite ÷ adjacent','Split any gable down the middle and you have a right angle to work with.','The middle gable is 8 m wide and 13.5 m high. What angle does its roof make with the ground?','degrees',73.5,'tan θ = 13.5 ÷ 4, so θ = 73.5°',1,2],
+['A1','Algebra','Frame House','Mathematics',2,'White two-storey building with a regular row of columns','One bay, repeated. Once the spacing is fixed, a straight-line equation tells you how long the building is, or how many bays will fit on the site.','L = 4.2n + 0.5','Length in metres for n bays: the bay is the gradient, and the last column is the intercept.','The frame follows L = 4.2n + 0.5. How many bays make a building 42.5 m long?','bays',10,'(42.5 − 0.5) ÷ 4.2 = 10 bays',0,1],
+['C3','Alternating current','Wave Hall','Electrical',0,'Long timber hall under a roof shaped like a wave','The roof is a sine wave you can stand under. Mains voltage follows the same curve, rising and falling fifty times a second.','V rms = V peak ÷ √2','The steady voltage that would deliver the same power as the wave.','A supply has a peak voltage of 325 V. What is its rms voltage?','V',229.8,'325 ÷ √2 = 230 V',10,2],
+['B3','Fluid systems','Pool Pavilion','Mechanical',0,'Low pavilion with a thin white roof reflected in a still pool','Still water looks like it is doing nothing. It is pushing on every wall and floor that holds it, and harder the deeper you go.','p = ρgh','Pressure depends on depth and density, not on how wide the pool is.','The pool is 1.5 m deep. What pressure does the water put on the floor? Use 1000 kg/m³ and 9.81 m/s².','kPa',14.7,'1000 × 9.81 × 1.5 = 14 715 Pa, or 14.7 kPa',7,1],
+['A3','Calculus','Vault Hall','Mathematics',2,'Row of concrete vaults with glass ends, facing a long pool','The roof changes slope at every point. Differentiate the curve and you know how steep it is anywhere. Integrate it and you know how much glass to order.','dy/dx = −0.36x','The gradient of the vault y = 6.4 − 0.18x², measured from the middle.','The vault follows y = 6.4 − 0.18x². What is its gradient where x = 3?','',-1.08,'dy/dx = −0.36 × 3 = −1.08',2,2],
+['B2','Dynamic systems','Lookout Tower','Mechanical',2,'Tall concrete tower wrapped in a spiral stair with a round lookout on top','You can climb the spiral or take the lift. Either way the same energy gets you to the top. The lift just delivers it faster, and that is power.','P = mgh ÷ t','Work done against gravity, divided by the time it takes.','A 600 kg lift rises 27 m at a steady speed in 30 s. What useful power does that need? Use 9.81 m/s².','kW',5.3,'600 × 9.81 × 27 ÷ 30 = 5297 W, or 5.3 kW',3,1],
+['C2','Magnetism','Ring House','Electrical',0,'Round white building with a courtyard and tree in the middle, seen from above','A house bent into a coil. Change the magnetic field through a loop of wire and a voltage appears, which is how generators and wireless chargers work.','E = N × ΔΦ ÷ Δt','More turns, or a faster change, gives a bigger voltage.','The flux through a 200-turn coil changes by 0.03 Wb in 0.5 s. What voltage is induced?','V',12,'200 × 0.03 ÷ 0.5 = 12 V',8,2],
+['C1','Direct current','Night Tower','Electrical',2,'Concrete tower at dusk with some of its windows lit','Every lit window is one more path for current. Wire lamps in parallel and each gets the full voltage, while the supply carries the total.','I = P ÷ V','Add up the power, then divide by the voltage.','A 48 V circuit feeds 40 lamps in parallel, each using 12 W. What current does the supply carry?','A',10,'40 × 12 ÷ 48 = 10 A',4,1]];
+const by=id=>T.find(t=>t[0]===id),L=t=>'#'+t[0].toLowerCase(),ST=['Drawing','On site','Built'],stt=t=>`<span class="st${t[4]===1?' on':''}">${ST[t[4]]}</span>`;
+const img=(t,d,sz,lazy=1)=>`<img ${d?'class="d" alt=""':`alt="${t[5]}"`} src="img/${t[0]}${d?'_d':''}.webp" srcset="img/${t[0]}${d?'_d':''}-s.webp 880w,img/${t[0]}${d?'_d':''}.webp 1760w" sizes="${sz}"${lazy?' loading="lazy"':''}>`;
+const cmp=(t,p,lock)=>`<div class="cmp${lock?' lock':''}" style="--p:${p}">${img(t,0,'100vw',0)}${img(t,1,'100vw',0)}<i></i><input type="range" min="0" max="100" step=".5" value="${p}" aria-label="Slide between drawing and photograph of ${t[2]}"></div>`;
+document.addEventListener('input',e=>{const c=e.target.closest('.cmp');if(c){c.dataset.u=1;c.style.setProperty('--p',e.target.value)}});
+function wipe(c,to,ms=1700){const i=c.querySelector('input'),fr=+i.value;if(still){i.value=to;c.style.setProperty('--p',to);return}const t0=performance.now();c.dataset.u='';(function s(n){if(c.dataset.u)return;const k=Math.min(1,Math.max(0,(n-t0)/ms)),q=k<.5?4*k**3:1-(2-2*k)**3/2,v=fr+(to-fr)*q;i.value=v;c.style.setProperty('--p',v);if(k<1)requestAnimationFrame(s)})(t0)}
+
+let F='All',lastOpen='';
+function home(){const b=by('B1'),n=T.filter(t=>t[4]===2).length,W=['','','','','','Five','Six','Seven','Eight','Nine'];
+ $('h0').innerHTML=cmp(b,b[4]===2?0:33);
+ $('h1').textContent=b[4]===2?'Cantilever House is built':'Cantilever House is two thirds built';
+ const nx=T.find(t=>t[4]<2);$('hp').textContent=`${W[n]} of nine projects finished. `+(b[4]===2?(nx?`${nx[2]} is next.`:'The whole unit is built.'):'One more right answer on static systems completes this one.');
+ $('hb').href=nx?L(nx):'#projects';$('hb').textContent=nx?(b[4]===2?`Start ${nx[2]}`:'Continue'):'See them all';
+ $('filter').innerHTML=['All','Mathematics','Mechanical','Electrical'].map(f=>`<button data-f="${f}" aria-pressed="${f===F}">${f}</button>`).join('');
+ const S=T.filter(t=>F==='All'||t[3]===F);
+ $('grid').className=S.length<9?'few':'';
+ $('grid').innerHTML=S.map(t=>`<a href="${L(t)}" data-t="${t[0]}"><div class="pic${t[4]===1?' half':''}">${img(t,0,'(max-width:760px) 100vw,66vw')}${t[4]<2?img(t,1,'(max-width:760px) 100vw,66vw'):''}</div><div class="lab"><h3>${t[2]}<br><span class="mut">${t[1]}</span></h3>${stt(t)}</div></a>`).join('');
+ $('list').innerHTML=[...S].sort((a,b)=>a[0]<b[0]?-1:1).map(t=>`<a href="${L(t)}" data-t="${t[0]}"><span class="mut">${t[0]}</span><b>${t[2]}</b><span class="x">${t[1]}</span><span class="x mut">${t[3]}</span>${stt(t)}</a>`).join('');
+ $('gantt').innerHTML=[...T].sort((a,b)=>a[13]-b[13]).map(t=>`<a href="${L(t)}"><span>${t[1]}</span><span class="t"><i class="${['plan','now',''][t[4]]}" style="left:${t[13]/12*100}%;width:${t[14]/12*100}%"></i></span></a>`).join('')}
+$('filter').onclick=e=>{if(e.target.dataset.f){F=e.target.dataset.f;home0()}};
+const home0=()=>{const p=$('h0').querySelector('input')?.value;home();if(p){const c=$('h0').firstChild;c.style.setProperty('--p',p);c.querySelector('input').value=p}};
+$('view').onclick=e=>{const v=e.target.dataset.v;if(!v)return;$('grid').hidden=v!=='grid';$('list').hidden=v!=='list';for(const b of $('view').children)b.setAttribute('aria-pressed',b===e.target)};
+if(matchMedia('(hover:hover)').matches){$('list').onpointermove=e=>{const a=e.target.closest('a');if(!a)return;const t=by(a.dataset.t),s=`img/${t[0]}${t[4]?'':'_d'}-s.webp`,p=$('peek');p.hidden=false;if(!p.src.endsWith(s))p.src=s;p.style.transform=`translate(${Math.min(e.clientX+28,innerWidth-p.offsetWidth-16)}px,${Math.max(80,Math.min(e.clientY-p.offsetHeight/2,innerHeight-p.offsetHeight-16))}px)`;p.classList.add('on')};$('list').onpointerleave=()=>$('peek').classList.remove('on')}
+
+function project(t){const i=T.indexOf(t),nx=T[(i+1)%9],built=t[4]===2,p=t[4]===0?100:t[4]===1?33:0;
+ $('proj').innerHTML=cmp(t,p,t[4]===0)+`<div class="ttl"><h1>${t[2]}</h1>${stt(t)}</div>
+ <div class="body"><dl><div><dt>Topic</dt><dd>${t[1]}</dd></div><div><dt>Unit 1 code</dt><dd>${t[0]}</dd></div><div><dt>Discipline</dt><dd>${t[3]}</dd></div></dl>
+ <div class="txt"><p>${t[6]}</p><div class="fx">${t[7]}<small>${t[8]}</small></div>
+ ${t[0]==='B1'?'<div class="enter"><p>Walk round a 3D model, load a beam until it bends, and sketch your own building.</p><a class="btn" href="#b1-room">Enter the project</a></div>':''}
+ <div id="quiz"><h3>${built?'Check you still have it':'Answer this to build it'}</h3><p>${t[9]}</p><form><label for="a">Answer${t[10]?' in '+t[10]:''}<input id="a" autocomplete="off" inputmode="${t[11]<0?'text':'decimal'}"></label><button class="btn">Check</button></form><output for="a"></output></div></div></div>
+ <a class="next" href="${L(nx)}"><div><span class="mut">Next project</span><h2>${nx[2]}</h2></div><div class="pic${nx[4]===1?' half':''}">${img(nx,0,'60vw')}${nx[4]<2?img(nx,1,'60vw'):''}</div></a>`;
+ const q=$('quiz'),o=q.querySelector('output');q.querySelector('form').onsubmit=e=>{e.preventDefault();const v=parseFloat($('a').value.replace(/[−–]/g,'-').replace(',','.')),A=t[11];
+  if(isNaN(v)){o.className='no';o.textContent='Type a number first.';return}
+  if(Math.abs(v-A)<=Math.max(Math.abs(A)*.012,.005)){o.className='';const was=t[4];o.textContent=`Right. ${t[12]}.`;$('a').blur();if(was<2){finish(t,1100)}}
+  else{o.className='no';o.textContent=Math.abs(v+A)<=Math.abs(A)*.012?'Right size, wrong sign. Is the curve going up or down there?':`Not yet. Start from ${t[7]} and check your units.`}}}
+function finish(t,wait){t[4]=2;home();const c=$('proj').querySelector('.cmp');if(!c||cur!==t[0])return;const s=$('proj').querySelector('.ttl .st');s.className='st';s.textContent='Built';$('quiz').querySelector('h3').textContent='Built';setTimeout(()=>{scrollTo({top:0,behavior:still?'auto':'smooth'});setTimeout(()=>{wipe(c,0,2200);setTimeout(()=>c.classList.remove('lock'),2300)},still?0:600)},still?0:wait)}
+addEventListener('message',e=>{const f=$('room').querySelector('iframe');if(f&&e.source===f.contentWindow&&e.data==='sj-b1'&&by('B1')[4]<2)finish(by('B1'),0)});
+
+let cur=null,back=0;
+function route(){const h=location.hash.slice(1),m=/^([abc][123])(-room|-sketch)?$/.exec(h),t=m&&by(m[1].toUpperCase()),room=!!(m&&m[2]);
+ const r=$('room');if(room&&!r.querySelector('iframe')){const f=document.createElement('iframe');f.src='tower.html'+(m[2]==='-sketch'?'#mass':'');f.title='Static systems, interactive project';r.append(f)}
+ r.hidden=!(room&&t&&t[0]==='B1');document.documentElement.style.overflow=r.hidden?'':'hidden';if(room){if(cur||t)return cur||(show(t,h));}
+ const id=t?t[0]:null;if(id===cur){if(!t)$(h)?.scrollIntoView();return}
+ const from=t?document.querySelector(`#home:not([hidden]) #grid:not([hidden]) [data-t="${id}"] .pic`):null;
+ if(document.startViewTransition&&!still&&from){from.style.viewTransitionName='shot';const v=document.startViewTransition(()=>{from.style.viewTransitionName='';show(t,h);$('proj').querySelector('.cmp').style.viewTransitionName='shot'});v.finished.finally(()=>{const c=$('proj').querySelector('.cmp');if(c)c.style.viewTransitionName=''})}else show(t,h)}
+function show(t,h){if(!cur&&t)back=scrollY;const was=cur;cur=t?t[0]:null;$('home').hidden=!!t;$('proj').hidden=!t;$('peek').classList.remove('on');if(t){project(t);scrollTo({top:0,behavior:'instant'})}else{$('proj').innerHTML='';const el=h&&h!=='top'&&$(h);if(el)el.scrollIntoView({behavior:'instant'});else scrollTo({top:h==='top'||!was?0:back,behavior:'instant'})}}
+addEventListener('hashchange',route);home();
+if(location.hash)route();else{const c=$('h0').firstChild,i=c.querySelector('input');if(!still){i.value=100;c.style.setProperty('--p',100);const im=c.querySelector('img');(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(()=>setTimeout(()=>c.dataset.u||wipe(c,33),700))}}
+}
+</script></body></html>

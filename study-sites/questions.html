@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your study site questions</title>
+<meta name="claude:search" content="A questionnaire for families ordering a personal study website. Six short steps cover the student, subjects and exam boards, study days, colours and interests, and links and permission, with a small preview of the site that changes as you answer. The last step sends the answers by WhatsApp or email, or copies them.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Sofia+Sans+Extra+Condensed:wght@900&display=swap">
+<style>
+:root{--main:#1f5fd0;--on:#fff;--ink:#17171a;--mut:#5b5b61;--tint:#f4f4f2;--edge:#17171a26;--line:#85858c;--bad:#a8330c;--ok:#0e7a41;--g:max(4vw,18px)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.5 "Inter Tight",Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,fieldset,ol,ul{margin:0;padding:0;border:0}ol,ul{list-style:none}
+h1,h2,h3{font-weight:600;letter-spacing:-.022em;line-height:1.08;text-wrap:balance;overflow-wrap:break-word}h1{font-size:clamp(32px,4vw,50px)}h2{font-size:clamp(28px,3vw,38px)}h3{font-size:21px}
+button,input,select,textarea{font:inherit;color:inherit}button,summary,label{touch-action:manipulation;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}h2:focus{outline:0}
+.band{background:var(--main);color:var(--on);transition:background-color .25s}.wrap{max-width:1160px;margin:auto;padding:0 var(--g)}
+.band .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:6vw;align-items:end;padding-top:48px}.band .words{padding-bottom:52px}.band p{font-size:19px;max-width:44ch;margin-top:14px}
+/* the little site */
+.site{background:#fff;color:var(--ink);border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 0 0 1px #0002,0 -10px 40px #0003}.site.whole{border-radius:14px;box-shadow:0 0 0 1px var(--edge);margin-top:22px}
+.site .top{display:flex;justify-content:space-between;padding:13px 18px;font-weight:600;font-size:15px;border-bottom:1px solid var(--edge)}.site .top span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site .hero{padding:20px 18px 18px}.site .hero b{display:block;font-size:27px;line-height:1.05;letter-spacing:-.022em;font-weight:600}.site .hero i{display:block;height:7px;border-radius:4px;margin-top:16px;background:linear-gradient(90deg,var(--main) 34%,#17171a22 34%)}
+.site ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 18px 18px}.site li{border-radius:10px;box-shadow:0 0 0 1px var(--edge);padding:12px 13px;font-size:15px;line-height:1.3;font-weight:600;overflow-wrap:break-word}.site li small{display:block;font-size:13px;font-weight:400;color:var(--mut)}.site li.no{color:var(--mut);font-weight:400}
+.site.club .top{background:var(--main);color:var(--on);border:0}.site.club .hero{background:var(--main);color:var(--on);margin-bottom:16px}.site.club .hero b,.site.club .top span:first-child{font-family:"Sofia Sans Extra Condensed","Arial Narrow",Impact,sans-serif;font-weight:900;letter-spacing:0}.site.club .hero b{font-size:42px;line-height:.95}.site.club .top span:first-child{font-size:21px;line-height:1.1}.site.club .hero i{background:linear-gradient(90deg,var(--on) 34%,color-mix(in srgb,var(--on) 28%,transparent) 34%)}.site.club li{border-radius:20px}
+/* steps */
+.steps{display:flex;gap:6px;padding-top:28px}.steps a{flex:1;text-decoration:none;color:var(--mut);font-size:15px;padding:14px 0 8px;border-top:5px solid #17171a1f}.steps a.past{border-color:var(--main)}.steps a[aria-current]{border-color:var(--ink);color:var(--ink);font-weight:600}.count{display:none}
+form{max-width:760px;padding:34px 0 80px}.lead{color:var(--mut);margin-top:10px;max-width:58ch}
+.q{margin-top:32px}.q>label:not(.tick),.q>legend,.lab{display:block;font-weight:600;font-size:18px;padding:0}.q small,.hint{display:block;color:var(--mut);font-size:15px;font-weight:400;margin-top:2px}.opt-n{font-weight:400;color:var(--mut);font-size:15px}
+input:not([type=radio],[type=checkbox],[type=color]),select,textarea{width:100%;min-height:52px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px 14px;margin-top:10px;font-size:17px}textarea{min-height:92px;resize:vertical;display:block}select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317171a' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 12px center/20px no-repeat;padding-right:42px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px}.chip{position:relative;display:flex;align-items:center;min-height:48px;padding:8px 16px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--line);font-weight:500}.chip input,.sw input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.chip:has(:checked){background:var(--ink);color:#fff;box-shadow:none}.chip:has(:checked)::before{content:"";width:7px;height:12px;border:solid;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);margin:-3px 11px 0 2px}.chip:has(:focus-visible),.sw:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
+.sws{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}.sw{position:relative;width:52px;height:52px;border-radius:50%;background:var(--c);display:grid;place-items:center}.sw:has(:checked){box-shadow:0 0 0 3px #fff,0 0 0 6px var(--ink)}.any{display:flex;align-items:center;gap:10px;min-height:52px;font-weight:500}.any input{width:52px;height:52px;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff}
+.card{border-radius:14px;box-shadow:0 0 0 1px var(--edge),0 1px 3px #17171a14;padding:22px;margin-top:20px}.card .q{margin-top:24px}.card .hd{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tick{display:flex;gap:14px;align-items:flex-start;padding:6px 0;margin-top:14px}.tick input{width:26px;height:26px;flex:none;margin:0;accent-color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border:0;border-radius:10px;background:var(--main);color:var(--on);font-weight:600;text-decoration:none;box-shadow:inset 0 0 0 1px #0002;transition:transform .16s}.btn:active{transform:scale(.97)}.btn.line{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.btn.quiet{background:none;color:var(--ink);box-shadow:none;padding:0 12px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px}.acts .btn:first-child{min-width:170px}
+.err{color:var(--bad);font-weight:600;margin-top:8px}.err:empty{display:none}.bad>input,.bad>select{border-color:var(--bad);box-shadow:0 0 0 1px var(--bad)}
+.sum{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--tint);border-radius:14px;padding:20px;margin-top:24px;font-size:16px}.note{background:var(--tint);border-radius:14px;padding:18px 20px;margin-top:26px}.miss li{padding:10px 0}.miss a{color:inherit;font-weight:600;text-underline-offset:4px}
+@media(max-width:760px){.band .wrap{grid-template-columns:minmax(0,1fr);gap:26px;padding-top:30px}.band .words{padding:0}.band p{font-size:17px;margin-top:10px}.small .words p,.small .site{display:none}.small .wrap{padding-block:16px}.small h1{font-size:20px}.steps{padding-top:20px}.steps a{font-size:0;padding:14px 0}.count{display:block;color:var(--mut);font-size:15px}.two{grid-template-columns:minmax(0,1fr)}.two .q+.q{margin-top:24px}form{padding-top:14px}.card{padding:18px 16px}.acts .btn:first-child{flex:1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.soon{position:sticky;top:0;z-index:8;background:#ffd23f;color:#12172a;text-align:center;padding:12px 20px;font-size:17px;line-height:1.35}.soon b{font-weight:800;font-size:20px;margin-right:6px}@media(max-width:520px){.soon b{display:block;margin:0}.soon{font-size:15px;padding:9px 16px}}
+</style></head><body>
+<div class="soon" role="note"><b>Coming soon</b> Sending this form registers your interest. It isn’t an order, and there’s nothing to pay.</div>
+<div class="band" id="band"><div class="wrap"><div class="words"><h1 id="title">Let’s build your study site</h1><p>Answer a few questions and we’ll make a site for the subjects, the exams and the person using it. It takes about ten minutes.</p></div><div class="site" id="mini" aria-hidden="true"></div></div></div>
+<main class="wrap"><nav class="steps" id="steps" aria-label="Steps"></nav><p class="count" id="count"></p><form id="form" novalidate autocomplete="off"></form></main>
+<script src="/study-sites/form-core.js"></script>
+<script>
+{ const F = window.FORM, $ = s => document.querySelector(s), esc = s => String(s ?? '').replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`), KEY = 'study-site-questions-1';
+  /* WHERE ANSWERS GO. Leave both empty and the customer picks the person who sent them the form.
+     whatsapp: full number with country code and no plus or spaces, such as 447700900123. Anyone with the link can see what is written here. */
+  const SEND = { whatsapp: '447940813135', email: '', title: 'ENQUIRY, christophereccles.co.uk' };
+  const STEPS = [['student', 'Student'], ['subjects', 'Subjects'], ['using', 'Using it'], ['look', 'The look'], ['links', 'Links'], ['send', 'Send']];
+  const COLOURS = [['Red', '#d42e12'], ['Orange', '#ff5a26'], ['Yellow', '#f2b705'], ['Green', '#12805c'], ['Blue', '#1f5fd0'], ['Purple', '#7a2cd0'], ['Pink', '#d6246e'], ['Black', '#22252b']];
+  const newSubject = () => ({ level: 'GCSE', subject: '', papers: [] });
+  const fresh = () => ({ name: '', year: '', exams: '', subjects: [newSubject()], days: [], time: '', devices: [], ease: [], colour: '', likes: [{}, {}, {}], feel: '', who: 'parent', studentLink: 'same', agree: false });
+  let S = fresh(), step = 'student', asked = false;
+  const get = p => p.split('.').reduce((o, k) => o?.[k], S), put = (p, v) => { const k = p.split('.'), l = k.pop(); k.reduce((o, x) => o[x], S)[l] = v; };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+  /* parts */
+  const opt = '<span class="opt-n">(optional)</span>', id = p => 'f-' + p.replace(/\./g, '-');
+  const wrap = (p, body) => `<div class="q" data-q="${p}">${body}<p class="err" id="e-${id(p)}"></p></div>`;
+  const text = (p, l, o = {}) => wrap(p, `<label for="${id(p)}">${l} ${o.need ? '' : opt}${o.hint ? `<small>${o.hint}</small>` : ''}</label><input id="${id(p)}" data-k="${p}" maxlength="${o.max || 80}" value="${esc(get(p))}" aria-describedby="e-${id(p)}">`);
+  const area = (p, l, hint) => wrap(p, `<label for="${id(p)}">${l} ${opt}${hint ? `<small>${hint}</small>` : ''}</label><textarea id="${id(p)}" data-k="${p}" maxlength="300">${esc(get(p))}</textarea>`);
+  const pick = (p, l, list, o = {}) => wrap(p, `<label for="${id(p)}">${l} ${o.need ? '' : opt}</label><select id="${id(p)}" data-k="${p}" ${o.redraw ? 'data-redraw' : ''} aria-describedby="e-${id(p)}"><option value="">Choose one</option>${list.map(x => Array.isArray(x) ? x : [x, x]).map(([v, t]) => `<option value="${esc(v)}" ${get(p) === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select>`);
+  const chips = (p, l, list, o = {}) => `<fieldset class="q" data-q="${p}"><legend>${l} ${o.need ? '' : opt}${o.hint ? `<small>${o.hint}</small>` : ''}</legend><div class="chips">${list.map(x => Array.isArray(x) ? x : [x, x]).map(([v, t], i) => `<label class="chip"><input id="${id(p)}-${i}" type="${o.many ? 'checkbox' : 'radio'}" name="${p}" data-k="${p}" ${o.many ? 'data-many' : ''} ${o.redraw ? 'data-redraw' : ''} value="${esc(v)}" ${(o.many ? (get(p) || []).includes(v) : get(p) === v) ? 'checked' : ''}>${esc(t)}</label>`).join('')}</div><p class="err" id="e-${id(p)}"></p></fieldset>`;
+  const seasons = () => { const d = new Date(), y = d.getFullYear(), out = []; for (let i = 0; i < 4; i++) { if (i || d.getMonth() < 6) out.push('Summer ' + (y + i)); if (i || d.getMonth() < 11) out.push('Autumn ' + (y + i)); } return [...out, 'Not sure']; };
+  const who = () => esc(S.name.trim()) || 'the student';
+
+  function subject(s, i) { const p = 'subjects.' + i, e = s.level === '11+', o = s.level === 'Other', n = F.subjectName(s);
+    return `<div class="card"><div class="hd"><h3>${esc(n || 'Subject ' + (i + 1))}</h3>${S.subjects.length > 1 ? `<button type="button" class="btn quiet" data-drop="${i}">Remove</button>` : ''}</div>
+      ${chips(p + '.level', 'Level', ['GCSE', 'A level', ['Other', 'Something else']], { need: 1, redraw: 1 })}
+      ${e ? chips(p + '.papers', 'Which papers?', F.PAPERS, { many: 1 }) : o ? `<div class="two">${text(p + '.other', 'Subject', { need: 1, max: 40 })}${text(p + '.otherLevel', 'Qualification', { hint: 'Such as BTEC National', max: 40 })}</div>` : pick(p + '.subject', 'Subject', [...F.SUBJECTS[s.level], ['other', 'Another subject']], { need: 1, redraw: 1 }) + (s.subject === 'other' ? text(p + '.other', 'Which subject?', { need: 1, max: 40 }) : '')}
+      ${chips(p + '.board', e ? 'Which test?' : 'Exam board', e ? F.TESTS : F.BOARDS, { need: 1, redraw: 1, hint: 'School can tell you. “Not sure” is fine, and we’ll help you find out.' })}
+      ${s.board === 'Another' ? text(p + '.boardOther', e ? 'Test name' : 'Exam board name', { max: 40 }) : ''}
+      ${F.isTiered(s) ? chips(p + '.tier', 'Tier', ['Foundation', 'Higher', 'Not sure'], {}) : ''}
+      ${e ? '' : text(p + '.code', 'Course code', { hint: 'Often on the front of a past paper or exercise book, such as 8461', max: 20 })}
+      ${text(p + '.options', e ? 'Area or schools you’re applying to' : 'Options or set texts', { hint: e ? 'So we match the right test' : 'Such as Macbeth, or Germany 1890 to 1945', max: 160 })}
+      <div class="two">${text(p + '.now', 'Working at now', { max: 30 })}${text(p + '.aim', 'Aiming for', { max: 30 })}</div>
+      ${area(p + '.hard', 'What’s hardest?', 'Topics or skills to spend more time on')}${area(p + '.good', 'What’s going well?')}</div>`; }
+
+  const PAGES = {
+    student: () => `<h2 tabindex="-1">Who is the site for?</h2><p class="lead">A first name or nickname is all we need. Please leave out surnames, birthdays and the name of their school.</p>
+      ${text('name', 'First name', { need: 1, max: 30 })}${pick('year', 'School year', ['Year 4', 'Year 5', 'Year 6', 'Year 7', 'Year 8', 'Year 9', 'Year 10', 'Year 11', 'Year 12', 'Year 13', 'Not at school'], { need: 1 })}${pick('exams', 'When are the main exams?', seasons(), { need: 1 })}`,
+    subjects: () => `<h2 tabindex="-1">What is ${who()} studying?</h2><p class="lead">Add each subject you’d like on the site. The exam board decides which topics go in.</p>${S.subjects.map(subject).join('')}
+      <div class="acts" style="margin-top:20px"><button type="button" class="btn line" id="add">Add another subject</button></div>`,
+    using: () => `<h2 tabindex="-1">How will ${who()} use it?</h2><p class="lead">The site makes a weekly plan around these days.</p>
+      ${chips('days', 'Which days are good for study?', F.DAYS, { many: 1 })}${chips('time', 'How long on each day?', ['Up to 30 minutes', '30 to 60 minutes', 'Over an hour', 'It varies'])}${chips('devices', 'What will it be used on?', ['Phone', 'Tablet', 'Computer'], { many: 1 })}
+      ${chips('ease', 'Would any of these make it easier to read?', ['Larger text', 'Dyslexia-friendly font', 'Stronger contrast', 'Less movement'], { many: 1, hint: 'You don’t need to tell us why.' })}${area('easeNote', 'Anything else that would help?')}`,
+    look: () => `<h2 tabindex="-1">Make it ${S.name.trim() ? who() + '’s' : 'your own'}</h2><p class="lead">This part is best answered by the student. Pass the phone over and watch the little site change.</p><div class="site whole" id="mini2" aria-hidden="true"></div>
+      <fieldset class="q" data-q="colour"><legend>Favourite colour</legend><div class="sws">${COLOURS.map(([n, c], i) => `<label class="sw" style="--c:${c}"><input id="f-colour-${i}" type="radio" name="colour" data-k="colour" value="${n} (${c})" aria-label="${n}" ${S.colour === `${n} (${c})` ? 'checked' : ''}></label>`).join('')}<label class="any"><input id="f-own" type="color" value="${hex() || '#1f5fd0'}">Any colour</label></div><p class="hint" id="chosen" style="margin-top:12px">${chosen()}</p><p class="err" id="e-f-colour"></p></fieldset>
+      ${text('avoid', 'Any colours you don’t like?')}${chips('feel', 'How should it feel?', Object.keys(F.FEELS), { need: 1 })}
+      <fieldset class="q" data-q="likes"><legend>What are you into? <small>Up to three. The more detail, the better: which team, which game, which band.</small></legend>${[0, 1, 2].map(i => `<p class="hint" style="margin-top:18px">${['First', 'Second', 'Third'][i]} interest</p><div class="two"><input id="f-likes-${i}-what" data-k="likes.${i}.what" maxlength="40" aria-label="Interest ${i + 1}" placeholder="Such as ${['football', 'baking', 'Minecraft'][i]}" value="${esc(S.likes[i].what)}"><input id="f-likes-${i}-more" data-k="likes.${i}.more" maxlength="120" aria-label="More about interest ${i + 1}" placeholder="Tell us more" value="${esc(S.likes[i].more)}"></div>`).join('')}<p class="err" id="e-f-likes"></p></fieldset>
+      ${text('future', 'What would you like to do in the future?', { hint: 'A job, a course, or just an idea', max: 120 })}${text('site', 'What should the site be called?', { hint: 'Leave it empty and we’ll suggest something', max: 40 })}${area('love', 'Which websites, apps or games look great to you?')}${area('dont', 'Is there anything you don’t want?')}`,
+    links: () => { const a = S.who === 'adult'; return `<h2 tabindex="-1">Links and permission</h2><p class="lead">Tell us where to send the finished site, and who should be able to see how it’s going.</p>
+      ${chips('who', 'Who is agreeing to this?', [['parent', 'Parent or guardian'], ['adult', 'Student aged 18 or over']], { need: 1, redraw: 1 })}
+      ${text('contact', 'Where should we send the site?', { need: 1, hint: 'Your email or mobile number', max: 100 })}
+      ${a ? text('adultShare', 'Should anyone else see your progress?', { hint: 'Leave empty to keep it to yourself', max: 80 }) : `${chips('studentLink', 'And the student’s link?', [['same', 'Send it to me to pass on'], ['direct', 'Send it to the student']], { need: 1, redraw: 1 })}${S.studentLink === 'direct' ? text('studentContact', 'Student’s email or mobile', { need: 1, max: 100 }) : ''}
+      ${text('viewers', 'Who should be able to see progress?', { need: 1, hint: 'Such as Mum and Dad. First names or family names like these are fine', max: 80 })}${chips('happy', 'Is the student happy with that?', ['Yes', 'Not asked yet', 'No'], { need: 1 })}`}
+      <div class="q" data-q="agree"><span class="lab">Permission</span><label class="tick"><input type="checkbox" id="f-agree" data-k="agree" ${S.agree ? 'checked' : ''}><span>I agree to these answers, and ${a ? 'my' : 'the student’s'} work and progress on the site, being stored and used to build and run the site. I can ask for a copy or for it all to be deleted at any time.</span></label><p class="err" id="e-f-agree"></p></div>`; },
+    send: () => { const m = missing(); if (m.length) return `<h2 tabindex="-1">Nearly there</h2><p class="lead">These still need an answer before you can send it.</p><ul class="miss" style="margin-top:20px">${m.map(x => `<li><a href="#${x.step}" data-goto="${x.p}">${x.say}</a></li>`).join('')}</ul>`;
+      const t = msg(), e = encodeURIComponent(t);
+      return `<h2 tabindex="-1">Check it, then send it</h2><p class="lead">Your answers are only on this device. Nothing reaches us until you send the message.</p>
+      <div class="acts" style="margin-top:24px"><a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/${SEND.whatsapp}?text=${e}">Send with WhatsApp</a><button type="button" class="btn line" id="copy">Copy my answers</button>${SEND.whatsapp && !SEND.email ? '' : `<a class="btn quiet" id="mail" target="_blank" rel="noopener" href="mailto:${SEND.email}?subject=${encodeURIComponent('Study site answers')}&body=${encodeURIComponent(t.replace(/\n/g, '\r\n'))}">Send by email</a>`}</div>
+      <p class="note" id="how" role="status">${SEND.whatsapp ? 'WhatsApp opens with your answers written out. Press send there to finish.' : 'WhatsApp opens with your answers written out. Choose the person who sent you this form, then press send.'} If nothing opens, copy your answers and paste them into a message${SEND.whatsapp ? ' to ' + SEND.whatsapp.replace(/^44(\d{4})/, '0$1 ') : ''} instead.</p>
+      <pre class="sum" id="sum" style="font-family:inherit">${esc(t)}</pre>
+      <div class="acts"><button type="button" class="btn quiet" id="wipe">Clear my answers from this device</button></div><p class="err" id="sure"></p>`; }
+  };
+
+  /* answers */
+  const msg = () => (SEND.title ? SEND.title + '\n\n' : '') + F.message({ ...S, date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) });
+  const hex = () => (S.colour.match(/#[0-9a-f]{6}/i) || [''])[0], chosen = () => S.colour ? `You’ve picked ${esc(S.colour.replace(/ \(.*/, '').toLowerCase())}.` : 'Tap one to try it.';
+  function missing(only) { const m = [], need = (step, p, ok, say) => { if (!ok && (!only || only === step)) m.push({ step, p, say }); }, t = v => String(v ?? '').trim();
+    need('student', 'name', t(S.name), 'Add a first name'); need('student', 'year', S.year, 'Choose a school year'); need('student', 'exams', S.exams, 'Choose when the exams are');
+    S.subjects.forEach((s, i) => { const p = 'subjects.' + i, n = F.subjectName(s) || 'subject ' + (i + 1); if (s.level === 'Other' || s.level !== '11+' && s.subject === 'other') need('subjects', p + '.other', t(s.other), `Write the name of subject ${i + 1}`); else if (s.level !== '11+') need('subjects', p + '.subject', s.subject, `Choose subject ${i + 1}`); need('subjects', p + '.board', s.board, `Choose ${s.level === '11+' ? 'a test for' : 'an exam board for'} ${esc(n)}, or “Not sure”`); });
+    need('look', 'colour', S.colour, 'Pick a favourite colour'); need('look', 'feel', S.feel, 'Choose how it should feel'); need('look', 'likes', S.likes.some(l => t(l.what)), 'Add at least one interest');
+    const c = v => /^\S+@\S+\.\S+$/.test(t(v)) || t(v).replace(/\D/g, '').length >= 10; need('links', 'contact', c(S.contact), 'Add an email or mobile number for the links');
+    if (S.who !== 'adult') { if (S.studentLink === 'direct') need('links', 'studentContact', c(S.studentContact), 'Add the student’s email or mobile number'); need('links', 'viewers', t(S.viewers), 'Say who should see progress'); need('links', 'happy', S.happy, 'Say whether the student is happy with that'); }
+    need('links', 'agree', S.agree, 'Tick to give permission'); return m; }
+
+  /* drawing */
+  function paint() { const c = hex() || '#1f5fd0', l = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16) / 255).map(v => v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4), lum = .2126 * l[0] + .7152 * l[1] + .0722 * l[2];
+    const r = document.documentElement.style; r.setProperty('--main', c); r.setProperty('--on', lum > .19 ? '#141216' : '#fff');
+    const n = S.name.trim(), subs = S.subjects.map(s => [F.subjectName(s), s.level === 'Other' ? s.otherLevel : s.level === '11+' ? '' : s.level, s.board === 'Not sure' || s.board === 'Another' ? '' : s.board]).filter(s => s[0]);
+    const h = `<div class="top"><span>${esc((S.site || '').trim() || (n ? n + '’s site' : 'Your study site'))}</span></div><div class="hero"><b>${n ? 'Ready when you are, ' + esc(n) : 'Every topic, in one place'}</b><i></i></div><ul>${(subs.length ? subs : [['Your first subject', '', '', 1], ['Your next one', '', '', 1]]).slice(0, 4).map(s => `<li class="${s[3] ? 'no' : ''}">${esc(s[0])}<small>${esc([s[2], s[1]].filter(Boolean).join(' '))}</small></li>`).join('')}</ul>`;
+    for (const e of [$('#mini'), $('#mini2')]) if (e) { e.innerHTML = h; e.classList.toggle('club', F.FEELS[S.feel] === 'club'); } }
+  function draw(focus) { const i = STEPS.findIndex(s => s[0] === step); $('#form').innerHTML = PAGES[step]() + `<div class="acts">${i < 5 ? '<button class="btn">Next</button>' : ''}${i ? `<a class="btn line" href="#${STEPS[i - 1][0]}">Back</a>` : ''}</div>`;
+    $('#steps').innerHTML = STEPS.map(([k, t], j) => `<a href="#${k}" class="${j < i ? 'past' : ''}" ${j === i ? 'aria-current="step"' : ''} aria-label="${t}">${t}</a>`).join(''); $('#count').textContent = `Step ${i + 1} of 6: ${STEPS[i][1]}`;
+    $('#band').classList.toggle('small', i > 0); paint(); if (asked) mark(); if (focus) { $('#form h2').focus({ preventScroll: true }); scrollTo(0, i ? $('#steps').offsetTop - 4 : 0); } }
+  function mark() { document.querySelectorAll('.bad').forEach(e => e.classList.remove('bad')); document.querySelectorAll('.err').forEach(e => e.textContent = ''); document.querySelectorAll('[aria-invalid]').forEach(e => e.removeAttribute('aria-invalid'));
+    const m = missing(step); for (const x of m) { const q = $(`[data-q="${x.p}"]`); if (!q) continue; q.classList.add('bad'); q.querySelector('.err').innerHTML = x.say + '.'; q.querySelector('input,select')?.setAttribute('aria-invalid', 'true'); } return m; }
+  function jump(p) { const q = $(`[data-q="${p}"]`); if (q) { q.scrollIntoView({ block: 'center' }); q.querySelector('input,select')?.focus({ preventScroll: true }); } }
+  const redraw = el => { const f = el?.id; draw(); if (f) document.getElementById(f)?.focus({ preventScroll: true }); };
+  function route() { const h = location.hash.slice(1); step = STEPS.some(s => s[0] === h) ? h : 'student'; asked = false; draw(true); }
+
+  function start(d) { try { S = { ...fresh(), ...(d?.S || JSON.parse(localStorage.getItem(KEY)) || {}) }; } catch (e) {}
+    const f = $('#form');
+    f.addEventListener('input', e => { const t = e.target; if (t.id === 'f-own') { S.colour = `My own (${t.value})`; document.querySelectorAll('[name=colour]').forEach(r => r.checked = false); } else if (t.dataset.k) { const k = t.dataset.k; if ('many' in t.dataset) { const l = new Set(get(k) || []); t.checked ? l.add(t.value) : l.delete(t.value); put(k, [...l]); } else put(k, t.type === 'checkbox' ? t.checked : t.value);
+        if (/\.level$/.test(k)) { const s = S.subjects[k.split('.')[1]]; s.board = ''; s.boardOther = ''; s.tier = ''; if (!F.SUBJECTS[s.level]?.includes(s.subject)) s.subject = ''; } }
+      if ($('#chosen')) $('#chosen').innerHTML = chosen(); save(); if ('redraw' in t.dataset) redraw(t); else { paint(); if (asked) mark(); } });
+    f.addEventListener('submit', e => { e.preventDefault(); asked = true; const m = mark(); if (m.length) return jump(m[0].p); location.hash = STEPS[STEPS.findIndex(s => s[0] === step) + 1][0]; });
+    f.addEventListener('click', async e => { const t = e.target.closest('button,a'); if (!t) return;
+      if (t.id === 'add') { S.subjects.push(newSubject()); save(); asked = false; draw(); jump(`subjects.${S.subjects.length - 1}.level`); }
+      if (t.dataset.drop) { S.subjects.splice(+t.dataset.drop, 1); save(); draw(); jump('subjects.0.level'); }
+      if (t.dataset.goto) { const p = t.dataset.goto; e.preventDefault(); location.hash = t.hash; setTimeout(() => { asked = true; mark(); jump(p); }, 80); }
+      if (t.id === 'copy') { let ok = true; try { await navigator.clipboard.writeText(msg()); } catch (x) { ok = false; const r = document.createRange(); r.selectNodeContents($('#sum')); getSelection().removeAllRanges(); getSelection().addRange(r); } $('#how').textContent = ok ? 'Copied. Now paste it into a message to the person who sent you this form.' : 'Your answers are selected below. Copy them, then paste them into a message to the person who sent you this form.'; }
+      if (t.id === 'wipe') { if (!t.dataset.sure) { t.dataset.sure = 1; t.textContent = 'Yes, clear everything'; $('#sure').textContent = 'Only do this after your message has been sent. It can’t be undone.'; return; } S = fresh(); try { localStorage.removeItem(KEY); } catch (x) {} location.hash = 'student'; } });
+    addEventListener('hashchange', route); window.claude?.hot?.snapshot?.(() => ({ S })); route(); }
+  if (window.claude?.hot?.ready) window.claude.hot.ready(start); else start(window.claude?.hot?.data);
+}
+</script></body></html>

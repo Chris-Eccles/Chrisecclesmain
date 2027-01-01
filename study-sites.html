@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bespoke study websites</title>
+<meta name="claude:search" content="A landing page for bespoke study websites, built around one student's subjects, exam boards and interests. Parents look at demo sites, see how it works and open a questionnaire. Blue opening with a laptop and phone view, then bold orange and pale sections. Also known as an advert page or sales page.">
+<meta name="description" content="A study website built around your child. Their subjects, their exam boards, their favourite things. GCSE and A level.">
+<meta property="og:title" content="A study website built around your child">
+<meta property="og:description" content="Their subjects. Their exam boards. Their favourite things.">
+<link rel="canonical" href="https://christophereccles.co.uk/study-sites">
+<meta property="og:url" content="https://christophereccles.co.uk/study-sites">
+<meta property="og:image" content="https://christophereccles.co.uk/study-sites/img/share.jpg">
+<meta property="og:type" content="website">
+<style>
+@font-face{font-family:"Schibsted Grotesk";src:url(/study-sites/fonts/schibsted-grotesk.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root{color-scheme:light;--blue:#1f5fd0;--deep:#0d2a63;--ink:#12172a;--mut:#4d546b;--sun:#ffd23f;--line:#d9deea;--g:max(20px,calc((100vw - 1200px)/2))}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Schibsted Grotesk","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.05;text-wrap:balance}
+h1{font-size:clamp(38px,5.2vw,62px)}h2{font-size:clamp(31px,3.9vw,46px)}h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
+p{max-width:62ch;text-wrap:pretty}img{display:block;width:100%;height:auto}a{color:inherit;text-underline-offset:4px}
+section,header,footer{padding-inline:var(--g)}section{padding-block:clamp(56px,8vw,104px)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;box-shadow:0 0 0 3px var(--ink)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:12px;z-index:9}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 26px;border-radius:12px;background:var(--sun);color:var(--ink);font-weight:700;text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{background:#ffdc66}}
+.acts{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:30px}.acts a:not(.btn){font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.lead{font-size:clamp(18px,1.7vw,21px);line-height:1.45}
+/* top */
+#top{background:var(--blue);color:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px;background:var(--blue);color:#fff}
+header b{font-size:18px;letter-spacing:-.01em}header nav{display:flex;gap:26px}header a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500}header a:hover{text-decoration:underline}
+#top{display:grid;grid-template-columns:5fr 7fr;gap:clamp(28px,4vw,64px);align-items:center;padding-block:clamp(24px,4vw,56px) 0;background:linear-gradient(var(--blue) calc(100% - 90px),#fff 0)}
+#top .say{padding-bottom:130px}#top .lead{margin-top:22px}
+.pair{position:relative;padding:0 0 40px;margin-right:calc(var(--g)*-.55)}
+.lap,.ph{overflow:hidden;background:#fff;box-shadow:0 0 0 1px #0d2a6326,0 24px 50px -18px #0a1c4a8c}
+.lap{border-radius:14px;margin-left:13%}.ph{border-radius:30px;border:7px solid #10131f}
+.pair .ph{position:absolute;left:0;bottom:0;width:29%;border-radius:26px}
+#demos{padding-top:clamp(40px,4vw,56px)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:40px}
+.demo{display:grid;grid-template-rows:auto 1fr;border-radius:20px;overflow:hidden;background:#eeece7;text-decoration:none;color:var(--ink)}
+.demo.m{background:#ff5a26;color:#1a1030}
+.demo.a{background:#0c1a26;color:#fff;grid-column:1/-1;grid-template:auto/7fr 4fr}.demo.a img{height:100%;object-fit:cover}.demo.a div{align-content:center;padding:36px}.demo.a h3{font-size:clamp(24px,2.4vw,30px)}
+.demo div{padding:26px 28px 28px;display:grid;align-content:start;gap:8px}.demo u{font-weight:700;margin-top:10px;text-underline-offset:5px}
+.demo img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}@media(hover:hover){.demo:hover img{transform:scale(1.02)}}
+.small{font-size:15px;color:var(--mut);margin-top:20px}
+/* inside */
+#inside{background:#edf2fc}
+.row{display:grid;grid-template-columns:4fr 7fr;gap:clamp(28px,5vw,80px);align-items:center;margin-top:clamp(48px,6vw,80px)}.row.r{grid-template-columns:7fr 4fr}
+.row p{margin-top:12px}.row h3{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.02em;line-height:1.12}
+.row>.lap{margin:0}.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,2vw,24px)}.phones figcaption{text-align:center;font-weight:600;font-size:15px;margin-top:12px}
+.phones .ph{border-radius:24px;border-width:5px}
+/* how */
+#how{background:var(--deep);color:#fff}
+#how ol{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:44px;counter-reset:n}
+#how li{counter-increment:n;border-top:3px solid var(--sun);padding-top:20px}#how li::before{content:counter(n);display:block;font-size:44px;font-weight:700;line-height:1;margin-bottom:16px;color:var(--sun)}
+#how li p{margin-top:8px;color:#d5def3}
+/* questions */
+#faq{display:grid;grid-template-columns:4fr 7fr;gap:clamp(28px,5vw,80px)}
+#faq dt{font-weight:700;font-size:19px;padding-top:22px;border-top:1px solid var(--line)}#faq dd{padding:6px 0 22px;color:var(--mut)}#faq dd:last-child{padding-bottom:0}
+/* end */
+#start{background:var(--sun)}#start .btn{background:var(--ink);color:#fff}#start .lead{margin-top:18px}
+footer{background:var(--ink);color:#c9cfde;padding-block:36px;font-size:15px;display:grid;gap:10px}footer b{color:#fff;font-size:17px}footer p{max-width:90ch}
+@media(max-width:860px){.demo.a{grid-template:auto 1fr/auto}.demo.a div{padding:26px 28px 28px}header nav a:not(:last-child){display:none}
+ #top{grid-template-columns:1fr;gap:34px}#top .say{padding-bottom:0}.pair{margin-right:0}.pair .ph{border-width:5px;border-radius:20px;width:30%}.lap{margin-left:9%}
+ .two,.row,.row.r,#faq{grid-template-columns:1fr}.row.r>:first-child{order:2}#how ol{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){#how ol{grid-template-columns:1fr}#how li{display:grid;grid-template-columns:52px 1fr}#how li::before{grid-row:1/3}.btn{width:100%}.phones .ph{border-width:3px;border-radius:16px}header nav{display:none}.demo div{padding:22px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+#price ul{margin-top:36px}#price li{display:grid;grid-template-columns:minmax(170px,4fr) 7fr;gap:6px clamp(28px,5vw,80px);align-items:center;padding:24px 0;border-top:1px solid var(--line)}#price li b{font-size:clamp(34px,4vw,48px);letter-spacing:-.03em;line-height:1}#price li p{color:var(--mut)}#price li a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}.offers{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;background:var(--sun);border-radius:20px;padding:30px;margin-top:20px}.offers p{margin-top:6px}@media(max-width:860px){.offers{grid-template-columns:1fr;gap:20px;padding:24px}}@media(max-width:520px){#price li{grid-template-columns:1fr}}
+.soon{position:sticky;top:0;z-index:8;background:#ffd23f;color:#12172a;text-align:center;padding:12px 20px;font-size:17px;line-height:1.35}.soon b{font-weight:800;font-size:20px;margin-right:6px}@media(max-width:520px){.soon b{display:block;margin:0}.soon{font-size:15px;padding:9px 16px}}html{scroll-padding-top:70px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<div class="soon" role="note"><b>Coming soon</b> Register your interest and you’ll hear as soon as we open.</div>
+<header><b>Study websites by Chris Eccles</b><nav aria-label="Main"><a href="#demos">Demos</a><a href="#inside">What’s inside</a><a href="#how">How it works</a><a href="#price">Prices</a></nav></header>
+<main id="main">
+<section id="top">
+ <div class="say"><h1>A study website built around your child.</h1>
+  <p class="lead">Their subjects. Their exam boards. Their favourite things.</p>
+  <div class="acts"><a class="btn" href="/study-sites/questions">Register your interest</a><a href="#demos">See the demos</a></div></div>
+ <div class="pair"><div class="lap"><img src="/study-sites/img/johnny.webp" width="1600" height="735" alt="A study site on a laptop, designed like an architect’s website. A house is half drawing and half finished building." fetchpriority="high"></div>
+  <div class="ph"><img src="/study-sites/img/maya-phone.webp" width="640" height="1313" alt="A study site on a phone, designed as a table football pitch where each player is a biology topic."></div></div>
+</section>
+
+<section id="demos"><h2>Three students, three very different sites</h2>
+ <p class="lead" style="margin-top:16px">Open one and try it. Each look is designed around what the student is into.</p>
+ <div class="two">
+  <a class="demo a" href="/study-sites/demos/alex/site"><img src="/study-sites/img/alex.webp" width="1600" height="812" alt="" loading="lazy"><div><h3>Alex loves space</h3><p>GCSE maths and an engineering T Level, run from a flight deck. This is the fullest demo, with lessons, worksheets, videos, an exam planner and a parent page to try.</p><u>Open Alex’s site</u></div></a>
+  <a class="demo" href="/study-sites/demos/johnny/site"><img src="/study-sites/img/johnny.webp" width="1600" height="735" alt="" loading="lazy"><div><h3>Johnny wants to be an architect</h3><p>His engineering course is a design studio. Each topic is a building, and it goes from drawing to finished house as he gets questions right.</p><u>Open Johnny’s site</u></div></a>
+  <a class="demo m" href="/study-sites/demos/maya/site"><img src="/study-sites/img/maya.webp" width="1600" height="735" alt="" loading="lazy"><div><h3>Maya lives for football</h3><p>Her GCSE biology is a squad of seven. Each topic is a player, and winning that topic’s quiz puts the player in their kit.</p><u>Open Maya’s site</u></div></a>
+ </div>
+ <p class="small">Alex, Johnny and Maya are made up, and so is their progress. Each demo has some of its lessons ready to try.</p>
+</section>
+
+<section id="inside"><h2>What your child gets</h2>
+ <div class="row"><div><h3>Every topic in one place</h3><p>The full topic list for their exam board and level, in order. They can see what’s done, what’s next and what to go over again.</p></div><div class="lap"><img src="/study-sites/img/topics.webp" width="1400" height="1182" alt="A biology topic list showing 37 of 97 topics done, with a score beside each finished one." loading="lazy"></div></div>
+ <div class="row r"><div class="phones"><figure><div class="ph"><img src="/study-sites/img/lesson.webp" width="640" height="1247" alt="A lesson asking a warm-up question with four answers." loading="lazy"></div><figcaption>Lessons</figcaption></figure><figure><div class="ph"><img src="/study-sites/img/worksheet.webp" width="640" height="1247" alt="A worksheet with 44 marks, split into Check, Challenge, Apply and Create." loading="lazy"></div><figcaption>Worksheets</figcaption></figure><figure><div class="ph"><img src="/study-sites/img/plan.webp" width="640" height="1247" alt="A weekly plan with one topic on each study day." loading="lazy"></div><figcaption>Planner</figcaption></figure></div>
+  <div><h3>Lessons, worksheets and a planner</h3><p>Short lessons with a question after each step, then a worksheet to practise. The planner fits topics to the days your child can study, and brings back the shaky ones first.</p></div></div>
+ <div class="row"><div><h3>A page for parents</h3><p>See what they’ve worked on this week, what’s going well and what needs another go. No need to ask “have you revised?”</p></div><div class="lap"><img src="/study-sites/img/parents.webp" width="1400" height="1338" alt="The parent page, showing topics worked on this week, an average score and progress in each subject." loading="lazy"></div></div>
+</section>
+
+<section id="how"><h2>How it works</h2>
+ <ol><li><h3>Tell us about your child</h3><p>Their subjects, exam boards, study days, colours and interests. It takes about ten minutes, and it isn’t an order.</p></li><li><h3>Agree the plan</h3><p>When we open, Chris confirms the price and answers your questions. Nothing is built until you say yes.</p></li><li><h3>We build the site</h3><p>It’s designed around your child’s answers, and filled with the topics for their courses.</p></li><li><h3>They start studying</h3><p>It opens in a web browser on a phone, tablet or computer. There’s nothing to install.</p></li></ol>
+</section>
+
+<section id="price"><h2>What it will cost</h2><ul><li><b>£50</b><div><h3>For each subject</h3><p>One payment, and the site is theirs until their exams. That’s about the price of two hours with a GCSE maths tutor, going by prices advertised on FindTutors in 2026.</p></div></li><li><b>From £5 a month</b><div><h3>Or pay as you go</h3><p>Each payment keeps the site open. Stop whenever you like and you won’t owe anything. If a payment is missed, you’ll get two weeks’ notice before the site closes. Once your payments reach the full price, it’s theirs until their exams.</p></div></li><li><b>£99</b><div><h3>11+, coming soon</h3><p>English, maths, verbal and non-verbal reasoning, styled around what your child loves. One payment. It isn’t ready to order yet, but send a message and you’ll hear when it is.</p><a href="https://wa.me/447940813135?text=ENQUIRY%2C%20christophereccles.co.uk%0A%0APlease%20tell%20me%20when%2011%2B%20is%20ready.">Tell me when 11+ is ready</a></div></li></ul><div class="offers"><div><h3>£10 off for each family you refer</h3><p>You get it when they go ahead with a site.</p></div><div><h3>Brothers and sisters</h3><p>Ask about a sibling discount.</p></div><div><h3>Ten sites in the first month</h3><p>We’re only taking on ten when we open, so each one gets proper attention.</p></div></div></section>
+
+<section id="faq" style="padding-top:0"><h2>Good to know</h2>
+ <dl><dt>Which levels do you cover?</dt><dd>GCSE and A level, with 11+ on the way. If your child is doing something else, such as a T Level or BTEC, tell us in the form and we’ll say whether we can do it.</dd>
+ <dt>Is this live tutoring?</dt><dd>No. It’s a website your child uses in their own time, and it works well beside school or a tutor.</dd>
+ <dt>Who makes the sites?</dt><dd>Chris Eccles, a Computer Science teacher who also builds revision sites and classroom tools. This is Chris’s own project and isn’t run by a school.</dd>
+ <dt>Who writes the lessons?</dt><dd>The lessons are written with AI. They’re kept to the official specification for your child’s course, so they cover what the exam board says can come up.</dd>
+ <dt>Who marks the work?</dt><dd>The site marks quick questions straight away. For written answers, your child writes first, then the site asks things like “Did you explain why?”. They tick what they included and get their mark. AI doesn’t mark their work.</dd>
+ <dt>Where is progress saved?</dt><dd>In the browser your child studies on, so it’s best to stick to one device. The parent page opens on that device too.</dd>
+ <dt>What happens to the answers I send?</dt><dd>The form stays on your device until you choose to send it. About your child, we only need a first name and their studies, never a surname, school or date of birth.</dd></dl>
+</section>
+
+<section id="start"><h2>What is your child into?</h2><p class="lead">Start there, and we’ll build the studying around it.</p><div class="acts"><a class="btn" href="/study-sites/questions">Register your interest</a><a href="https://wa.me/447940813135?text=ENQUIRY%2C%20christophereccles.co.uk%0A%0A">Or ask a question on WhatsApp</a></div></section>
+</main>
+<footer><b>Study websites by Chris Eccles</b><p>Not connected with or endorsed by any exam board. This page has no cookies or tracking.</p></footer>
+</body>
+</html>

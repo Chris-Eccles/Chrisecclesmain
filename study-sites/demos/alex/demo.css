@@ -1,0 +1,5 @@
+#demobar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 28px;padding:6px var(--g);background:#f9a45c;color:#141216;font-size:15px;line-height:1.35}
+#demobar p{margin:6px 0;max-width:none;color:inherit}#demobar nav{display:flex;flex-wrap:wrap;gap:0 20px}
+#demobar :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#demobar :is(a,button):focus-visible{outline:3px solid #141216;outline-offset:-2px}
+@media(max-width:700px){#demobar{font-size:14px}#demobar nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%}#demobar :is(a,button){flex:none}}

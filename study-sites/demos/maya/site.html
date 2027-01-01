@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Maya's Seven</title>
+<meta name="claude:search" content="Design demo of a personal GCSE Biology revision website styled as table football. Seven topics are seven toy players on a green pitch. Each topic is a three-question match, and winning it paints that player in team kit. Includes a reaction-time drill, a reflex arc shown as a passing move, and sample exam marking. Orange, lilac and pitch green. Also known as a bespoke tuition site mock-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&family=Sofia+Sans+Extra+Condensed:wght@800;900&display=swap">
+<link rel="stylesheet" href="design-table-football.css">
+</head><body>
+<header><a href="#top" class="logo">Maya’s Seven</a><nav><a href="#squad">Squad</a><a href="#season">Season</a><a href="#about" class="x">About</a></nav></header>
+
+<main id="home">
+  <section id="hero" aria-label="The team">
+    <div class="pitch" id="pitch"></div>
+    <div class="say"><h1>Seven topics. Seven&nbsp;players.</h1><p id="tally"></p><a class="btn" id="go" href="#t5">Kick off</a></div>
+  </section>
+
+  <section id="squad"><div class="top"><h2>The squad</h2><div class="arrows"><button id="prev" aria-label="Previous players">←</button><button id="nextb" aria-label="Next players">→</button></div></div>
+    <div id="shelf" tabindex="0" aria-label="Players, one for each topic"></div></section>
+
+  <section id="season"><h2>A game of two papers</h2><div id="halves"></div></section>
+
+  <section id="about"><div><h2>Made for Maya</h2><p>Maya thinks in matches, so every topic here is explained with something that happens on a pitch. The course underneath is AQA GCSE Biology.</p><button class="link" id="reset">Start this demo again</button></div><img src="img/7_1.webp" alt="Player seven in an orange shirt, about to strike the ball" loading="lazy" width="800" height="1000"></section>
+</main>
+
+<main id="topic" hidden></main>
+<footer><span>Maya’s Seven. AQA GCSE Biology (8461).</span><span>Design demo. Maya and the results shown at the start are made up. Not linked to AQA.</span></footer>
+
+<script src="core.js"></script>
+<script src="course-aqa-gcse-biology.js"></script>
+<script src="student-maya.js"></script>
+<script src="design-table-football.js"></script>
+</body></html>
