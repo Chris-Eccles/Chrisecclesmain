@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Studio Johnny</title>
+<meta name="claude:search" content="Design demo of a personal study website for an engineering student who wants to be an architect. A 3D building gains a block for each finished topic, with a sun slider, drawing views, a beam load tester, practice questions with instant checks, and a block-massing sketch tool. Coral, pink and indigo modernist architecture look. Also known as a bespoke tuition site or revision dashboard mock-up.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--ink:#2b1238;--coral:#e4573d;--pink:#f6b3a8;--indigo:#2c2f86;--sky:#9ad4ee;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(32px,4.4vw,48px)}h3{font-size:24px}
+p{margin:0;max-width:62ch}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:4px;padding:8px 18px;font-weight:600}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(24px,4vw,64px)}
+.lead{margin-top:16px}
+.main{background:var(--indigo);color:#fff}
+input[type=range]{appearance:none;width:100%;height:44px;background:none;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:currentColor;border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:currentColor;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--coral);border:3px solid #fff;box-shadow:0 1px 5px #0006}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--coral);border:3px solid #fff}
+
+/* hero */
+#hero{position:relative;background:linear-gradient(var(--s1,#6dbbe8),var(--s2,#cfeaf6));height:min(100svh,880px);min-height:660px;overflow:hidden}
+#stage{position:absolute;inset:0;background:url(poster.png) center/cover}
+#stage.on{background:none}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;outline-offset:-4px}
+canvas:active{cursor:grabbing}
+header{position:absolute;z-index:2;inset:0 0 auto;display:flex;align-items:center;gap:24px;padding:18px max(5vw,16px);font-weight:600;pointer-events:none}
+header>*{pointer-events:auto}
+header b{font:600 22px Jost,Futura,sans-serif;margin-right:auto}
+header a{color:inherit;text-decoration:none;padding:10px 0}header a:hover{text-decoration:underline;text-underline-offset:5px}
+.night header,.night .say{color:#fff}
+.say{position:absolute;z-index:1;left:max(5vw,16px);top:19%;width:min(390px,38vw);pointer-events:none}
+.say p{margin:16px 0 22px}.say .main{pointer-events:auto}
+.night .say .main{background:#fff;color:var(--ink)}
+#tag{position:absolute;z-index:2;right:max(5vw,16px);top:88px;width:264px;background:#fff;padding:18px 20px;border-radius:4px;border-top:10px solid var(--c)}
+#tag p{font-size:15px;margin-top:8px;line-height:1.45}
+#ctl{position:absolute;z-index:2;inset:auto 0 0;background:#fff;display:flex;align-items:center;gap:12px 32px;padding:10px max(5vw,16px)}
+#ctl label{flex:1;display:flex;align-items:center;gap:14px;font-weight:600;white-space:nowrap}
+#ctl output{width:3.2em;font-variant-numeric:tabular-nums}
+.seg{display:flex;gap:4px}.seg button{background:none;padding:8px 14px}
+.seg [aria-pressed=true]{background:var(--pink)}
+
+/* topics */
+#plan{background:var(--coral);color:var(--ink)}
+#plan h2{color:#fff}#plan .lead{font-size:18px;font-weight:500}
+#rooms{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;background:var(--ink);border:6px solid var(--ink);margin-top:36px}
+#rooms button{text-align:left;border-radius:0;background:var(--f);color:var(--t,var(--ink));min-height:128px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;line-height:1.25;font-weight:500;transition:filter .2s}
+#rooms button:hover{filter:brightness(1.07)}#rooms button:focus-visible{outline-color:#fff;outline-offset:-6px}
+#rooms b{font:600 21px/1.15 Jost,Futura,sans-serif;display:block}
+
+/* load test */
+#lab{background:var(--pink)}
+#beam{display:block;width:100%;height:auto;margin-top:28px;touch-action:pan-y}
+#beam text{font:600 15px Figtree,sans-serif;fill:var(--ink)}
+#load{cursor:ew-resize;touch-action:none}
+.knobs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 32px;margin-top:20px}
+.knobs label{font-weight:600}.knobs output{float:right;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 32px;margin-top:28px;padding-top:24px;border-top:2px solid var(--ink)}
+.sum strong{font:600 clamp(28px,3.6vw,42px)/1.1 Jost,Futura,sans-serif;display:block;font-variant-numeric:tabular-nums}
+.sum span{font-size:15px;font-variant-numeric:tabular-nums}
+
+/* questions */
+#ask form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:24px 0 16px}
+#ask label{font-weight:600;flex:1 1 180px}
+#ans{display:block;width:100%;height:52px;border:2px solid var(--ink);border-radius:4px;padding:0 14px;margin-top:6px;background:#fff;font-size:20px}
+#ask form button{height:52px}.alt{background:#fff;box-shadow:inset 0 0 0 2px var(--ink)}
+#fb{padding:18px 20px;background:var(--sky);border-radius:4px;min-height:92px;max-width:none}
+#fb.good{background:var(--indigo);color:#fff}#fb.bad{background:var(--pink)}
+#fb a{color:inherit;font-weight:600}
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,88px);margin-top:36px}
+.qs h3{margin-bottom:12px}
+blockquote{margin:20px 0;padding:0;font-size:19px;line-height:1.75}
+mark{background:none;color:inherit;transition:background .3s;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.marked mark{background:var(--sky);padding:2px 4px}.marked mark.no{background:var(--pink)}
+#notes{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+#notes li{padding-left:28px;position:relative}#notes li::before{content:"";position:absolute;left:0;top:5px;width:16px;height:16px;background:var(--sky);border-radius:3px}
+#notes li.no::before{background:var(--pink)}
+.small{font-size:15px}
+
+/* seen */
+#seen{background:var(--indigo);color:#fff}
+#seen ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+#seen svg{display:block;width:100%;height:auto;margin-bottom:18px}#seen p{margin-top:8px}
+
+/* massing */
+#mass{background:var(--sky)}
+#iso{display:block;width:100%;max-height:560px}
+#iso g[role]{cursor:pointer;outline:none}#iso g:hover .top,#iso g:focus-visible .top{stroke:#fff;stroke-width:3}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.tools button{background:#fff}.tools [aria-pressed=true]{background:var(--ink);color:#fff}
+.sw{width:44px;padding:0}.tools .sw{background:var(--c)}.tools .sw[aria-pressed=true]{background:var(--c);box-shadow:0 0 0 3px var(--sky),0 0 0 6px var(--ink)}
+.fig{display:flex;gap:clamp(18px,3vw,36px)}.fig strong{display:block;white-space:nowrap;font:600 clamp(28px,3.4vw,40px)/1.1 Jost,Futura,sans-serif}
+footer{background:var(--ink);color:#fff;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 48px;justify-content:space-between}
+
+@media(max-width:820px){
+ #hero{height:auto;min-height:0;display:flex;flex-direction:column}
+ header a:not([href='#ask']){display:none}header{position:relative;padding-block:8px}
+ .say,#stage,#tag,#ctl{position:relative;inset:auto;width:auto}
+ .say{padding:8px max(5vw,16px) 0;left:0;top:0}.say p{margin:10px 0 0}.say .main{margin-top:14px}
+ #stage{height:min(54svh,440px);background-image:url(poster-m.png)}#stage.on{background:none}
+ #tag{border-radius:0;border-top-width:8px;padding:14px max(5vw,16px)}
+ #ctl{flex-direction:column;align-items:stretch;gap:0;padding-bottom:14px}.seg button{flex:1;padding-inline:4px}
+ .two,.qs{grid-template-columns:minmax(0,1fr)}
+ #rooms{grid-template-columns:repeat(6,minmax(0,1fr))}#rooms button{grid-column:span 3!important;min-height:120px;padding:12px;font-size:15px}#rooms b{font-size:19px}#rooms button:last-child{grid-column:span 6!important}
+ .knobs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+ .sum{grid-template-columns:minmax(0,1fr);gap:14px}
+ #beam text{font-size:19px}
+ #seen ul{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-5vw;padding-inline:5vw;scroll-padding:5vw}#seen li{flex:0 0 82%;scroll-snap-align:start}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+
+<section id="hero">
+ <header><b>Studio Johnny</b><a href="#lab">Load test</a><a href="#ask">Practice</a><a href="#seen">Real buildings</a><a href="#mass">Sketch</a></header>
+ <div class="say"><h1>Every topic you finish builds the tower</h1><p>Hi Johnny. Five of nine blocks are up. One more right answer on statics and the roof terrace goes on.</p><button class="main" id="go">Build the terrace</button></div>
+ <div id="stage"></div>
+ <aside id="tag" aria-live="polite"></aside>
+ <div id="ctl"><label for="sun">Sun <input id="sun" type="range" min="6" max="21" step=".1" value="16"><output id="clock">16:00</output></label>
+ <div class="seg" id="views" role="group" aria-label="View"><button data-v="model" aria-pressed="true">Model</button><button data-v="front" aria-pressed="false">Elevation</button><button data-v="plan" aria-pressed="false">Plan</button></div></div>
+</section>
+
+<section class="band" id="plan"><div class="in"><h2>Unit 1, as a floor plan</h2><p class="lead">Engineering Principles has nine topics. Each room is one topic and one block of the tower. Pick a room to find it in the model.</p><div id="rooms"></div></div></section>
+
+<section class="band" id="lab"><div class="in"><h2>Load the terrace until you trust the maths</h2><p class="lead">Drag the planter along the beam. The supports push back, the beam bends, and the working rewrites itself.</p>
+<svg id="beam" viewBox="0 0 1000 420" role="img" aria-label="Beam on two supports with a movable load, reaction arrows and a bending moment diagram"></svg>
+<div class="knobs" id="knobs"></div><div class="sum" id="sum" aria-live="off"></div></div></section>
+
+<section class="band" id="ask"><div class="in"><h2>Now prove it on paper</h2>
+<div class="qs"><div><h3>Calculate the reaction</h3><p id="q"></p>
+<form id="f"><label for="ans">Reaction at B, in kN<input id="ans" inputmode="decimal" autocomplete="off"></label><button class="main">Check</button><button type="button" class="alt" id="new">New numbers</button></form>
+<p id="fb" role="status">Hint: take moments about A, so the reaction at A drops out.</p></div>
+<div><h3>Explain it in words <span class="small">(4 marks)</span></h3><p>Explain why steel is often chosen instead of timber for a long cantilevered balcony.</p>
+<blockquote id="essay"><mark>Steel has a higher Young’s modulus than timber,</mark> <mark>so the balcony bends less under the same load.</mark> <mark>It is also stronger, so the beam can be thinner.</mark> <mark class="no">Steel is better for long spans.</mark></blockquote>
+<button class="main" id="markit" aria-expanded="false">Mark this answer</button><ul id="notes" hidden><li>Compares stiffness using the right property. 1 mark</li><li>Links stiffness to less deflection. 1 mark</li><li>Links strength to a shallower beam. 1 mark</li><li class="no">Repeats the question. For the last mark, say why length matters: the bending moment is greatest at the wall and grows as the balcony gets longer.</li></ul>
+<p class="small" style="margin-top:16px">Sample answer with sample marking, 3 out of 4. Live AI marking is not connected in this demo.</p></div></div></div></section>
+
+<section class="band" id="seen"><div class="in"><h2>Real structures, same sums</h2><ul>
+<li><svg viewBox="0 0 400 300" role="img" aria-label="A steel bracket on a column, holding a floor on one side and tied down on the other"><path fill="#9ad4ee" d="M0 0h400v300H0z"/><path fill="#f6b3a8" d="M0 262h400v38H0z"/><path fill="#2b1238" opacity=".18" d="M150 262h250l0 14H120z"/><g fill="#fff"><path d="M0 58h166v16H0zM0 150h166v16H0zM0 242h166v16H0z"/></g><path fill="#e4573d" d="M168 0h26v264h-26z"/><path fill="#b93d2a" d="M186 0h8v264h-8z"/><path stroke="#2b1238" stroke-width="5" d="M330 0v264"/><g id="ger" fill="#2c2f86"><path d="M120 60q60-26 90-14l122 16v10l-120 22q-40 10-92-20z"/><path d="M120 152q60-26 90-14l122 16v10l-120 22q-40 10-92-20z"/></g><g fill="#fff"><circle cx="181" cy="68" r="8"/><circle cx="181" cy="160" r="8"/><circle cx="330" cy="67" r="6"/><circle cx="330" cy="159" r="6"/></g></svg><h3>Centre Pompidou, Paris</h3><p>Each steel bracket is a see-saw. The floor pushes down inside, a thin rod pulls down outside, and the column is the pivot.</p></li>
+<li><svg viewBox="0 0 400 300" role="img" aria-label="The Forth Bridge, with diamond-shaped steel cantilevers over water"><path fill="#f6b3a8" d="M0 0h400v300H0z"/><circle cx="300" cy="92" r="38" fill="#fff"/><path fill="#d98a92" d="M0 200q90-46 190-18t210-14v60H0z"/><path fill="#2c5fa8" d="M0 214h400v86H0z"/><g stroke="#e4573d" fill="none" stroke-width="7" stroke-linejoin="round"><path id="cant" d="M10 160L86 62h28l76 98-76 50H86zM86 62v148M114 62v148M86 62l28 148M114 62L86 210M48 111l38 49-38 25M152 111l-38 49 38 25"/><path d="M210 160L286 62h28l76 98-76 50h-28zM286 62v148M314 62v148M286 62l28 148M314 62l-28 148M248 111l38 49-38 25M352 111l-38 49 38 25"/></g><path stroke="#2b1238" stroke-width="7" d="M0 160h400"/><path fill="#fff" d="M78 208h44v20H78zM278 208h44v20h-44z"/><path stroke="#9ad4ee" stroke-width="4" d="M40 252h90M180 268h120M300 244h70M20 284h60"/></svg><h3>Forth Bridge, Scotland</h3><p>Balanced cantilevers reach out from each tower and carry a short span between them. The main spans are 521 m.</p></li>
+<li><svg viewBox="0 0 400 300" role="img" aria-label="A hanging chain mirrored to make an arch"><path fill="#e4573d" d="M0 0h400v300H0z"/><path fill="#fff" d="M70 150C90-30 310-30 330 150H292C278 28 122 28 108 150z"/><path fill="#f6b3a8" d="M300 40q28 40 30 110h-14Q314 80 300 40z"/><path fill="#2b1238" d="M30 148h340v7H30z"/><path fill="none" stroke="#2b1238" stroke-width="7" stroke-dasharray="1 13" stroke-linecap="round" d="M89 156C106 322 294 322 311 156"/></svg><h3>Gaudí’s upside-down models</h3><p>Hang a chain and it is in pure tension. Flip the shape and you have an arch in pure compression, which is what stone likes.</p></li>
+</ul></div></section>
+
+<section class="band" id="mass"><div class="in two"><div><h2>Sketch a building in blocks</h2><p class="lead">Tap a square to stack a storey. Good practice for your portfolio: try a tower with a courtyard that still gets light from the south.</p><div class="tools" id="tools"></div><div class="fig" id="fig" aria-live="polite"></div><p class="small" style="margin-top:16px">Each cube is 3 m a side. Your model is saved on this device.</p></div><svg id="iso" viewBox="-330 -250 660 620" aria-label="Block building grid"></svg></div></section>
+
+<footer class="band"><div class="in"><span>Studio Johnny. Built around Pearson BTEC National in Engineering (Extended Certificate), Unit 1.</span><span>Design demo: Johnny and this progress are made up. Not linked to Pearson.</span></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+{
+if(self!==parent)document.querySelector('header b').textContent='Static systems';
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C={coral:'#e4573d',pink:'#f4a195',indigo:'#2c2f86',sky:'#9ad4ee',white:'#ffffff',rose:'#c93560'};
+const T=[ // id, title, block, colour, done, note, floor-plan columns
+['A1','Algebra','Ground floor','coral',1,'Equations, logs and straight-line graphs. Everything else stands on it.',5],
+['A2','Trigonometry','Grand stair','pink',1,'Angles, vectors and areas. Every stair is a right-angled triangle.',3],
+['A3','Calculus','Round tower','indigo',1,'Gradients and areas under curves, for shapes that keep changing.',4],
+['B1','Static systems','Roof terrace','rose',0,'Forces, moments and beams. Two of three questions right so far.',5],
+['B2','Dynamic systems','Lift tower','pink',1,'Motion, energy and lifting machines. This one holds the lift.',4],
+['B3','Fluid systems','Pool','sky',0,'Pressure, flow and buoyancy. Not started.',3],
+['C1','Direct current','Upper floor','coral',1,'Circuits and networks. The lights came on when you finished it.',4],
+['C2','Magnetism','Coil tower','indigo',0,'Magnetic fields and induction. Not started.',4],
+['C3','Alternating current','Wave pavilion','sky',0,'Single-phase AC. The roof is a sine wave. Not started.',4]];
+const done=Object.fromEntries(T.map(t=>[t[0],t[4]]));
+let sel='B1', pick=()=>{}, raise=()=>{};
+
+function tag(){const t=T.find(t=>t[0]===sel);$('tag').style.setProperty('--c',C[t[3]]);
+ $('tag').innerHTML=`<h3>${t[2]}</h3><p><b>${t[0]} ${t[1]}.</b> ${done.B1&&sel==='B1'?'Forces, moments and beams. Three out of three. Finished.':t[5]}</p>`}
+function rooms(){$('rooms').innerHTML=T.map(t=>{const d=done[t[0]];return `<button data-t="${t[0]}" style="grid-column:span ${t[6]};--f:${d?C[t[3]]:'#fff'};--t:${d&&['indigo','rose'].includes(t[3])?'#fff':'#2b1238'}"><span><b>${t[1]}</b>${t[0]}, ${t[2].toLowerCase()}</span><span>${d?'Built':t[0]==='B1'?'2 of 3 right':'Not started'}</span></button>`}).join('')}
+function choose(id){sel=id;tag();pick(id)}
+$('rooms').onclick=e=>{const b=e.target.closest('button');if(b){choose(b.dataset.t);$('hero').scrollIntoView()}};
+$('go').onclick=()=>{$('ask').scrollIntoView();if(matchMedia('(pointer:fine)').matches)$('ans').focus({preventScroll:true})};
+tag();rooms();
+
+/* ---------- beam ---------- */
+const K=[['a','Position',0,8,.1,5,'m'],['F','Planter',1,20,.5,12,'kN'],['L','Beam length',4,10,.5,8,'m'],['w','Self-weight',0,4,.1,.5,'kN/m']];
+const S=Object.fromEntries(K.map(k=>[k[0],k[5]]));
+$('knobs').innerHTML=K.map(k=>`<label for="k${k[0]}">${k[1]}<output id="o${k[0]}"></output><input type="range" id="k${k[0]}" min="${k[2]}" max="${k[3]}" step="${k[4]}" value="${k[5]}"></label>`).join('');
+const n=(v,d=1)=>v.toFixed(d);
+function beam(){
+ S.a=Math.min(S.a,S.L);$('ka').max=S.L;
+ K.forEach(k=>{$('k'+k[0]).value=S[k[0]];$('o'+k[0]).textContent=n(S[k[0]])+' '+k[6]});
+ const {a,F,L,w}=S,RB=(F*a+w*L*L/2)/L,RA=F+w*L-RB,VW=innerWidth>820?1000:460,m=VW>500?100:40,X=x=>m+x/L*(VW-2*m),N=80,h=L/N;
+ const M=x=>RA*x-w*x*x/2-(x>a?F*(x-a):0);
+ let s=0,y=0;const ys=[0];for(let i=0;i<N;i++){s+=M((i+.5)*h)*h;y+=s*h;ys.push(y)}
+ const df=ys.map((v,i)=>(ys[N]*i/N-v)), D=i=>df[i]*.075, top=i=>150+D(i);
+ const pts=ys.map((_,i)=>[X(i*h),top(i)]), at=pts[Math.round(a/L*N)];
+ const mx=Math.max(...ys.map((_,i)=>M(i*h)),M(a)), my=v=>330+v*1.45*Math.min(1,55/Math.max(mx,1));
+ const arr=(x,v,t)=>{const l=24+v*2.6;return `<path fill="#2c2f86" d="M${x-7} ${186+l}V202h-9l16-20 16 20h-9V${186+l}z"/><text x="${x+(t==='A'?26:-26)}" y="236" text-anchor="${t==='A'?'start':'end'}">${t}: ${n(v)} kN</text>`};
+ const sz=34+F*1.6;$('beam').setAttribute('viewBox',`0 0 ${VW} 420`);
+ $('beam').innerHTML=`<path stroke="#2b1238" stroke-width="22" fill="none" stroke-linejoin="round" d="M${pts.map(p=>p.join(' ')).join('L')}"/><path stroke="#e4573d" stroke-width="14" fill="none" d="M${pts.map(p=>p.join(' ')).join('L')}"/>
+ ${arr(m,RA,'A')}${arr(VW-m,RB,'B')}
+ <g id="load" transform="translate(${at[0]} ${at[1]-11})"><rect x="-60" y="-140" width="120" height="150" fill="transparent"/><g fill="#1f7a4d"><path d="M0 ${-sz+4}C-46 ${-sz-14} -40 ${-sz-58} -30 ${-sz-62}C-14 ${-sz-40} -4 ${-sz-30} 0 ${-sz+4}"/><path fill="#2f9a63" d="M0 ${-sz+4}C46 ${-sz-14} 42 ${-sz-54} 32 ${-sz-58}C14 ${-sz-38} 4 ${-sz-30} 0 ${-sz+4}"/><path d="M-6 ${-sz+2}Q-16 ${-sz-60} 2 ${-sz-78}Q18 ${-sz-50} 7 ${-sz+2}z"/></g><path fill="#fff" d="M${-sz*.75} ${-sz}H${sz*.75}L${sz*.6} 0H${-sz*.6}z"/><path fill="#9ad4ee" d="M${sz*.2} ${-sz}H${sz*.75}L${sz*.6} 0H${sz*.16}z"/><text y="${-sz/2+6}" text-anchor="middle">${n(F)}</text></g>
+ <path fill="#e4573d" d="M${m} 330L${ys.map((_,i)=>X(i*h)+' '+my(M(i*h))).join('L')}L${VW-m} 330z"/><path stroke="#2b1238" stroke-width="3" d="M${m} 330h${VW-2*m}"/>
+ <text x="${m}" y="312">Bending moment</text><text x="${VW-m}" y="312" text-anchor="end">Peak ${n(mx)} kN m</text>`;
+ $('sum').innerHTML=`<div><strong>${n(RB)} kN</strong>Reaction at B<br><span>(${n(F)} × ${n(a)}${w?` + ${n(w)} × ${n(L)} × ${n(L/2,2)}`:''}) ÷ ${n(L)}</span></div><div><strong>${n(RA)} kN</strong>Reaction at A<br><span>Total load ${n(F+w*L)} − ${n(RB)}</span></div><div><strong>${n(RA+RB)} kN</strong>Up equals down<br><span>So the beam stays still. The bend is drawn larger than life.</span></div>`;
+}
+K.forEach(k=>$('k'+k[0]).oninput=e=>{S[k[0]]=+e.target.value;beam()});
+{let on=false;const mv=e=>{if(!on)return;const r=$('beam').getBoundingClientRect();S.a=Math.round(Math.max(0,Math.min(1,((e.clientX-r.left)/r.width*(innerWidth>820?1000:460)-(innerWidth>820?100:40))/(innerWidth>820?800:380)))*S.L*10)/10;beam()};
+ $('beam').addEventListener('pointerdown',e=>{if(e.target.closest('#load')){on=true;e.preventDefault()}});
+ $('beam').addEventListener('touchstart',e=>{if(e.target.closest('#load'))e.preventDefault()},{passive:false});
+ addEventListener('pointermove',mv);addEventListener('pointerup',()=>on=false);addEventListener('pointercancel',()=>on=false);addEventListener('resize',beam)}
+beam();
+
+/* ---------- question: marked by plain sums, no AI ---------- */
+let Q={F:9,a:2,L:6};
+const ask=()=>{$('q').textContent=`A roof terrace beam spans ${Q.L} m between supports A and B. A ${Q.F} kN planter sits ${Q.a} m from A. Ignore the weight of the beam. Find the reaction at B.`};
+const fb=(c,h)=>{$('fb').className=c;$('fb').innerHTML=h};
+$('f').onsubmit=e=>{e.preventDefault();if(!matchMedia('(pointer:fine)').matches)$('ans').blur();const v=parseFloat($('ans').value.replace(',','.')),{F,a,L}=Q,R=F*a/L,ok=x=>Math.abs(v-x)<=Math.max(.02,Math.abs(x)*.006);
+ if(isNaN(v))return fb('bad','Type a number first, such as 4.5.');
+ if(ok(R)){const first=!done.B1;done.B1=1;rooms();tag();
+  fb('good',`Right. ${F} × ${a} ÷ ${L} = ${n(R,2)} kN. `+(first?'That finishes statics. <a href="#hero" id="watch">Watch the terrace go up</a>':'Statics is finished. Try new numbers to keep it sharp.'));
+  if(first){if(parent!==self)parent.postMessage('sj-b1','*');document.querySelector('.say p').textContent='Six of nine blocks are up. Fluids is next, and it fills the pool.';$('go').textContent='Practise again';
+   $('watch').onclick=ev=>{ev.preventDefault();$('hero').scrollIntoView();choose('B1');setTimeout(()=>raise('B1'),still?0:700)}}
+  return}
+ if(ok(F-R))return fb('bad','That is the reaction at A. Take moments about A instead, so A drops out and B is left.');
+ if(ok(F*a))return fb('bad','That is the moment of the planter about A, in kN m. Divide by the span to get the force at B.');
+ if(ok(F/2))return fb('bad','Halving only works when the load is in the middle. This one is closer to one end.');
+ fb('bad',`Not yet. Set the two moments about A equal: ${F} × ${a} = B × ${L}. Then solve for B.`)};
+$('new').onclick=()=>{const p=(...x)=>x[Math.random()*x.length|0];let q;do{const L=p(4,5,6,8,10);q={L,a:p(1,2,3,4,5,6,7),F:p(6,8,9,10,12,15,18)}}while(q.a>=q.L||q.a*2===q.L||(q.F===Q.F&&q.a===Q.a&&q.L===Q.L));Q=q;ask();$('ans').value='';fb('','Hint: take moments about A, so the reaction at A drops out.')};
+ask();
+$('markit').onclick=()=>{const o=$('essay').classList.toggle('marked');$('notes').hidden=!o;$('markit').setAttribute('aria-expanded',o);$('markit').textContent=o?'Hide the marking':'Mark this answer'};
+
+/* ---------- massing ---------- */
+const G=6,P=['coral','pink','indigo','white'];let col='coral',rub=false,H;
+const start=()=>{const h=Array.from({length:G*G},()=>[]);[[1,1,5,'coral'],[2,1,3,'coral'],[3,1,3,'pink'],[4,1,2,'pink'],[1,2,3,'pink'],[1,3,2,'indigo'],[1,4,1,'indigo'],[4,2,1,'white'],[4,4,1,'coral']].forEach(([x,y,k,c])=>h[y*G+x]=Array(k).fill(c));return h};
+try{H=JSON.parse(localStorage.getItem('sj-mass'))}catch{}
+if(!Array.isArray(H)||H.length!==G*G||!H.every(c=>Array.isArray(c)&&c.every(k=>P.includes(k))))H=start();
+const sh=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*k).toString(16).padStart(2,'0')).join('');
+function iso(f){const u=50,v=25,z=46;let o='';
+ for(let y=0;y<G;y++)for(let x=0;x<G;x++){const c=H[y*G+x],px=(x-y)*u,py=(x+y)*v+30,d=(yy)=>`M${px} ${yy}l${u} ${v}l${-u} ${v}l${-u} ${-v}z`;
+  o+=`<g role="button" tabindex="0" data-i="${y*G+x}" aria-label="Row ${y+1}, column ${x+1}, ${c.length} storeys"><path ${c.length?'':'class="top"'} d="${d(py)}" fill="${(x+y)%2?'#7fc3e2':'#8bcbe8'}"/>`;
+  c.forEach((k,j)=>{const t=py-(j+1)*z,h=C[k],w=k==='indigo'?'#f6b3a8':'#2b1238';o+=`<path fill="${sh(h,.86)}" d="M${px-u} ${t+v}l${u} ${v}v${z}l${-u} ${-v}z"/><path fill="${sh(h,.66)}" d="M${px+u} ${t+v}l${-u} ${v}v${z}l${u} ${-v}z"/><path fill="${w}" opacity=".75" d="M${px-32} ${t+v+22}l14 7v18l-14 -7z"/><path fill="${w}" opacity=".75" d="M${px+18} ${t+v+29}l14 -7v18l-14 7z"/>`;if(j===c.length-1)o+=`<path class="top" fill="${h}" d="${d(t)}"/>`});o+='</g>'}
+ $('iso').innerHTML=o;const q=H.flat().length,g=H.filter(c=>c.length).length;
+ $('fig').innerHTML=`<div><strong>${q*9} m²</strong>floor area</div><div><strong>${g*9} m²</strong>footprint</div><div><strong>${Math.max(...H.map(c=>c.length))*3} m</strong>tall</div>`;
+ if(f!=null)$('iso').querySelector(`[data-i="${f}"]`).focus({preventScroll:true});try{localStorage.setItem('sj-mass',JSON.stringify(H))}catch{}}
+const tools=()=>{$('tools').innerHTML=P.map(c=>`<button class="sw" data-c="${c}" style="--c:${C[c]}" aria-label="${c}" aria-pressed="${!rub&&c===col}"></button>`).join('')+`<button data-c="rub" aria-pressed="${rub}">Remove</button><button data-c="clear">Clear</button><button data-c="reset">Reset</button>`};
+$('tools').onclick=e=>{const c=e.target.dataset.c;if(!c)return;if(c==='clear')H=H.map(()=>[]);else if(c==='reset')H=start();else if(c==='rub')rub=!rub;else{col=c;rub=false}tools();iso()};
+const tap=(e,k)=>{const g=e.target.closest('[data-i]');if(!g)return;const c=H[g.dataset.i];rub?c.pop():c.length<6&&c.push(col);iso(k?g.dataset.i:null)};
+$('iso').onclick=e=>tap(e);$('iso').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tap(e,1)}};
+tools();iso();
+
+/* ---------- 3D tower ---------- */
+try{if(window.THREE)tower()}catch(e){console.error(e)}
+function tower(){
+ const st=$('stage'),R=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false});
+ R.setPixelRatio(Math.min(devicePixelRatio,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(20,1,1,300),sunL=new THREE.DirectionalLight('#fff',3),hem=new THREE.HemisphereLight('#dff1ff','#f0a090',1.6);
+ sunL.castShadow=true;sunL.shadow.mapSize.set(2048,2048);Object.assign(sunL.shadow.camera,{left:-16,right:16,top:16,bottom:-16,near:1,far:90});sunL.shadow.bias=-.0006;sunL.shadow.normalBias=.04;sc.add(sunL,hem);
+ const mat={},m=c=>mat[c]??=new THREE.MeshLambertMaterial({color:c}),glass=new THREE.MeshLambertMaterial({color:'#2b1238',emissive:'#ffc766',emissiveIntensity:0}),ghost=new THREE.MeshBasicMaterial({color:'#ffffff',transparent:true,opacity:.16,depthWrite:false}),
+  gl=new THREE.LineBasicMaterial({color:'#2b1238',transparent:true,opacity:.6}),el=new THREE.LineBasicMaterial({color:'#2b1238'});
+ const B={};let g;
+ const put=(geo,x,y,z,c,ln=true)=>{const o=new THREE.Mesh(geo,c==='glass'?glass:m(C[c]||c));o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;if(ln){const e=new THREE.LineSegments(new THREE.EdgesGeometry(geo,25),el);e.visible=false;o.add(e);o.userData.e=e}g.add(o);return o};
+ const box=(x,y,z,w,h,d,c,ln)=>put(new THREE.BoxGeometry(w,h,d),x+w/2,y+h/2,z+d/2,c,ln);
+ const wall=(x,y,z,w,d,c,h=.6,t=.25)=>{box(x,y,z,w,h,t,c);box(x,y,z+d-t,w,h,t,c);box(x,y,z+t,t,h,d-2*t,c);box(x+w-t,y,z+t,t,h,d-2*t,c)};
+ const wz=(x,y,z,w=.6,h=1.1)=>box(x,y,z-.04,w,h,.09,'glass'),wx=(x,y,z,w=.6,h=1.1)=>box(x-.04,y,z,.09,h,w,'glass');
+ const mk=(id,f)=>{g=new THREE.Group();g.userData.id=id;sc.add(g);f();B[id]=g};
+ mk('site',()=>{box(-9.5,-.7,-9,19,.7,18.5,'#f7c9bf');for(const[x,z]of[[8,-6.5],[8.3,-3.6],[-8.2,7.9],[7.6,8]]){put(new THREE.CylinderGeometry(.1,.14,1.4,8),x,.7,z,'#7a3b3b',false);put(new THREE.IcosahedronGeometry(1,1),x,2.1,z,'#2f8a5c',false).scale.set(.85,1.25,.85)}});
+ mk('A1',()=>{box(-6,0,-3,8,3,6,'coral');wall(-6,3,-3,8,6,'coral',.5);for(let i=0;i<3;i++)wz(-5.3+i*1.3,1.2,3);box(-.9,0,2.96,1.3,2.1,.09,'glass');for(let i=0;i<3;i++)wx(2,1.2,-2.4+i*1.6)});
+ mk('A2',()=>{for(let i=0;i<10;i++)box(-5.8+i*.62,0,3.05,.62,3-i*.3,1.7,'pink')});
+ mk('A3',()=>{put(new THREE.CylinderGeometry(2,2,8.4,48),5,4.2,-2,'indigo');put(new THREE.CylinderGeometry(2.25,2.25,.35,48),5,8.5,-2,'pink');for(let i=0;i<5;i++){const a=.05+i*.33,o=box(0,0,0,.42,1.3,.1,'glass');o.position.set(5+Math.sin(a)*2,2+i*1.25,-2+Math.cos(a)*2);o.rotation.y=a}});
+ mk('B2',()=>{box(-6,3,-3,2.8,8,2.8,'pink');wall(-6,11,-3,2.8,2.8,'pink',.6);box(-5.1,3.6,-.24,1,6.6,.09,'glass');box(-5,5.4,-.2,.8,1.1,.16,'coral');for(let i=0;i<3;i++)wx(-3.2,7+i*1.35,-2,.6,.7)});
+ mk('C1',()=>{box(-3.1,3,-3,5.1,3,4.2,'coral');for(let i=0;i<3;i++)wz(-2.6+i*1.5,3.9,1.2,.9,1.3);for(let i=0;i<2;i++)wx(2,3.9,-2.2+i*1.7,.9,1.3)});
+ mk('B1',()=>{box(-2.7,6,-2.6,4.4,.55,9,'rose');wall(-2.7,6.55,-2.6,4.4,9,'rose',.75,.22);box(-2.2,6.55,-2.2,3.4,2.1,2.8,'rose');wz(-1.6,6.75,.6,1,1.5);wz(0,6.75,.6,.8,1.5);box(-1.9,6.55,4.9,2.6,.55,.9,'white');for(const x of[-1.5,-.6,.3])put(new THREE.IcosahedronGeometry(.55,1),x,7.5,5.35,'#2f8a5c',false)});
+ mk('B3',()=>{box(-8.4,0,5.4,6.4,.45,3.2,'white');box(-8.1,.42,5.7,5.8,.08,2.6,'#3aa7d8')});
+ mk('C2',()=>{put(new THREE.CylinderGeometry(1.7,1.7,9.6,40),0,4.8,-6,'indigo');for(let i=0;i<7;i++)put(new THREE.TorusGeometry(1.75,.16,8,40),0,1.4+i*1.25,-6,'coral',false).rotation.x=Math.PI/2});
+ mk('C3',()=>{box(4.2,0,3.2,4.4,2.2,4,'white');wz(4.8,.4,7.2,1.3,1.4);wz(6.6,.4,7.2,1.3,1.4);const s=new THREE.Shape(),f=x=>.55+.42*Math.sin(x*Math.PI*2/2.4);s.moveTo(0,0);for(let i=0;i<=48;i++)s.lineTo(i/10,f(i/10));s.lineTo(4.8,0);put(new THREE.ExtrudeGeometry(s,{depth:4.4,bevelEnabled:false,curveSegments:1}),4,2.2,3,'sky')});
+ const solid=(id,on)=>{B[id].traverse(o=>{if(!o.isMesh)return;o.userData.m??=o.material;o.material=on?o.userData.m:ghost;o.castShadow=o.receiveShadow=on;
+   if(!on&&!o.userData.g&&o.userData.e&&o.userData.m!==glass){o.userData.g=new THREE.LineSegments(o.userData.e.geometry,gl);o.add(o.userData.g)}if(o.userData.g)o.userData.g.visible=!on;if(o.userData.m===glass)o.visible=on})};
+ T.forEach(t=>done[t[0]]&&t[0]!=='B1'||solid(t[0],false));
+ // sky and sun
+ const KF=[[6,'#f2a08f','#fde0cf'],[9,'#7cc6ec','#d9f0fa'],[16.4,'#69bbe8','#cdeaf7'],[18.2,'#f29c7b','#fbd3b4'],[19.4,'#a8456f','#ef9a7e'],[21,'#221f5e','#6d4590']],c1=new THREE.Color(),c2=new THREE.Color();
+ let hr=16,draft=false;
+ function light(){let i=KF.findIndex(k=>k[0]>=hr);i=Math.max(1,i);const a=KF[i-1],b=KF[i],t=(hr-a[0])/(b[0]-a[0]);
+  ['--s1','--s2'].forEach((p,j)=>$('hero').style.setProperty(p,draft?'#ffffff':'#'+c1.set(a[j+1]).lerp(c2.set(b[j+1]),t).getHexString()));
+  $('hero').classList.toggle('night',hr>18.9&&!draft);
+  const d=((draft?15:hr)-6)/14,az=-1.9+d*3.6,e=Math.max(.1,Math.sin(Math.min(1,d)*Math.PI)*1.0),up=Math.max(0,Math.min(1,(20-(draft?15:hr))/1.6));
+  sunL.position.set(-Math.sin(az)*Math.cos(e)*40,Math.sin(e)*40,Math.cos(az)*Math.cos(e)*40);
+  sunL.intensity=draft?1.5:3.1*up;sunL.color.set(draft?'#fff':e<.55?'#ffc08a':'#fff4e4');hem.intensity=draft?2.1:1.3+.45*up;hem.groundColor.set(draft?'#d8dbe6':'#f0a090');hem.color.set(draft?'#fff':up<.5?'#8f8fe0':'#e2f2ff');
+  glass.emissiveIntensity=draft?0:Math.max(0,Math.min(1.3,(hr-17.8)*.9));
+  $('clock').textContent=String(hr|0).padStart(2,'0')+':'+String(Math.floor(hr%1*60+.01)).padStart(2,'0');draw()}
+ // camera
+ const V={model:[.62,.36],front:[0,.02],plan:[0,1.5]};let az=.62,elv=.36,W=1,Hh=1,raf=0,vis=true;
+ function draw(){if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!vis)return;const wide=innerWidth>820,tn=Math.tan(Math.PI/18),as=W/Hh,flat=elv>1.2,need=Math.max((wide?flat?27:20:flat?22:17)/2/tn,(wide?flat?44:36:23.5)/2/tn/as);
+  const y=5.2-(elv>.36?(elv-.36)*4.5:0);cam.position.set(Math.sin(az)*Math.cos(elv)*need,y+Math.sin(elv)*need,Math.cos(az)*Math.cos(elv)*need);cam.lookAt(0,y,0);
+  cam.setViewOffset(W,Hh,wide?-W*(flat?.12:.09):0,wide?Hh*.03:0,W,Hh);R.render(sc,cam)})}
+ let tw=0;function anim(ms,f,end){if(still){f(1);draw();end?.();return}const t0=performance.now();(function s(t){const k=Math.min(1,Math.max(0,(t-t0)/ms));f(k);draw();k<1?requestAnimationFrame(s):end?.()})(t0)}
+ function view(v){const[a,e]=V[v],a0=az,e0=elv,id=++tw;draft=v!=='model';for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v===v);
+  Object.entries(mat).forEach(([c,k])=>k.color.set(draft?'#ffffff':c));glass.color.set(draft?'#c9e6f3':'#2b1238');sc.traverse(o=>{if(o.userData.e)o.userData.e.visible=draft&&o.material!==ghost});light();
+  anim(900,k=>{if(id!==tw)return;const q=1-(1-k)**3;az=a0+(a-a0)*q;elv=e0+(e-e0)*q})}
+ $('views').onclick=e=>e.target.dataset.v&&view(e.target.dataset.v);
+ $('sun').oninput=e=>{hr=+e.target.value;light()};
+ const drop=(id,wait=0,ms=1100)=>{const q=B[id];q.position.y=16;setTimeout(()=>anim(ms,k=>{const b=k<.6?(k/.6)**2:1-.05*Math.sin((k-.6)/.4*Math.PI);q.position.y=16*(1-b)}),wait)};
+ raise=id=>{if(!B[id].userData.up){B[id].userData.up=1;solid(id,true)}if(draft)view('model');drop(id,0,1300)};
+ pick=id=>{const q=B[id];if(!q.position.y)anim(520,k=>q.position.y=Math.sin(k*Math.PI)*.9,()=>{q.position.y=0;draw()})};
+ // drag and tap
+ const cv=R.domElement;let dn=null;cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','3D model of the tower. Drag or use the arrow keys to turn it.');
+ cv.onpointerdown=e=>{dn={x:e.clientX,y:e.clientY,az,elv,mv:0};cv.setPointerCapture(e.pointerId)};
+ cv.onpointermove=e=>{if(!dn)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;dn.mv=Math.max(dn.mv,Math.hypot(dx,dy));if(dn.mv<5)return;tw++;az=dn.az-dx*.008;elv=Math.max(.02,Math.min(1.5,dn.elv+(e.pointerType==='mouse'?dy*.005:0)));draw()};
+ cv.onpointercancel=()=>dn=null;
+ cv.onpointerup=e=>{if(dn&&dn.mv<5){const r=cv.getBoundingClientRect(),rc=new THREE.Raycaster();rc.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),cam);
+   for(const h of rc.intersectObjects(Object.values(B),true)){if(!h.object.isMesh||!h.object.visible)continue;const id=h.object.parent.userData.id;if(id&&id!=='site')choose(id);break}}dn=null};
+ cv.onkeydown=e=>{const k={ArrowLeft:[-.15,0],ArrowRight:[.15,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(!k)return;e.preventDefault();az+=k[0];elv=Math.max(.02,Math.min(1.5,elv+k[1]));draw()};
+ st.append(cv);const size=()=>{W=st.clientWidth;Hh=st.clientHeight;R.setSize(W,Hh,false);draw()};
+ const ro=new ResizeObserver(size);ro.observe(st);const io=new IntersectionObserver(e=>{vis=e[0].isIntersecting;draw()});io.observe(st);
+ size();light();requestAnimationFrame(()=>requestAnimationFrame(()=>st.classList.add('on')));
+ if(!still)['A1','A2','A3','C1','B2'].forEach((id,i)=>drop(id,i*190));
+}
+}
+</script></body></html>

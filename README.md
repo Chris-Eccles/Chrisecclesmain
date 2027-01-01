@@ -11,3 +11,4 @@ Plain HTML and CSS with no build step. Vercel publishes `main`.
 - `course/fx.js`: button effects, put inside the course page by `build.py`
 - `admin.html`, `js/admin.js`, `js/count.js`: a private page with daily totals of opens and downloads. Nothing about visitors is stored.
 - `images/`: photos, and screenshots of the resources and projects
+- `study-sites.html`, `study-sites/`: the advert page for bespoke study websites, with its questionnaire (answers go to Chris by WhatsApp) and demo sites. It stands alone and has its own look.
