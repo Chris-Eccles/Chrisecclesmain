@@ -12,7 +12,7 @@
     localStorage.setItem('site-alex', JSON.stringify(work)); localStorage.setItem('plan-alex', JSON.stringify({ study: C.study, dates: {}, skips: [], events: [], log, did, seen: today })); localStorage.setItem('demo-day', today); };
   try { if (read('demo-day') !== iso(new Date())) fill(); } catch (e) { C.sample = DONE; } // no saving allowed here: fall back to a plain sample
   const b = document.createElement('aside'); b.id = 'demobar'; b.setAttribute('aria-label', 'About this demo');
-  b.innerHTML = `<p><b>This is a demo.</b> Alex is invented, and so are the scores. Try anything you like.</p><nav aria-label="Try these">${ENQUIRE ? `<a class="ask" href="${ENQUIRE}" target="_top">Tell us about your child</a>` : ''}<a href="#prep-gm-r9">Try a lesson</a><a href="#sheet-gm-r9">Try a worksheet</a><a href="#plan">See the planner</a><a href="#parents">See what parents see</a><button type="button">Start again</button></nav>`;
+  b.innerHTML = `<p><b>This is a demo.</b> Alex is invented, and so are the scores. Try anything you like.</p><nav aria-label="Try these">${ENQUIRE ? `<a class="ask" href="${ENQUIRE}" target="_top">Back to study websites</a>` : ''}<a href="#prep-gm-r9">Try a lesson</a><a href="#sheet-gm-r9">Try a worksheet</a><a href="#plan">See the planner</a><a href="#parents">See what parents see</a><button type="button">Start again</button></nav>`;
   document.querySelector('header').before(b);
   b.querySelector('button').onclick = () => { try { fill(); } catch (e) {} location.hash = 'home'; location.reload(); };
 }
