@@ -8,6 +8,8 @@
     { "source": "/news/:path*", "destination": "/", "permanent": false }
   ],
   "headers": [
+    { "source": "/study-sites", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/study-sites/:path*", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     { "source": "/downloads/ai-for-teachers", "headers": [{ "key": "Content-Disposition", "value": "attachment; filename=\"AI-for-teachers.html\"" }] }
   ]
 }
