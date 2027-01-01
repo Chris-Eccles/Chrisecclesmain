@@ -1,5 +1,5 @@
 /* Ready-made worlds. One line each: words people type | picture pieces, main one first | scene | lettering | sky, ground, main colour | site name | headline | things to share in the question
-   Scenes: field forest sea snow space city stage room. Lettering: clean tall bold soft classic tech. Picture pieces are file names in objects/. Keep names generic: no clubs, brands, characters or real people. */
+   Scenes: garden field forest sea snow space city stage room. Lettering: clean tall bold soft classic tech. Picture pieces are file names in objects/. Keep names generic: no clubs, brands, characters or real people. */
 window.INTERESTS=`
 football,soccer,goalkeeper,premier league,world cup|soccer-ball,goal-net,trophy,running-shirt,stadium|field|tall|#9fd8ff,#2f9e4f,#ff5a26|Top Corner|Every topic, right up to the final whistle.|stickers
 dinosaur,dino,jurassic,t rex,trex,fossil,palaeontology,prehistoric|t-rex,sauropod,volcano,hatching-chick,palm-tree|forest|bold|#ffd9a0,#5f8f3a,#d8432b|Dino Dig|Dig in. Unearth every topic.|fossils
@@ -51,7 +51,8 @@ science,chemistry,experiments,biology,doctor,medicine|test-tube,microscope,dna,a
 architecture,buildings,houses,interior design|office-building,house-with-garden,triangular-ruler,cityscape,ladder|city|clean|#e9e4da,#b9b2a4,#161513|The Studio|Every topic, built to last.|bricks
 planes,plane,flying,pilot,aviation,helicopters|airplane,helicopter,cloud,compass,small-airplane|snow|clean|#9fd0f2,#eef5fa,#c92a2a|Cleared for Take-off|A smooth approach to exam day.|tickets
 pirates,treasure|ship,compass,parrot,coin,palm-tree|sea|classic|#ffdca0,#17748c,#9b2226|X Marks the Spot|Follow the map to exam day.|coins
-unicorns,rainbows,princess,fairies,glitter,frozen,disney,barbie|unicorn,rainbow,crown,sparkles,castle|field|soft|#ffd3ef,#a9dca6,#8a2be2|Once Upon a Topic|A happy ending to exam day.|stars
+princess,princesses,princess castles,princess dresses,prince,queen,queens,royalty,royal family,ball gowns,ballgowns,fairytales,fairy tales,tiaras|castle,crown,dress,rose,gem-stone|garden|classic|#d9c8f2,#6f9a84,#7a2460|The Rose Court|Crown every topic. Then own exam day.|roses
+unicorns,rainbows,fairies,glitter,frozen,disney,barbie|unicorn,rainbow,crown,sparkles,castle|field|soft|#ffd3ef,#a9dca6,#8a2be2|Once Upon a Topic|A happy ending to exam day.|stars
 travel,languages,geography,flags,holidays,maps,spanish,french,france,spain,italy,german,lighthouses|world-map,airplane,compass,camera,desert-island|sea|clean|#c2ebf7,#2391a8,#d9480f|Passport|A new topic at every stop.|postcards
 history,romans,egypt,vikings,knights,castles,ancient,greek myths,mythology,greeks,ancient greece,tudors,victorians,ancient rome|castle,amphora,scroll,classical-building,crown|field|classic|#f3dcae,#a88b4f,#7b2d1a|The Long Gallery|Every topic has a past. Yours has a plan.|coins
 photography,photos,camera|camera,framed-picture,mountain,sunset,film-frames|snow|clean|#ffcaa6,#8a7f95,#1d1b2e|In Focus|Bring every topic into focus.|photos
